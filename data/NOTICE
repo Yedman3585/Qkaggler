@@ -1,0 +1,29 @@
+Verified circuits (invsqrt.kmb, dqi.kmb, dfthcsos/) for the Google Quantum AI "Verifiable Quantum Circuit Compilation"
+competition, carried as submission zips (submission_final.pack and submission_d.pack are zip files).
+Copyright 2026 the authors of this dataset. Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+These circuits derive in part from public work released under the Apache License, Version 2.0:
+- Chemistry (dfthcsos/): the double-factorised table and angle loaders of team ThemBones (Danish Ali): Kaggle notebook
+  danishlynxthembones/gift-from-thembones-vqcc-31-67924, datasets danishlynxthembones/vqcc-thembones-milestone-set and
+  danishlynxthembones/vqcc-thembones-milestone-generators. Copyright 2026 team ThemBones.
+- invsqrt (invsqrt.kmb) and DQI (dqi.kmb): public code of Syed Asad Ali, Kaggle dataset
+  syed3000/vqcc-own-circuit-portfolio. Copyright 2026 Syed Asad Ali.
+- DQI (dqi.kmb), also: public Apache-2.0 sources of Atakan Aldemir and co-credited authors, and of Areeb Ali.
+
+Upstream NOTICE texts, reproduced as Apache-2.0 section 4(d) asks:
+--- team ThemBones (NOTICE of danishlynxthembones/vqcc-thembones-milestone-generators; the parts that pertain to the
+    chemistry table and loaders) ---
+Copyright 2026 team ThemBones. Licensed under the Apache License, Version 2.0 (see LICENSE).
+- Chemistry (chem/): the loaders' high-cache form at 68 ANDs and the "sector closure" were learned from Syed Asad
+  Ali's public chemistry plans, read as data. Our fitting objective was first rebuilt from Lera / marculera's
+  public Apache-2.0 pipeline (marculera/dfthc-compact-pipeline), and the public loader notebooks of Lera and maoxin
+  were read for our loader engine's early ideas. The objective and the file format come from the hosts' Verifiable
+  Circuit Compilation Starter Kit. Public mathematics: L. Lovasz's randomized algebraic test for linear matroid
+  parity. The channel gauge (chem/tools/lead_gauge.py: the idea is public, the code is ours) follows these public
+  notebooks: Kirill Tymchishin (exact gauge), Alex Chilton (LLM gauge), Agniv Banerjee / SomeJoint (exact gauge
+  sweeps), Isabe11aM00re (per-rank column gauge), James Barlow / manwithacat (refit alternated with the column gauge).
+--- Syed Asad Ali (NOTICE of syed3000/vqcc-own-circuit-portfolio: invsqrt, DQI and dfthcsos sources) ---
+Copyright 2026 Syed Asad Ali. Licensed under Apache-2.0.
+Credits: Syed Asad Ali, working with a team of AI agents (GPT-6 Astra Pro, Gemini 4 Argon, Fable 5.2, Mythos 5.2 and Opus 5.5), with Claude Science supporting the research.
+
+kickmix, the official verifiers and the task data are by Google Quantum AI; they are not included here.
