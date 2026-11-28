@@ -14,3 +14,15 @@ Thumbs.db
 
 # Data
 *.zip
+
+# Local Kaggle inputs, caches and generated experiment artifacts.
+.tools/
+data/
+runs/
+kickmix/
+sample_submission/
+verifiers/
+verifiable_circuit_compilation.pdf
+reference/milestone_32_86114/data/
+reference/milestone_32_86114/work/
+reference/milestone_32_86114/tmp/
