@@ -9,6 +9,7 @@ Run from the repository root:
 param(
     [string]$SourceRun = 'nightly-20261127-013727',
     [ValidateSet('safe', 'aggressive')][string]$Lane = 'safe',
+    [ValidateRange(7, 12)][int]$Brot = 8,
     [string]$RunName = (Get-Date -Format 'yyyyMMdd-HHmmss'),
     [switch]$PlanOnly
 )
@@ -52,12 +53,21 @@ $steps = foreach ($relative in $relativeCandidates) {
     $id = [IO.Path]::GetFileNameWithoutExtension($relative)
     $raw = "$sourceWsl/$($relative.Replace('\\', '/'))"
     @"
-echo "=== $id ==="
-mkdir -p '$runWsl/$id'
-'$pythonWsl' -u '$optimizerWsl/quantize.py' '$raw' '$runWsl/$id/quantized.npz' --brot 7 --fit-steps 6000 --stage-steps 1500 --final-steps 5000 --smart
-'$pythonWsl' -u '$optimizerWsl/refine.py' '$runWsl/$id/quantized.npz' '$runWsl/$id/refined.npz' --brot 7 --rounds 2 --maxiter 1500
-'$pythonWsl' -u '$optimizerWsl/refit_weights.py' '$runWsl/$id/refined.npz' '$runWsl/$id/refit.npz' --target 19.8 --rounds 2 --maxiter 2000
-'$pythonWsl' -u '$optimizerWsl/build.py' '$runWsl/$id/refit.npz' '$runWsl/$id/submission' --brot 7 --qrom reference --shots 1 --json '$runWsl/$id/screen.json'
+(
+  set -e
+  echo "=== $id / brot $Brot ==="
+  mkdir -p '$runWsl/$id'
+  '$pythonWsl' -u '$optimizerWsl/quantize.py' '$raw' '$runWsl/$id/quantized.npz' --brot $Brot --fit-steps 6000 --stage-steps 1500 --final-steps 5000 --smart
+  '$pythonWsl' -u '$optimizerWsl/refine.py' '$runWsl/$id/quantized.npz' '$runWsl/$id/refined.npz' --brot $Brot --rounds 2 --maxiter 1500
+  '$pythonWsl' -u '$optimizerWsl/refit_weights.py' '$runWsl/$id/refined.npz' '$runWsl/$id/refit.npz' --target 19.8 --rounds 2 --maxiter 2000
+  '$pythonWsl' -u '$optimizerWsl/build.py' '$runWsl/$id/refit.npz' '$runWsl/$id/submission' --brot $Brot --qrom reference --shots 1 --json '$runWsl/$id/screen.json'
+)
+rc=`$?
+if [ `"`$rc`" -ne 0 ]; then
+  echo "=== $id FAILED at brot $Brot (continuing) ==="
+else
+  echo "=== $id PASSED screen at brot $Brot ==="
+fi
 "@
 }
 
@@ -71,7 +81,7 @@ $($steps -join "`n")
 echo '=== validation complete ==='
 "@
 
-"source=$SourceRun`nlane=$Lane`ncandidates=$($relativeCandidates -join ',')" | Set-Content -LiteralPath (Join-Path $runRoot 'run.txt')
+"source=$SourceRun`nlane=$Lane`nbrot=$Brot`ncandidates=$($relativeCandidates -join ',')" | Set-Content -LiteralPath (Join-Path $runRoot 'run.txt')
 [IO.File]::WriteAllText($commandFile, $linuxCommand, [Text.UTF8Encoding]::new($false))
 $commandWsl = To-WslPath $commandFile
 Write-Host "Run directory: $runRoot"

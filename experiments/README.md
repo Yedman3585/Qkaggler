@@ -22,14 +22,16 @@ submission score.
 
 ## Machine A: strict validation
 
-Run `../tools/start_nightly_validate.ps1`. It promotes the two safest
+Run `../tools/start_nightly_validate.ps1 -Brot 8`. It promotes the two safest
 candidates, `9x127x45` and `9x126x45`, through:
 
-1. 7-bit quantisation with GPU refits;
+1. 8-bit quantisation with GPU refits;
 2. word/weight refinement;
 3. a one-shot official-verifier screen.
 
-The screen is intentionally inexpensive. A survivor still needs the default
+The initial 7-bit generic quantisation run failed at 50.1 mHa on `9x127x45`.
+Use 8 bits as the first screen, then 9 bits if it still misses the 20 mHa
+threshold. The screen is intentionally inexpensive. A survivor still needs the default
 64-shot official verifier before it can replace the baseline.
 
 ## Machine B: diversity search
