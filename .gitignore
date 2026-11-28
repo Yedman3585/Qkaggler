@@ -14,6 +14,10 @@ Thumbs.db
 
 # Data
 *.zip
+*.npz
+
+# Jupyter
+.ipynb_checkpoints/
 
 # Local Kaggle inputs, caches and generated experiment artifacts.
 .tools/
