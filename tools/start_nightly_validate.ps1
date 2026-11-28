@@ -46,6 +46,7 @@ $pythonWsl = To-WslPath $python
 $optimizerWsl = To-WslPath $optimizer
 $runWsl = To-WslPath $runRoot
 $log = Join-Path $runRoot 'validate.log'
+$commandFile = Join-Path $runRoot 'command.sh'
 
 $steps = foreach ($relative in $relativeCandidates) {
     $id = [IO.Path]::GetFileNameWithoutExtension($relative)
@@ -71,12 +72,13 @@ echo '=== validation complete ==='
 "@
 
 "source=$SourceRun`nlane=$Lane`ncandidates=$($relativeCandidates -join ',')" | Set-Content -LiteralPath (Join-Path $runRoot 'run.txt')
+[IO.File]::WriteAllText($commandFile, $linuxCommand, [Text.UTF8Encoding]::new($false))
+$commandWsl = To-WslPath $commandFile
 Write-Host "Run directory: $runRoot"
 Write-Host "Log: $log"
 if ($PlanOnly) {
-    $linuxCommand | Set-Content -LiteralPath (Join-Path $runRoot 'command.sh')
     Write-Host 'Plan written; no computation started.'
     exit 0
 }
-& wsl.exe -d Ubuntu -- bash -lc $linuxCommand 2>&1 | Tee-Object -FilePath $log
+& wsl.exe -d Ubuntu -- bash $commandWsl 2>&1 | Tee-Object -FilePath $log
 if ($LASTEXITCODE -ne 0) { throw "Validation stopped with exit code $LASTEXITCODE. Check $log." }

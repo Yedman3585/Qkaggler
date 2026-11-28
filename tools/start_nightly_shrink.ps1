@@ -42,6 +42,7 @@ $pythonWsl = To-WslPath $linuxPython
 $shrinkWsl = To-WslPath $shrink
 $runWsl = To-WslPath $runRoot
 $log = Join-Path $runRoot 'nightly.log'
+$commandFile = Join-Path $runRoot 'command.sh'
 
 @"
 milestone seed: $seed
@@ -68,12 +69,13 @@ echo '=== complete ==='
 
 Write-Host "Run directory: $runRoot"
 Write-Host "Log: $log"
+[IO.File]::WriteAllText($commandFile, $linuxCommand, [Text.UTF8Encoding]::new($false))
+$commandWsl = To-WslPath $commandFile
 if ($PlanOnly) {
-    $linuxCommand | Set-Content -LiteralPath (Join-Path $runRoot 'command.sh') -Encoding utf8
     Write-Host "Plan written; no GPU work started."
     exit 0
 }
-& wsl.exe -d Ubuntu -- bash -lc $linuxCommand 2>&1 | Tee-Object -FilePath $log
+& wsl.exe -d Ubuntu -- bash $commandWsl 2>&1 | Tee-Object -FilePath $log
 if ($LASTEXITCODE -ne 0) {
     throw "Nightly run stopped with exit code $LASTEXITCODE. Check $log; completed checkpoints are retained."
 }

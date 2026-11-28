@@ -34,6 +34,7 @@ $pythonWsl = To-WslPath $python
 $shrinkWsl = To-WslPath $shrink
 $runWsl = To-WslPath $runRoot
 $log = Join-Path $runRoot 'diversity.log'
+$commandFile = Join-Path $runRoot 'command.sh'
 
 $linuxCommand = @"
 set -o pipefail
@@ -50,12 +51,13 @@ echo '=== diversity complete ==='
 "@
 
 "milestone seed=$seed`ncopy-first kappa=1e-5`nbasis-first kappa=8e-5" | Set-Content -LiteralPath (Join-Path $runRoot 'run.txt')
+[IO.File]::WriteAllText($commandFile, $linuxCommand, [Text.UTF8Encoding]::new($false))
+$commandWsl = To-WslPath $commandFile
 Write-Host "Run directory: $runRoot"
 Write-Host "Log: $log"
 if ($PlanOnly) {
-    $linuxCommand | Set-Content -LiteralPath (Join-Path $runRoot 'command.sh')
     Write-Host 'Plan written; no computation started.'
     exit 0
 }
-& wsl.exe -d Ubuntu -- bash -lc $linuxCommand 2>&1 | Tee-Object -FilePath $log
+& wsl.exe -d Ubuntu -- bash $commandWsl 2>&1 | Tee-Object -FilePath $log
 if ($LASTEXITCODE -ne 0) { throw "Diversity run stopped with exit code $LASTEXITCODE. Check $log." }
