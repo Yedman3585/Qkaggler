@@ -54,13 +54,12 @@ $steps = foreach ($relative in $relativeCandidates) {
     $raw = "$sourceWsl/$($relative.Replace('\\', '/'))"
     @"
 (
-  set -e
   echo "=== $id / brot $Brot ==="
-  mkdir -p '$runWsl/$id'
-  '$pythonWsl' -u '$optimizerWsl/quantize.py' '$raw' '$runWsl/$id/quantized.npz' --brot $Brot --fit-steps 6000 --stage-steps 1500 --final-steps 5000 --smart
-  '$pythonWsl' -u '$optimizerWsl/refine.py' '$runWsl/$id/quantized.npz' '$runWsl/$id/refined.npz' --brot $Brot --rounds 2 --maxiter 1500
-  '$pythonWsl' -u '$optimizerWsl/refit_weights.py' '$runWsl/$id/refined.npz' '$runWsl/$id/refit.npz' --target 19.8 --rounds 2 --maxiter 2000
-  '$pythonWsl' -u '$optimizerWsl/build.py' '$runWsl/$id/refit.npz' '$runWsl/$id/submission' --brot $Brot --qrom reference --shots 1 --json '$runWsl/$id/screen.json'
+  mkdir -p '$runWsl/$id' || exit `$?
+  '$pythonWsl' -u '$optimizerWsl/quantize.py' '$raw' '$runWsl/$id/quantized.npz' --brot $Brot --fit-steps 6000 --stage-steps 1500 --final-steps 5000 --smart || exit `$?
+  '$pythonWsl' -u '$optimizerWsl/refine.py' '$runWsl/$id/quantized.npz' '$runWsl/$id/refined.npz' --brot $Brot --rounds 2 --maxiter 1500 || exit `$?
+  '$pythonWsl' -u '$optimizerWsl/refit_weights.py' '$runWsl/$id/refined.npz' '$runWsl/$id/refit.npz' --target 19.8 --rounds 2 --maxiter 2000 || exit `$?
+  '$pythonWsl' -u '$optimizerWsl/build.py' '$runWsl/$id/refit.npz' '$runWsl/$id/submission' --brot $Brot --qrom reference --shots 1 --json '$runWsl/$id/screen.json' || exit `$?
 )
 rc=`$?
 if [ `"`$rc`" -ne 0 ]; then
@@ -72,6 +71,7 @@ fi
 }
 
 $linuxCommand = @"
+set +e
 set -o pipefail
 export DFTHC_DATA='$packageWsl'
 export PYTHONPATH='$packageWsl/kickmix:$packageWsl/verifiers'
