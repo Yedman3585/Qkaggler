@@ -9,6 +9,7 @@ Run from the repository root:
 param(
     [string]$SourceRun = 'nightly-20261127-013727',
     [ValidateSet('safe', 'aggressive')][string]$Lane = 'safe',
+    [ValidateSet('all', 'precision', 'compact')][string]$Family = 'all',
     [ValidateRange(7, 12)][int]$Brot = 8,
     [string]$RunName = (Get-Date -Format 'yyyyMMdd-HHmmss'),
     [switch]$PlanOnly
@@ -33,6 +34,10 @@ $relativeCandidates = if ($Lane -eq 'safe') {
 } else {
     @('precision/9x127x44.npz', 'compact/9x125x44.npz', 'compact/9x123x43.npz')
 }
+if ($Family -ne 'all') {
+    $relativeCandidates = @($relativeCandidates | Where-Object { $_ -like "$Family/*" })
+}
+if ($relativeCandidates.Count -eq 0) { throw "No $Family candidates in lane $Lane." }
 foreach ($required in @($sourceRoot, $python, $optimizer, (Join-Path $packageRoot 'verifiers'))) {
     if (-not (Test-Path -LiteralPath $required)) { throw "Missing: $required" }
 }
@@ -81,7 +86,7 @@ $($steps -join "`n")
 echo '=== validation complete ==='
 "@
 
-"source=$SourceRun`nlane=$Lane`nbrot=$Brot`ncandidates=$($relativeCandidates -join ',')" | Set-Content -LiteralPath (Join-Path $runRoot 'run.txt')
+"source=$SourceRun`nlane=$Lane`nfamily=$Family`nbrot=$Brot`ncandidates=$($relativeCandidates -join ',')" | Set-Content -LiteralPath (Join-Path $runRoot 'run.txt')
 [IO.File]::WriteAllText($commandFile, $linuxCommand, [Text.UTF8Encoding]::new($false))
 $commandWsl = To-WslPath $commandFile
 Write-Host "Run directory: $runRoot"
@@ -90,5 +95,9 @@ if ($PlanOnly) {
     Write-Host 'Plan written; no computation started.'
     exit 0
 }
-& wsl.exe -d Ubuntu -- bash $commandWsl 2>&1 | Tee-Object -FilePath $log
-if ($LASTEXITCODE -ne 0) { throw "Validation stopped with exit code $LASTEXITCODE. Check $log." }
+# Redirect the child process's stderr inside WSL.  XLA emits routine diagnostics
+# there; letting PowerShell consume them directly can terminate the pipeline.
+$wslCommand = "bash '$commandWsl' 2>&1"
+& wsl.exe -d Ubuntu -- bash -c $wslCommand | Tee-Object -FilePath $log
+$wslExitCode = $LASTEXITCODE
+if ($wslExitCode -ne 0) { throw "Validation stopped with exit code $wslExitCode. Check $log." }
