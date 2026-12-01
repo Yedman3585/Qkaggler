@@ -693,14 +693,19 @@ def pad_affine(delta: np.ndarray, coded_words: list[int], coded2_words=()) -> np
 
 
 def build_family(words: np.ndarray, brot: int = 8, j: int = 5, lowbits: int = 4, sizes=SIZES, trials: int = 6,
-                 jobs: int = 8, coded=(), coded2=()) -> list[km.Circuit]:
+                 jobs: int = 8, coded=(), coded2=(), seed: int = 0) -> list[km.Circuit]:
     """One circuit per batch of j words (deltas against the previous batch, as fourqrom.batch_deltas;
     words must be in the signed gauge). Each circuit caches every low monomial when that fits in 128
     qubits, and otherwise caches them one group at a time with borrowed top bits (`_one`).
 
     `coded`: word columns whose bit 0 is affine on every 16-address block (quantize.py --coded). A
     circuit's delta bit is affine when both batches' bits are, and those bits form their own output
-    group (SomeJoint's coded bits), which saves about 25 Toffolis per circuit on our tables."""
+    group (SomeJoint's coded bits), which saves about 25 Toffolis per circuit on our tables.
+
+    ``seed`` changes only the randomized search for an equivalent GF(2) product
+    decomposition.  With the default zero it preserves the historical per-batch
+    seeds (0, 1, ...), making it safe to use as a reproducibility knob in a
+    loader sweep."""
     from concurrent.futures import ProcessPoolExecutor
     from fourqrom import batch_deltas
     A = len(words)
@@ -714,7 +719,7 @@ def build_family(words: np.ndarray, brot: int = 8, j: int = 5, lowbits: int = 4,
         perm, sz = coded_layout(cw, d.shape[1], brot, cw2)
         if cw:
             deltas[k] = d = pad_affine(d, cw, cw2)
-        tasks.append((d, n_sel, brot, lowbits, sz, trials, k, perm))
+        tasks.append((d, n_sel, brot, lowbits, sz, trials, seed + k, perm))
     with ProcessPoolExecutor(jobs) as ex:  # decompositions in parallel; circuits do not pickle
         results = list(ex.map(_one, tasks))
     # When the full cache does not fit, the low monomials are cached one group at a time and each word's top
