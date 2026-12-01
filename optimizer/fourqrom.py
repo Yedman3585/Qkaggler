@@ -479,9 +479,21 @@ def batch_deltas(words: np.ndarray, j: int = J) -> np.ndarray:
 
 
 def build_family(words: np.ndarray, brot: int = BROT, j: int = J) -> list[km.Circuit]:
+    """Build a four-address loader family for the reachable word rows.
+
+    The physical selection register is a power of two wide.  For tables whose
+    reachable rows are not divisible by four, append zero rows only for the
+    unreachable addresses before forming four-address blocks.  The verifier
+    never queries those addresses, while the padding lets the paired loader
+    handle compact factorisations such as 9x126.
+    """
     A = len(words)
     n_sel = max(1, (A - 1).bit_length())
-    return [build_circuit(d, n_sel, brot=brot) for d in batch_deltas(words, j)]
+    deltas = batch_deltas(words, j)
+    extra = -A % 4
+    if extra:
+        deltas = np.pad(deltas, ((0, 0), (0, extra), (0, 0)))
+    return [build_circuit(d, n_sel, brot=brot) for d in deltas]
 
 
 def check(circuit: km.Circuit, delta: np.ndarray, repeats: int = 4, seed: int = 0, brot: int = BROT,

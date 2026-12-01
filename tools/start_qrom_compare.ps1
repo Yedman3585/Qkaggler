@@ -10,6 +10,7 @@ For a teammate, copy the NPZ outside Git and pass its local path via
 [CmdletBinding()]
 param(
     [string]$InputFactorization = 'runs\validate-safe-20261129-164345\9x126x45\refit.npz',
+    [ValidateSet('both', 'tensor', 'four')][string]$Mode = 'both',
     [double]$TargetScore = 253286626.95667428,
     [string]$RunName = (Get-Date -Format 'yyyyMMdd-HHmmss'),
     [switch]$PlanOnly
@@ -42,12 +43,17 @@ $runWsl = To-WslPath $runRoot
 $log = Join-Path $runRoot 'qrom.log'
 $commandFile = Join-Path $runRoot 'command.sh'
 
-$steps = foreach ($mode in @('tensor', 'four')) {
+$modes = if ($Mode -eq 'both') { @('tensor', 'four') } else { @($Mode) }
+$steps = foreach ($mode in $modes) {
     @"
 echo "=== qrom: $mode / 1-shot screen ==="
 mkdir -p '$runWsl/$mode'
 '$pythonWsl' -u '$buildWsl' '$inputWsl' '$runWsl/$mode/screen-submission' --brot 9 --qrom $mode --shots 1 --json '$runWsl/$mode/screen.json' || echo "=== qrom: $mode rejected during screen ==="
-'$pythonWsl' -c "import json, sys; result=json.load(open(sys.argv[1])); sys.exit(0 if result['score'] < float(sys.argv[2]) else 1)" '$runWsl/$mode/screen.json' '$TargetScore' && '$pythonWsl' -u '$buildWsl' '$inputWsl' '$runWsl/$mode/full-submission' --brot 9 --qrom $mode --shots 64 --json '$runWsl/$mode/full.json' || true
+if [ -f '$runWsl/$mode/screen.json' ]; then
+  '$pythonWsl' -c "import json, sys; result=json.load(open(sys.argv[1])); sys.exit(0 if result['score'] < float(sys.argv[2]) else 1)" '$runWsl/$mode/screen.json' '$TargetScore' && '$pythonWsl' -u '$buildWsl' '$inputWsl' '$runWsl/$mode/full-submission' --brot 9 --qrom $mode --shots 64 --json '$runWsl/$mode/full.json' || true
+else
+  echo "=== qrom: $mode has no accepted screen result; no 64-shot run ==="
+fi
 "@
 }
 
@@ -62,7 +68,7 @@ $($steps -join "`n")
 echo '=== QROM comparison complete ==='
 "@
 
-"input=$input`ntarget_score=$TargetScore`nmodes=tensor,four`nscreen_shots=1`npromoted_shots=64" | Set-Content -LiteralPath (Join-Path $runRoot 'run.txt')
+"input=$input`nmode=$Mode`ntarget_score=$TargetScore`nmodes=$($modes -join ',')`nscreen_shots=1`npromoted_shots=64" | Set-Content -LiteralPath (Join-Path $runRoot 'run.txt')
 [IO.File]::WriteAllText($commandFile, $linuxCommand, [Text.UTF8Encoding]::new($false))
 $commandWsl = To-WslPath $commandFile
 Write-Host "Run directory: $runRoot"
