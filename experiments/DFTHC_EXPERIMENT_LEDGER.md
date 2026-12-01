@@ -46,6 +46,7 @@ table.
 | b7 Tensor QROM on the exact milestone words | **Passed** | 280.99M, Q=405, T=14,786; 10.94% worse than incumbent. | Generic default Tensor is not an improvement. |
 | b7 Four QROM on the exact milestone words | **Passed** | 438.50M, Q=391, T=23,900. | Generic default Four is dominated; no repetition. |
 | Loader-family resource profile: milestone vs b7 Tensor | **Passed** | Static ANGLE Toffoli: 3,414 vs 4,143 (+729). Every Tensor circuit is worse by 37–57 static Toffoli. | The gap is family-wide, not a 2–4 circuit hotspot. Do not hand-tune isolated Tensor batches. |
+| Linearly redundant AND in the milestone loader (exact truth tables, 1,219 addresses) | **Passed** (analysis; circuits unchanged) | 0 of 3,414 CCX equal an XOR of live wires or of earlier ANDs; words match exactly. | **DO NOT REPEAT.** No CSE / CCX-to-CX savings; see the [record](results/2026-12-01-milestone-and-redundancy-DO-NOT-REPEAT.md). |
 
 Detailed records: [b7 signed-gauge comparison](results/2026-12-01-milestone-b7-gauge-qrom.md),
 [9-bit compact comparison](results/2026-12-01-qrom-compact-9bit.md),
