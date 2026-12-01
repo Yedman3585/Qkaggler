@@ -65,7 +65,7 @@ echo "=== $id ==="
 mkdir -p '$runWsl/$id'
 '$pythonWsl' -u '$quantizeWsl' '$seedWsl' '$runWsl/$id/rounded.npz' --brot 8 --lbfgs-until 0.3 --lbfgs-iters 1500 --stage-steps 1500 --final-steps 4000$codeArg$openArg || echo "=== $id quantize failed; retaining its log and continuing ==="
 if [ -f '$runWsl/$id/rounded.npz' ]; then
-  '$pythonWsl' -u '$finishWsl' '$runWsl/$id/rounded.npz' '$runWsl/$id' --brot 8 --target 19.98 --rounds 6 --outer 200 --inner 3000 --trials 6 --shots 64 || echo "=== $id finish failed; retaining its log and continuing ==="
+  '$pythonWsl' -u '$finishWsl' '$runWsl/$id/rounded.npz' '$runWsl/$id' --brot 8 --target 19.98 --rounds 6 --outer 200 --inner 3000 --trials 6 --shots 64 --skip-refit-over-mha 21.0 || echo "=== $id finish failed; retaining its log and continuing ==="
 else
   echo "=== $id skipped finish: rounded.npz was not written ==="
 fi

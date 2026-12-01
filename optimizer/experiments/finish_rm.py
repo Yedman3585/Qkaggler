@@ -38,17 +38,27 @@ def main() -> None:
     ap.add_argument('--shots', type=int, default=64)
     ap.add_argument('--trials', type=int, default=6)
     ap.add_argument('--no-refit', action='store_true', help='build the refined table as it is (a test of the pipeline)')
+    ap.add_argument('--skip-refit-over-mha', type=float,
+                    help='stop after refine when error_2 exceeds this value in mHa; avoids expensive '
+                         'weight-only refits for a quantised word table that is already far outside the limit')
     a = ap.parse_args()
     log = lambda *x: print(*x, flush=True)  # noqa: E731
     a.out.mkdir(parents=True, exist_ok=True)
     with np.load(a.rounded) as z:
         words2, w, deg = np.asarray(z['words'], np.int64), np.asarray(z['w'], np.float64), np.asarray(z['codes'], np.int64)
         coded, coded2 = [int(c) for c in z['coded']], []
-    onebody.refresh = partial(rmcode.refresh, deg=deg)   # `refine.assemble` and so `refit_al.solve` go through this
+    # rmcode.refresh needs the coded-word look-ahead table.  With no codes the
+    # ordinary onebody.refresh is both valid and cheaper; do not replace it.
+    if np.any(deg):
+        onebody.refresh = partial(rmcode.refresh, deg=deg)  # refine/refit_al retain the RM relation
     t0 = time.time()
     best, m = refine.refine(words2, w, a.brot, a.rounds, a.margin, 3000, log=log, coded=coded, coded2=coded2)
     log('refined', json.dumps(m), f'({time.time() - t0:.0f} s)')
     np.savez(a.out / 'refined.npz', **best, brot=a.brot, codes=deg)
+    if a.skip_refit_over_mha is not None and 1e3 * m['error_2'] > a.skip_refit_over_mha:
+        log(f"refined error_2 {1e3 * m['error_2']:.4f} mHa exceeds "
+            f"skip-refit threshold {a.skip_refit_over_mha:.4f} mHa; nothing built")
+        return
     data = {k: np.array(v) for k, v in best.items()} | {'brot': np.array(a.brot)}
     if not a.no_refit:
         best, m = refit_al.solve(data, a.target, a.margin, a.outer, a.inner, 3, log=log)
