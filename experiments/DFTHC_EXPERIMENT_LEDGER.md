@@ -54,6 +54,11 @@ Detailed records: [b7 signed-gauge comparison](results/2026-12-01-milestone-b7-g
 [exact-word loader sweep](results/2026-12-01-exact-word-loader-sweep.md), and
 [loader profile](results/2026-12-01-loader-profile.md).
 
+An external public portfolio review is recorded in
+[public-frontier-private-salt.md](2026-12-01-public-frontier-private-salt.md).
+Its 13,108-Toffoli chemistry family is a high-priority **import-and-verify**
+baseline, not a locally accepted replacement yet.
+
 ## Directions explicitly deprioritized
 
 These are not impossible in principle, but the present evidence makes them a
@@ -70,52 +75,32 @@ poor use of an overnight workstation:
 6. Selecting candidates by internal `D` penalty or continuous `error_2` alone.
    Neither is a Kaggle score.
 
-## Pending / currently running
-
-### Exact-word loader sweep
-
-Command:
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tools\start_nightly_loader_sweep.ps1"
-```
-
-The sweep first proves signed-gauge equivalence, then builds and 1-shot-screens
-nine independent loader-only variants on the unchanged milestone word table:
-
-- Tensor: `J=4,5,6`; low-address partition sizes 3 or 4; two decomposition
-  seeds for the `J=5, lowbits=4` control;
-- Four/banked: `J=2,3,4`.
-
-It retains errors per candidate and promotes only a screen winner below the
-milestone cost to 64 shots.  The first attempted run stopped before candidates
-started because `fourqrom` was not on Python's module path.  That launcher
-defect is fixed in commit `fb1cc45`; it is **not** evidence against any loader
-hypothesis.  Final output will be under
-`runs/loader-sweep-full-<timestamp>/candidates/results.json`.
-
 ## High-value untried work
 
 Ordered by expected information value rather than ease of implementation:
 
-1. **Port a stronger public banked/depth-aware loader as a complete family.**
+1. **Import and locally verify a stronger public loader family as a complete
+   family.**  The current target is the documented 13,108-Toffoli public
+   family; preserve its full provenance and test exact bytes before analysing
+   or modifying it.
+2. **Port a stronger public banked/depth-aware loader as a complete family.**
    The milestone reference intentionally uses mixed qubit counts (120/128)
    and reaction depths (9–82); Tensor uses 126 qubits and depth 11 everywhere.
    A whole-family port is the route most likely to reduce the systematic
    Toffoli gap.  Screen it first against the immutable milestone words.
-2. **Reverse-engineer the existing milestone loader contract.**  Compare its
+3. **Reverse-engineer the existing milestone loader contract.**  Compare its
    KMB instruction patterns, table padding, measurement uncomputation, ancilla
    reuse, and batch grouping against an exact candidate.  The deliverable is a
    documented primitive and a word-equivalence test, not a guessed rewrite.
-3. **Word-preserving optimisation.**  Explore only transformations that retain
+4. **Word-preserving optimisation.**  Explore only transformations that retain
    the decoded table exactly (or prove vector equality up to global signs) and
    use the official verifier after every candidate.  This can combine with a
    new loader without consuming the tiny chemistry error margin.
-4. **Quantisation-aware factorisation training.**  Start a new factorisation
+5. **Quantisation-aware factorisation training.**  Start a new factorisation
    with finite-bit rounding in the objective rather than shrinking continuously
    and hoping generic b7 rounding survives.  This is a separate, higher-risk
    chemistry track and must retain deliberate margin below 20 mHa before refit.
-5. **Independent invsqrt/DQI audit.**  Profile immutable passing circuits,
+6. **Independent invsqrt/DQI audit.**  Profile immutable passing circuits,
    isolate one reversible subroutine at a time, and verify several salts.  Do
    not mix these changes with DFTHC experiments; they provide portfolio value.
 

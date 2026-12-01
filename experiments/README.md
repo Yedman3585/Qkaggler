@@ -20,6 +20,15 @@ submission score.
 | 9x125x44 | 14.258 | 5.742 | compact |
 | 9x123x43 | 15.778 | 4.222 | compact |
 
+## Public frontier import
+
+The public 33.40 portfolio is documented in
+[2026-12-01-public-frontier-private-salt.md](2026-12-01-public-frontier-private-salt.md).
+It has **not** been locally reproduced yet.  Its DFTHC loader family is a
+better import target than extending the completed generic Tensor/Four sweep.
+Follow the documented immutable-archive import and official-verifier procedure
+before treating any external artifact as a baseline.
+
 ## Machine A: strict validation
 
 Run `../tools/start_nightly_validate.ps1 -Brot 8`. It promotes the two safest
