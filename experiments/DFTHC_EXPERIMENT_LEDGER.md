@@ -45,11 +45,13 @@ table.
 | Exact signed-gauge conversion of milestone b7 words | **Passed** | Minimum absolute decoded-vector overlap `0.9999999999999997`; physical metrics changed by at most floating-point noise. | Reusable, safe prerequisite for loaders that require signed gauge. |
 | b7 Tensor QROM on the exact milestone words | **Passed** | 280.99M, Q=405, T=14,786; 10.94% worse than incumbent. | Generic default Tensor is not an improvement. |
 | b7 Four QROM on the exact milestone words | **Passed** | 438.50M, Q=391, T=23,900. | Generic default Four is dominated; no repetition. |
+| Exact-word loader parameter sweep: Tensor J=4/5/6, lowbits=3/4, two seeds; Four J=2/3/4 | **Passed / rejected as recorded** | Best: Tensor J=5, lowbits=4, seed=101 at 280.96M (T=14,784, Q=405), still 10.93% worse. Tensor lowbits=3 variants exceeded 128 circuit qubits; every Four variant was dominated. | Close this grid; do not sweep nearby J, lowbits, or seeds. |
 | Loader-family resource profile: milestone vs b7 Tensor | **Passed** | Static ANGLE Toffoli: 3,414 vs 4,143 (+729). Every Tensor circuit is worse by 37–57 static Toffoli. | The gap is family-wide, not a 2–4 circuit hotspot. Do not hand-tune isolated Tensor batches. |
 
 Detailed records: [b7 signed-gauge comparison](results/2026-12-01-milestone-b7-gauge-qrom.md),
 [9-bit compact comparison](results/2026-12-01-qrom-compact-9bit.md),
 [RM experiment](results/2026-12-01-rm-safe.md), and
+[exact-word loader sweep](results/2026-12-01-exact-word-loader-sweep.md), and
 [loader profile](results/2026-12-01-loader-profile.md).
 
 ## Directions explicitly deprioritized
@@ -60,10 +62,12 @@ poor use of an overnight workstation:
 1. Re-running the same generic b7/b8 quantise → refine → refit route for the
    `9x127x45` / `9x126x45` / `9x125x44` shrink seeds.
 2. Re-running default b7 Tensor or Four QROM on the milestone table.
-3. Tweaking one or two Tensor circuits in isolation; its deficit occurs in all
+3. Extending the completed Tensor `J=4/5/6`, lowbits `3/4`, or Four `J=2/3/4`
+   parameter grid with nearby values or decomposition seeds.
+4. Tweaking one or two Tensor circuits in isolation; its deficit occurs in all
    15 batches.
-4. Re-running the recorded RM-safe configurations from the 9x143x42 seed.
-5. Selecting candidates by internal `D` penalty or continuous `error_2` alone.
+5. Re-running the recorded RM-safe configurations from the 9x143x42 seed.
+6. Selecting candidates by internal `D` penalty or continuous `error_2` alone.
    Neither is a Kaggle score.
 
 ## Pending / currently running
