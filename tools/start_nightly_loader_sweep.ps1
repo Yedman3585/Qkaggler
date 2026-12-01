@@ -59,7 +59,7 @@ export XLA_PYTHON_CLIENT_MEM_FRACTION=.60
 echo '=== exact signed-gauge proof ==='
 '$pythonWsl' -u '$gaugeWsl' '$inputWsl' '$runWsl/gauged.npz' --brot 7 --report '$runWsl/gauge.json' || exit 1
 echo '=== exact-word loader sweep: $Lane ==='
-'$pythonWsl' -u '$sweepWsl' '$runWsl/gauged.npz' '$runWsl/candidates' --lane '$Lane' --control-dir '$controlWsl' --target-score '$TargetScore' --promote-shots 64
+'$pythonWsl' -u '$sweepWsl' '$runWsl/gauged.npz' '$runWsl/candidates' --lane '$Lane' --control-dir '$controlWsl' --target-score '$TargetScore' --promote-shots 64 || exit 1
 echo '=== loader sweep complete ==='
 "@
 

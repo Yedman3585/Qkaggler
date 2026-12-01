@@ -8,10 +8,17 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 import traceback
 from pathlib import Path
 
 import numpy as np
+
+# This file lives in optimizer/experiments while the loader modules live one
+# directory above it.  The launcher deliberately invokes this file directly,
+# so make that sibling module location explicit instead of relying on the
+# caller's current directory.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from dfthcsos.example_submission.angle_k_reference_circuit import write_kmx_family
 from dfthcsos.verify import verify
