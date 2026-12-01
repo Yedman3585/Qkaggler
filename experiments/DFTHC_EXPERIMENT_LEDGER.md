@@ -76,11 +76,12 @@ because this ledger is the file both of us read.
 
 | ID | Hypothesis | What is being tried | Status |
 | --- | --- | --- | --- |
-| A | invsqrt: retune rotation angles | Linear program over the existing `Z_POW` angles to widen the worst phase margin (cheaper rotations), and drop rotations if the fit allows. | Pending |
-| B | DQI: spend the failure budget | Measure the milestone circuit's failures, Toffolis and qubits, then look for decoder work needed only in rare cases. | Pending |
+| A | invsqrt: retune rotation angles | Linear program over the existing `Z_POW` angles to widen the worst phase margin (cheaper rotations), and drop rotations if the fit allows. | **Closed, no gain** — [record](results/2026-12-01-invsqrt-retune-DO-NOT-REPEAT.md) |
+| B | DQI: spend the failure budget | Measure the milestone circuit's failures, Toffolis and qubits, then look for decoder work needed only in rare cases. | In progress: [baseline and profile](results/2026-12-01-dqi-baseline-and-profile.md) done; cuts need the generator source |
 
 Already checked and closed (see `results/*DO-NOT-REPEAT.md`): linearly
-redundant ANDs in the milestone chemistry loader and in milestone invsqrt.
+redundant ANDs in the milestone chemistry loader and in milestone invsqrt, and
+retuning the invsqrt rotation angles.
 
 ### Exact-word loader sweep
 

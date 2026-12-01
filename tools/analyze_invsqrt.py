@@ -94,9 +94,10 @@ def parse(text: str):
     return program
 
 
-def run(program, x_ids, num_qubits, xs, *, seed=0, screen=None, phases=True):
+def run(program, x_ids, num_qubits, xs, *, seed=0, screen=None, phases=True, record=None):
     """Interpret the circuit on inputs xs.  `screen` selects gates for the redundancy test:
-    None = every Toffoli-like gate, an empty set = none, else the given line numbers."""
+    None = every Toffoli-like gate, an empty set = none, else the given line numbers.
+    `record` (a dict) receives, per non-Clifford, non-T Z_POW line, the inputs it phases."""
     size = len(xs)
     ones = (1 << size) - 1
     rng = np.random.default_rng(seed)
@@ -172,6 +173,8 @@ def run(program, x_ids, num_qubits, xs, *, seed=0, screen=None, phases=True):
             kind = z_pow_class(angle)
             if kind != 'clifford':
                 counts[kind] += mask.bit_count() / size
+            if record is not None and kind == 'rotation':
+                record[number] = state[q[0]] & mask
             if phases:
                 phase[column(state[q[0]] & mask, size)] += np.uint64(half_turns_to_units(angle))
         elif op in ('HMR', 'R'):
