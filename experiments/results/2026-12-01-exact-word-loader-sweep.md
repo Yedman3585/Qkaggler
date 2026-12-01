@@ -16,7 +16,7 @@ The reference control passed the official 1-shot screen at 253,286,627
 | Builder / parameters | Official 1-shot cost | T | Q | ANGLE T | Outcome |
 | --- | ---: | ---: | ---: | ---: | --- |
 | milestone reference | 253,286,627 | 13,328 | 405 | 6,828 | incumbent |
-| Tensor, J=5, lowbits=4, seed=0 | 281,032,611 | 14,788 | 405 | 8,288 | 10.80% worse |
+| Tensor, J=5, lowbits=4, seed=0 | 281,032,611 | 14,788 | 405 | 8,288 | 10.95% worse |
 | Tensor, J=5, lowbits=4, seed=101 | 280,956,595 | 14,784 | 405 | 8,284 | best sweep candidate; 10.93% worse |
 | Tensor, J=4, lowbits=4 | 296,456,994 | 15,874 | 398 | 9,374 | 17.04% worse |
 | Tensor, J=6, lowbits=4 | 292,579,032 | 15,134 | 412 | 8,634 | 15.51% worse |
