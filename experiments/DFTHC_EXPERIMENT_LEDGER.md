@@ -25,9 +25,16 @@ Status vocabulary:
 | ANGLE circuits | 15 (`J=5`, b7) |
 | `error_1` / `error_2` | 19.995851 / 19.999800 mHa |
 
+The byte-exact public 33.40 chemistry component was subsequently imported and
+accepted by the local official verifier at **249,036,082.33492** (`T=13,108`,
+`Q=405`, `lambda_eff=46.910581858`, `error_2=19.999999962` mHa).  Its 15
+ANGLE loaders use **3,304 static CCX per pass**.  It is the present loader
+research baseline; the older 253.29M milestone remains a useful historical
+control only.
+
 The milestone is almost exactly on both 20 mHa limits.  A new loader is
 promoted to an expensive 64-shot verification only after a 1-shot official
-screen costs less than **253,286,627** using the same factorisation and word
+screen costs less than **249,036,083** using the same factorisation and word
 table.
 
 ## Completed experiments
@@ -47,6 +54,9 @@ table.
 | b7 Four QROM on the exact milestone words | **Passed** | 438.50M, Q=391, T=23,900. | Generic default Four is dominated; no repetition. |
 | Exact-word loader parameter sweep: Tensor J=4/5/6, lowbits=3/4, two seeds; Four J=2/3/4 | **Passed / rejected as recorded** | Best: Tensor J=5, lowbits=4, seed=101 at 280.96M (T=14,784, Q=405), still 10.93% worse. Tensor lowbits=3 variants exceeded 128 circuit qubits; every Four variant was dominated. | Close this grid; do not sweep nearby J, lowbits, or seeds. |
 | Loader-family resource profile: milestone vs b7 Tensor | **Passed** | Static ANGLE Toffoli: 3,414 vs 4,143 (+729). Every Tensor circuit is worse by 37–57 static Toffoli. | The gap is family-wide, not a 2–4 circuit hotspot. Do not hand-tune isolated Tensor batches. |
+| Public 33.40 `HMR` cleanup-CCX scan | **Passed / no candidate** | All 2,438 reachable forward/reverse states across 15 circuits, with eight HMR histories and a clean register-contract check: zero removable cleanup-CCX. | Do not spend a night on local `CCX -> HMR + CZ` edits of this family. |
+| Public 33.40 row-layout search | **Rejected** | Physics-preserving joint permutations of `(U,W,angle_words)`: original signed table has ANF proxy 3,250; strength-dealt and all 16 random layouts are 3,600. | The public address order is highly structured. Do not do blind row shuffles. |
+| Shared-product topology, safe portfolio | **Rejected** | Eight exact-table compiler topologies: best static total 4,141 CCX, Q=126; target is 3,304. Lowbits=3 reached Q=189; lowbits=5 reached 6,870 CCX. | Close these eight settings. The remaining `max` lane uses only disjoint margin-0/group/order/seed combinations. |
 
 Detailed records: [b7 signed-gauge comparison](results/2026-12-01-milestone-b7-gauge-qrom.md),
 [9-bit compact comparison](results/2026-12-01-qrom-compact-9bit.md),
@@ -79,28 +89,24 @@ poor use of an overnight workstation:
 
 Ordered by expected information value rather than ease of implementation:
 
-1. **Import and locally verify a stronger public loader family as a complete
-   family.**  The current target is the documented 13,108-Toffoli public
-   family; preserve its full provenance and test exact bytes before analysing
-   or modifying it.
-2. **Port a stronger public banked/depth-aware loader as a complete family.**
+1. **Port a stronger public banked/depth-aware loader as a complete family.**
    The milestone reference intentionally uses mixed qubit counts (120/128)
    and reaction depths (9–82); Tensor uses 126 qubits and depth 11 everywhere.
    A whole-family port is the route most likely to reduce the systematic
    Toffoli gap.  Screen it first against the immutable milestone words.
-3. **Reverse-engineer the existing milestone loader contract.**  Compare its
+2. **Reverse-engineer the existing milestone loader contract.**  Compare its
    KMB instruction patterns, table padding, measurement uncomputation, ancilla
    reuse, and batch grouping against an exact candidate.  The deliverable is a
    documented primitive and a word-equivalence test, not a guessed rewrite.
-4. **Word-preserving optimisation.**  Explore only transformations that retain
+3. **Word-preserving optimisation.**  Explore only transformations that retain
    the decoded table exactly (or prove vector equality up to global signs) and
    use the official verifier after every candidate.  This can combine with a
    new loader without consuming the tiny chemistry error margin.
-5. **Quantisation-aware factorisation training.**  Start a new factorisation
+4. **Quantisation-aware factorisation training.**  Start a new factorisation
    with finite-bit rounding in the objective rather than shrinking continuously
    and hoping generic b7 rounding survives.  This is a separate, higher-risk
    chemistry track and must retain deliberate margin below 20 mHa before refit.
-6. **Independent invsqrt/DQI audit.**  Profile immutable passing circuits,
+5. **Independent invsqrt/DQI audit.**  Profile immutable passing circuits,
    isolate one reversible subroutine at a time, and verify several salts.  Do
    not mix these changes with DFTHC experiments; they provide portfolio value.
 

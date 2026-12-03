@@ -5,9 +5,12 @@
 This is a research record distilled from the public Kaggle notebook
 [`33.40 LB | Which Circuits Survive Private Salt?`](https://www.kaggle.com/code/alexchilton/33-40-lb-which-circuits-survive-private-salt)
 (version 75 viewed on 2026-12-01), plus the public notebooks saved in this
-repository.  It is **not** a local reproduction yet.  None of the artifacts
-listed below may be called our result until their exact files are imported and
-accepted by our local official verifiers.
+repository.  The exact archive was imported as
+`data/external/imports/public-33.40294-fffb91fe` on 2026-12-02.  Local
+official verifiers accepted its DFTHC component at **249,036,082.33492** and
+its invsqrt component at **60,159.24979**.  The DQI verification remains
+unresolved: the exact default-salt run exhausted the local WSL memory, so its
+public-board claim is not treated as a local result.
 
 The notebook attributes the public artifacts to their original authors and is
 released under Apache-2.0.  Preserve each downloaded archive's `NOTICE`,
@@ -70,6 +73,13 @@ Then perform this sequence before any promotion:
    `dfthcsos`; save stdout, hashes, costs, qubits, and failure counts.
 5. Make no byte changes before that baseline receipt exists.  Any transformed
    file is a new candidate and needs a new full verification.
+
+Local receipts for the imported archive are under
+`runs/external-portfolio-20261202-021042/dfthcsos-default-salt.json` and
+`runs/external-portfolio-20261202-023530/invsqrt-default-salt.json` (run
+artifacts are intentionally not committed).  The DFTHC family is a legitimate
+immutable baseline for subsequent loader research; the complete portfolio is
+not yet a locally verified submission because DQI has no such receipt.
 
 ## Private-salt interpretation
 
