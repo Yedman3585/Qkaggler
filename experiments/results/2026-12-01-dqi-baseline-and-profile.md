@@ -54,5 +54,17 @@ failures each cut causes.  That needs the circuit's generator source; `NOTICE`
 names Kaggle dataset `syed3000/vqcc-own-circuit-portfolio` (Apache-2.0).
 No saving has been demonstrated.
 
+## That dataset does not build the milestone decoder (checked 2026-12-01)
+
+The downloaded `syed3000/vqcc-own-circuit-portfolio` (its README says v17, a
+28.71 stack; 18/18 checksums OK) has an 890-qubit `dqi.kmb` with SHA-256
+`a31716fa...`, 356,981 mean Toffolis (its README) and 359,597 static.  The
+milestone circuit has 327,946 mean and 332,642 static.  The dataset circuit has
+no `INFO_TAG` sections, and none of the milestone's tag names (nor `INFO_TAG`
+itself) occurs in the 639 source and text files of `dqi_generator`.  Its other
+two circuits are also behind the milestone (invsqrt 72,440 at 43 qubits;
+chemistry 295.0M).  B still needs the source of the milestone decoder; `NOTICE`
+also names Atakan Aldemir and Areeb Ali.
+
 Reproduce the first two tables with
 `tools/start_dqi_probe.ps1` and the official verifier.
