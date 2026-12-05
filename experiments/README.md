@@ -19,17 +19,18 @@ The public 32.86114 milestone submission is the immutable baseline. Its
 
 ## Current unattended run
 
-The only current high-value unattended run is the time-indexed invsqrt phase
-miner.  From the inner repository root, use:
+The current high-value unattended screen is the independent invsqrt branch
+census. From the inner repository root, use:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tools\start_nightly_invsqrt_phase_miner.ps1" -FullVerify
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tools\start_nightly_invsqrt_branch_census.ps1" -Inputs 4096 -Repeats 16 -MaxBranches 64 -FullVerify
 ```
 
-It examines whether the `b1408` phase-only branch of the verified public
-36-qubit circuit can be replaced by a lower-cost deferred `Z/CZ` repayment.
-No circuit is emitted unless a GF(2) expression passes independent held-out
-phase samples; official verification runs only for an emitted candidate.
+It checks whether other independent measurement-uncompute branches of the
+verified public 36-qubit circuit contain directly removable work.  Each branch
+is tested whole and with only its conditional Toffoli-like gates removed. No
+circuit is emitted unless `x`, scratch, and sampled phase all agree; official
+verification runs only for an emitted candidate.
 
 The `nightly-20261127-013727` GPU shrink run generated the following continuous
 factorisations. `error_2` is before 7-bit quantisation and is **not** a

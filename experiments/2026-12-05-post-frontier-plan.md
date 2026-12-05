@@ -92,6 +92,16 @@ no circuit, as intended.  This rules out a replay of the same `b1408`
 time-indexed linear/quadratic (`Z/CZ`) feature library; increasing `MaxTerms`,
 changing the seed, or repeating the scan is not useful.
 
+The next bounded invsqrt screen is
+`tools/start_nightly_invsqrt_branch_census.ps1`.  It excludes `b1408` and
+tests each other independent HMR branch in two forms: whole-branch removal and
+removal of only its conditional Toffoli-like gates while retaining existing
+phase corrections.  It accepts a KMB only when sampled `x`, scratch, and phase
+all agree.  An eight-branch smoke established that the first family
+(`b1613`, `b1604`, `b1606`, ...) restores value and scratch but has a half-turn
+phase discrepancy; no candidate was emitted.  The census is therefore a
+funnel for ranking real phase-only leads, not a claim of a score improvement.
+
 Even perfect removal of a branch that fires half the time saves only roughly
 17.5 mean Toffolis, about 1% of invsqrt cost.  Its value is proving a reusable
 method and opening several such branches; it is not alone a 35x solution.
