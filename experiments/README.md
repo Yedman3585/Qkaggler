@@ -37,6 +37,13 @@ sample candidates, resume the hash-seeded screens without repeating the census:
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tools\screen_invsqrt_branch_candidates.ps1" -RunName nightly-20261205-branch-census -FullVerify
 ```
 
+For the next finer-grained hypothesis, test individual conditional Toffoli
+gates and cheap phase replacements:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tools\start_nightly_invsqrt_toffoli_ablation.ps1" -Inputs 4096 -Repeats 16 -MaxBranches 16 -MaxGates 64 -FullVerify
+```
+
 The `nightly-20261127-013727` GPU shrink run generated the following continuous
 factorisations. `error_2` is before 7-bit quantisation and is **not** a
 submission score.

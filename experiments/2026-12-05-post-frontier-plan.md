@@ -116,6 +116,14 @@ the 30 screened independent branches.  Do not rerun this census or reverify
 these six KMBs; retain their measured phase-only behaviour only as input for a
 future joint phase-polynomial or reversible-cone construction.
 
+The next finer screen is `tools/start_nightly_invsqrt_toffoli_ablation.ps1`.
+It deletes each conditional Toffoli-like gate one at a time in the largest
+independent branches and, for CCX, also tries cheap conditional `CZ`/`Z`
+replacements.  A one-gate smoke on `b1613` preserved value and scratch but no
+variant preserved phase, so this is a bounded search rather than a presumed
+improvement.  It is useful because whole-branch deletion can hide a locally
+redundant gate behind a necessary phase gate.
+
 Even perfect removal of a branch that fires half the time saves only roughly
 17.5 mean Toffolis, about 1% of invsqrt cost.  Its value is proving a reusable
 method and opening several such branches; it is not alone a 35x solution.
