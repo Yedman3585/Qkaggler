@@ -109,6 +109,12 @@ for a stochastic circuit: changing the KMB changes its hash-derived HMR random
 stream, so equality under common exploratory seeds is only a prefilter.  Use
 `tools/screen_invsqrt_branch_candidates.ps1` to resume all remaining official
 candidate screens; a rejection is recorded and does not stop the next one.
+That screen has now completed: **all six of six** sample candidates failed the
+official fast screen, at `x=1..68`, each with an exact half-turn error.  Thus
+single-branch deletion without a new, seed-robust phase synthesis is closed for
+the 30 screened independent branches.  Do not rerun this census or reverify
+these six KMBs; retain their measured phase-only behaviour only as input for a
+future joint phase-polynomial or reversible-cone construction.
 
 Even perfect removal of a branch that fires half the time saves only roughly
 17.5 mean Toffolis, about 1% of invsqrt cost.  Its value is proving a reusable
