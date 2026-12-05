@@ -30,7 +30,12 @@ It checks whether other independent measurement-uncompute branches of the
 verified public 36-qubit circuit contain directly removable work.  Each branch
 is tested whole and with only its conditional Toffoli-like gates removed. No
 circuit is emitted unless `x`, scratch, and sampled phase all agree; official
-verification runs only for an emitted candidate.
+verification runs only for an emitted candidate. For a completed run with
+sample candidates, resume the hash-seeded screens without repeating the census:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tools\screen_invsqrt_branch_candidates.ps1" -RunName nightly-20261205-branch-census -FullVerify
+```
 
 The `nightly-20261127-013727` GPU shrink run generated the following continuous
 factorisations. `error_2` is before 7-bit quantisation and is **not** a

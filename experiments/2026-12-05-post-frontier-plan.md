@@ -102,6 +102,14 @@ all agree.  An eight-branch smoke established that the first family
 phase discrepancy; no candidate was emitted.  The census is therefore a
 funnel for ranking real phase-only leads, not a claim of a score improvement.
 
+The first full census (`4,096` inputs × `16` draws) covered 30 eligible
+branches and emitted six *sample* candidates.  The first fast official screen,
+`toffoli_only-b474`, failed with a half-turn error at `x=68`.  This is expected
+for a stochastic circuit: changing the KMB changes its hash-derived HMR random
+stream, so equality under common exploratory seeds is only a prefilter.  Use
+`tools/screen_invsqrt_branch_candidates.ps1` to resume all remaining official
+candidate screens; a rejection is recorded and does not stop the next one.
+
 Even perfect removal of a branch that fires half the time saves only roughly
 17.5 mean Toffolis, about 1% of invsqrt cost.  Its value is proving a reusable
 method and opening several such branches; it is not alone a 35x solution.

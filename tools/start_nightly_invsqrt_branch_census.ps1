@@ -68,11 +68,24 @@ for candidate in "`${candidates[@]}"; do
   stem=`$(basename "`$candidate" .kmb)
   fast="`${census_root}/`${stem}-fast.json"
   echo "=== `$stem / fast official screen ==="
+  set +e
   '$pythonWsl' -u '$verifierWsl' "`$candidate" --max-x 16384 --shots-per-x 64 --batch-size 256 --max-workers 1 | tee "`$fast"
-  if grep -q '"status"[[:space:]]*:[[:space:]]*"PASS"' "`$fast" && [ '$full' = '1' ]; then
+  fast_status=`${PIPESTATUS[0]}
+  set -e
+  if [ "`$fast_status" -ne 0 ]; then
+    echo "=== `$stem rejected during fast screen; continuing ==="
+    continue
+  fi
+  if [ '$full' = '1' ]; then
     full_result="`${census_root}/`${stem}-full-default.json"
     echo "=== `$stem / full official default salt ==="
+    set +e
     '$pythonWsl' -u '$verifierWsl' "`$candidate" --batch-size 256 --max-workers 1 | tee "`$full_result"
+    full_status=`${PIPESTATUS[0]}
+    set -e
+    if [ "`$full_status" -ne 0 ]; then
+      echo "=== `$stem rejected during full default screen; continuing ==="
+    fi
   fi
 done
 echo '=== invsqrt branch census complete ==='
