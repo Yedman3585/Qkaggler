@@ -94,6 +94,24 @@ some expected cost for different observed failure behaviour.  Select between
 them only after local multi-salt runs on the exact bytes.  Do not claim that
 any of these removes private-salt risk.
 
+## 2026-12-05 invsqrt reachability evidence
+
+The public 36-qubit invsqrt circuit was screened over all 3,133,452 legal
+inputs and eight independent HMR-outcome assignments by
+`optimizer/experiments/invsqrt_reachable_scan.py`.  It found one dead
+conditional `CCX q28 q20 q19 if b2124`; `b2124` is never written, so the gate
+never executes.  Removing it produced a 35,470-operation circuit which passed
+the official full verifier at default, `phase-s1`, and `phase-s2`, but had no
+meaningful mean-Toffoli saving.  It is a verified control, not a submission
+improvement.
+
+The scan also identified a separate semantic lead: `HMR q24 b1408` controls a
+35-CCX cleanup branch.  Disabling the branch passes value/scratch checks in a
+fast official screen until it fails by a half-turn phase at `x=10`.  The branch
+may therefore be replaceable by deferred phase repair.  A direct quadratic
+GF(2) repayment fit failed at five fixed circuit snapshots; any continuation
+must use a time-indexed wire/pair feature search and full verifier promotion.
+
 ## Implication for the 35 target
 
 Moving a 33.4029 geometric mean to 35 requires about a 4.78% GM increase.  If
@@ -106,14 +124,15 @@ parameter sweep.
 Recommended independent tracks after the imported public portfolio has a
 local receipt:
 
-1. **DQI:** redesign the selector/decoder or its reversible schedule; screen
-   every candidate on several salts before comparing cost.
+1. **invsqrt:** run a time-indexed deferred-phase-repair search on `b1408` and
+   then pursue an arithmetic/pipeline or width-level construction.  A single
+   repair cannot supply a 13% one-track cut, but it can establish a reusable
+   compiler method.
 2. **DFTHC:** work from the 13,108-Toffoli loader family and search coupled
    word descent, dead-word placement, and batch-local loader recompilation.
    Do not return to the closed generic Tensor/Four grid.
-3. **invsqrt:** pursue an arithmetic/pipeline or width-level change.  Pure
-   angle tuning and phase-repair polish are unlikely to supply a 13% one-track
-   cost cut.
+3. **DQI:** redesign the selector/decoder or its reversible schedule; first
+   obtain an exact multi-salt baseline under a sufficiently provisioned WSL.
 
 Keep these lanes separate.  Every candidate needs its exact source hash,
 generation command, official receipt, and a decision (promote, retain as

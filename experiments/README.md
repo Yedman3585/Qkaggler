@@ -1,5 +1,14 @@
 # Next experiment lanes
 
+## Current team plan
+
+The current post-public-frontier plan is
+[2026-12-05-post-frontier-plan.md](2026-12-05-post-frontier-plan.md).  It
+supersedes the old machine-lane suggestions below: the public `dfthcsos` and
+`invsqrt` components have now passed local official verification, while exact
+DQI remains blocked by WSL memory.  The older text is retained as historical
+context for the completed shrink/RM/QROM experiments.
+
 The public 32.86114 milestone submission is the immutable baseline. Its
 `dfthcsos` chemistry component was reproduced with the official verifier:
 
@@ -24,10 +33,10 @@ submission score.
 
 The public 33.40 portfolio is documented in
 [2026-12-01-public-frontier-private-salt.md](2026-12-01-public-frontier-private-salt.md).
-It has **not** been locally reproduced yet.  Its DFTHC loader family is a
-better import target than extending the completed generic Tensor/Four sweep.
-Follow the documented immutable-archive import and official-verifier procedure
-before treating any external artifact as a baseline.
+Its imported DFTHC and invsqrt components have passed their local official
+verifiers; DQI has not, because the exact default-salt run exhausted WSL
+memory.  Its DFTHC loader family is the research baseline, not the generic
+Tensor/Four family.
 
 ## Machine A: strict validation
 
