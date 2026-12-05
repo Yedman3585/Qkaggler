@@ -72,15 +72,22 @@ measurement branch `b1408`.
   the branch (2,064 sampled `b1408=1` rows).  A one-location `Z/CZ` repayment
   is ruled out by this evidence.
 
-Next implementation: a **time-indexed GF(2) phase miner**.  It must collect
-later wire and wire-pair features at multiple legal insertion points, seek a
-small representation of the half-turn discrepancy, write a candidate with
-conditional `Z/CZ` repayments, then apply this promotion ladder:
+The implemented **time-indexed GF(2) phase miner** is
+`tools/start_nightly_invsqrt_phase_miner.ps1`.  It collects later wire and
+wire-pair features at multiple legal insertion points, seeks a small
+representation of the half-turn discrepancy, and writes a candidate with
+conditional `Z/CZ` repayments only when it also matches held-out input values.
+Its promotion ladder is:
 
 1. independent held-out phase samples;
 2. official fast verifier;
 3. full default, `phase-s1`, and `phase-s2` verifiers;
 4. only then compare mean Toffoli cost.
+
+The short smoke run (64 input values, four cuts) found a 21-term training fit
+which failed all 32 held-out rows.  It emitted no circuit, as intended.  The
+next useful run is the full 1,536-input / eight-HMR-draw / 32-cut scan; it is
+the current highest-value unattended experiment.
 
 Even perfect removal of a branch that fires half the time saves only roughly
 17.5 mean Toffolis, about 1% of invsqrt cost.  Its value is proving a reusable

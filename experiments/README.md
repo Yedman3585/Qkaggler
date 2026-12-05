@@ -17,6 +17,20 @@ The public 32.86114 milestone submission is the immutable baseline. Its
 - resources: `13328` Toffolis, `405` qubits
 - 7-bit words, batch size 5, 15 ANGLE circuits
 
+## Current unattended run
+
+The only current high-value unattended run is the time-indexed invsqrt phase
+miner.  From the inner repository root, use:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tools\start_nightly_invsqrt_phase_miner.ps1" -FullVerify
+```
+
+It examines whether the `b1408` phase-only branch of the verified public
+36-qubit circuit can be replaced by a lower-cost deferred `Z/CZ` repayment.
+No circuit is emitted unless a GF(2) expression passes independent held-out
+phase samples; official verification runs only for an emitted candidate.
+
 The `nightly-20261127-013727` GPU shrink run generated the following continuous
 factorisations. `error_2` is before 7-bit quantisation and is **not** a
 submission score.
