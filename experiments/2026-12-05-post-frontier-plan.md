@@ -85,9 +85,12 @@ Its promotion ladder is:
 4. only then compare mean Toffoli cost.
 
 The short smoke run (64 input values, four cuts) found a 21-term training fit
-which failed all 32 held-out rows.  It emitted no circuit, as intended.  The
-next useful run is the full 1,536-input / eight-HMR-draw / 32-cut scan; it is
-the current highest-value unattended experiment.
+which failed all 32 held-out rows.  The full scan completed on 2026-12-05 with
+4,096 disjoint inputs, eight HMR draws each, and 32 legal cuts: its 3,098-rank
+training fit used 1,556 terms and **failed the held-out inputs**.  It emitted
+no circuit, as intended.  This rules out a replay of the same `b1408`
+time-indexed linear/quadratic (`Z/CZ`) feature library; increasing `MaxTerms`,
+changing the seed, or repeating the scan is not useful.
 
 Even perfect removal of a branch that fires half the time saves only roughly
 17.5 mean Toffolis, about 1% of invsqrt cost.  Its value is proving a reusable

@@ -320,8 +320,10 @@ def main() -> int:
         write_candidate(header, disabled, args.bit, selected, candidate)
         report["candidate"] = str(candidate)
         print(f"wrote candidate {candidate}", flush=True)
-    elif expression.get("solved") and len(selected) > args.max_terms:
-        report["decision"] = f"sample fit needs {len(selected)} terms; withheld above --max-terms"
+    elif not (expression.get("solved") and expression.get("train_exact") and expression.get("validation_exact")):
+        report["decision"] = "no held-out exact Z/CZ representation in the selected time-indexed feature library"
+    elif len(selected) > args.max_terms:
+        report["decision"] = f"held-out fit needs {len(selected)} terms; withheld above --max-terms"
     else:
         report["decision"] = "no held-out exact Z/CZ representation in the selected time-indexed feature library"
     (args.output / "phase-miner.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
