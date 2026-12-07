@@ -64,6 +64,16 @@ def quantized_ste(theta: jnp.ndarray, brot: int) -> jnp.ndarray:
     return theta + jax.lax.stop_gradient(rounded - theta)
 
 
+def words_to_theta(words: np.ndarray, brot: int) -> np.ndarray:
+    """Recover signed-gauge theta/pi from the two-body word table."""
+    scale = 1 << (brot - 1)
+    # A projector is invariant under a half-turn of an individual Givens
+    # angle (the affected vector only changes global sign).  Fold the public
+    # 2*scale residue into the signed interval [-scale/2, scale/2).
+    signed = ((words + scale // 2) % scale) - scale // 2
+    return signed.astype(np.float64) / scale
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("structure", type=Path)
@@ -86,12 +96,33 @@ def main() -> None:
     prob = fastfit.problem(ref, frozen, dtype)
 
     with np.load(a.structure, allow_pickle=False) as z:
-        U0 = np.asarray(z["U"], np.float64)
-        W0 = np.asarray(z["W"], np.float64)
-    R, B, N = U0.shape
-    edges = encode.log_depth_tree(N)
-    theta0 = encode.signed_angles(U0.reshape(-1, N), edges)
+        input_edges = np.asarray(z["tree_edges"], np.int64) if "tree_edges" in z.files else None
+        # Prefer an existing word table when present (refined/refit archives
+        # also carry a decoded U for diagnostics).
+        if "U" in z.files and "words" not in z.files and "angle_words" not in z.files:
+            U0 = np.asarray(z["U"], np.float64)
+            W0 = np.asarray(z["W"], np.float64)
+            R, B, N = U0.shape
+            edges = input_edges if input_edges is not None else encode.log_depth_tree(N)
+            theta0 = encode.signed_angles(U0.reshape(-1, N), edges)
+            source_kind = "continuous"
+        else:
+            U_orig = np.asarray(z["U"], np.float64) if "U" in z.files else None
+            words0 = np.asarray(z["words" if "words" in z.files else "angle_words"], np.int64)
+            W0 = np.asarray(z["w" if "w" in z.files else "W"], np.float64)
+            R, B, _ = W0.shape
+            N = words0.shape[1] + 1 if words0.ndim == 2 else 76
+            if words0.shape[0] != R * B:
+                words0 = words0[-R * B:]
+            edges = input_edges if input_edges is not None else encode.log_depth_tree(N)
+            theta0 = words_to_theta(words0, a.brot)
+            U0 = np.asarray(encode.decode(np.mod(words0, 1 << a.brot), edges, a.brot), np.float64).reshape(R, B, N)
+            source_kind = "quantized-words"
     theta0 = np.clip(theta0, -0.5, 0.5 - 1.0 / (1 << (a.brot - 1)))
+    if source_kind == "quantized-words" and U_orig is not None:
+        ov = np.abs(np.sum(U0.reshape(-1, N) * U_orig.reshape(-1, N), axis=1))
+        print(json.dumps({"word_source_min_overlap": float(ov.min()),
+                          "word_source_mean_overlap": float(ov.mean())}), flush=True)
 
     def objective(params):
         theta, w = params
@@ -124,7 +155,7 @@ def main() -> None:
     step = 0
     best = float("inf")
     best_params = params
-    print(f"start {U0.shape} brot={a.brot} error_2 is quantized-forward", flush=True)
+    print(f"start {U0.shape} brot={a.brot} source={source_kind} error_2 is quantized-forward", flush=True)
     (_, (init_eps, init_D)), _ = value_and_grad(params)
     print(json.dumps({"step": 0, "error_2_mHa": 1e3 * float(init_eps),
                       "D": float(init_D), "seconds": time.time() - t0}), flush=True)
@@ -147,8 +178,11 @@ def main() -> None:
     tq_best = quantized_ste(jnp.asarray(theta_best, dtype), a.brot)
     U_best = np.asarray(decode_theta(tq_best, edges), dtype=np.float64).reshape(R, B, N)
     w_best = np.asarray(w_best, dtype=np.float64)
+    words_best = np.mod(np.rint(np.asarray(tq_best) * (1 << (a.brot - 1))), 1 << a.brot).astype(np.int64)
     a.out.parent.mkdir(parents=True, exist_ok=True)
-    np.savez(a.out, U=U_best, W=w_best, H2_I=w_best.sum(axis=1), **shifts)
+    np.savez(a.out, words=words_best, w=w_best, brot=a.brot,
+             U=U_best, W=w_best, H2_I=w_best.sum(axis=1),
+             coded=np.asarray([], np.int64), coded2=np.asarray([], np.int64), **shifts)
     print("saved", a.out, "best_error_2_mHa", 1e3 * best, flush=True)
 
 
