@@ -13,6 +13,7 @@ param(
     [ValidateRange(7, 12)][int]$Brot = 7,
     [double]$LearningRate = 1e-5,
     [double]$FinalLearningRate = 1e-7,
+    [ValidateSet('C45', 'C44', 'both')][string]$Lane = 'C44',
     [string]$RunName = (Get-Date -Format 'yyyyMMdd-HHmmss'),
     [switch]$PlanOnly
 )
@@ -27,6 +28,9 @@ $rawCandidates = @(
     @{ Id = 'C45'; File = $Start45 },
     @{ Id = 'C44'; File = $Start44 }
 )
+if ($Lane -ne 'both') {
+    $rawCandidates = @($rawCandidates | Where-Object { $_.Id -eq $Lane })
+}
 
 function To-WslPath([string]$Path) {
     $absolute = [IO.Path]::GetFullPath($Path)
@@ -87,7 +91,9 @@ $($commandSteps -join "`n")
 echo '=== local-word STE sweep complete ==='
 "@
 
-"steps=$Steps`nbrot=$Brot`nlr=$LearningRate`nlr_final=$FinalLearningRate`nC45=$($candidates[0].File)`nC44=$($candidates[1].File)" | Set-Content -LiteralPath (Join-Path $runRoot 'run.txt')
+$runLines = @("steps=$Steps", "brot=$Brot", "lr=$LearningRate", "lr_final=$FinalLearningRate", "lane=$Lane")
+foreach ($candidate in $candidates) { $runLines += "$($candidate.Id)=$($candidate.File)" }
+$runLines -join "`n" | Set-Content -LiteralPath (Join-Path $runRoot 'run.txt')
 [IO.File]::WriteAllText($commandFile, $linuxCommand, [Text.UTF8Encoding]::new($false))
 Write-Host "Run directory: $runRoot"
 Write-Host "Log: $log"
