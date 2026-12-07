@@ -186,7 +186,7 @@ def main() -> None:
     a.out.parent.mkdir(parents=True, exist_ok=True)
     h2_i = source_h2_i if source_h2_i is not None else w_best.sum(axis=1)
     np.savez(a.out, words=words_best, w=w_best, brot=a.brot,
-             U=U_best, W=w_best, H2_I=h2_i,
+             U=U_best, W=w_best, H2_I=h2_i, tree_edges=edges,
              coded=np.asarray([], np.int64), coded2=np.asarray([], np.int64), **shifts)
     print("saved", a.out, "best_error_2_mHa", 1e3 * best, flush=True)
 
