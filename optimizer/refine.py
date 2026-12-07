@@ -217,13 +217,13 @@ def official(data: dict, brot: int) -> dict:
 
 
 def refine(words2: np.ndarray, w: np.ndarray, brot: int = 10, rounds: int = 3, margin: float = 0.002,
-           maxiter: int = 3000, log=print, coded=(), coded2=()) -> tuple[dict, dict]:
+           maxiter: int = 3000, log=print, coded=(), coded2=(), edges: np.ndarray | None = None) -> tuple[dict, dict]:
     """Offsets for fixed two-body words and weights: alternate column rotations and L-BFGS on lambda_eff.
 
     Returns the best factorization (with the full word table, one-body rows from the final h1') and
     its official metrics.
     """
-    edges = encode.log_depth_tree()
+    edges = encode.log_depth_tree() if edges is None else np.asarray(edges, np.int64)
     R, B, C = w.shape
     N = edges.shape[0] + 1
     u = encode.decode(words2, edges, brot).reshape(R, B, N)
@@ -263,15 +263,17 @@ def main() -> None:
             U, w = np.asarray(z['U'], np.float64), np.asarray(z['W'], np.float64)
         words2 = encode.to_words(encode.tree_angles(U.reshape(-1, U.shape[2]), encode.log_depth_tree()), a.brot)
         coded, coded2 = [], []
+        edges = None
     else:
         with np.load(a.quantized) as z:
             words2, w = np.asarray(z['words'], np.int64), np.asarray(z['w'], np.float64)
             coded = [int(c) for c in z['coded']] if 'coded' in z.files else []
             coded2 = [int(c) for c in z['coded2']] if 'coded2' in z.files else []
+            edges = np.asarray(z['tree_edges'], np.int64) if 'tree_edges' in z.files else None
     if coded:
         print(f'coded bit 0 in {len(coded)} word columns: kept affine per address block in the one-body rows too')
     best, best_m = refine(words2, w, a.brot, a.rounds, a.margin, a.maxiter, log=lambda *x: print(*x, flush=True),
-                          coded=coded, coded2=coded2)
+                          coded=coded, coded2=coded2, edges=edges)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     np.savez(a.out, **best, brot=a.brot)
     print('RESULT', json.dumps(best_m))
