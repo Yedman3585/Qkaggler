@@ -96,6 +96,10 @@ def main() -> None:
     prob = fastfit.problem(ref, frozen, dtype)
 
     with np.load(a.structure, allow_pickle=False) as z:
+        # Keep the source identity shift for downstream refine/refit.  It is
+        # not derivable from ``w.sum(axis=1)``: H2_I is an independently
+        # optimized offset with shape (R, C).
+        source_h2_i = np.asarray(z["H2_I"], np.float64) if "H2_I" in z.files else None
         input_edges = np.asarray(z["tree_edges"], np.int64) if "tree_edges" in z.files else None
         # Prefer an existing word table when present (refined/refit archives
         # also carry a decoded U for diagnostics).
@@ -180,8 +184,9 @@ def main() -> None:
     w_best = np.asarray(w_best, dtype=np.float64)
     words_best = np.mod(np.rint(np.asarray(tq_best) * (1 << (a.brot - 1))), 1 << a.brot).astype(np.int64)
     a.out.parent.mkdir(parents=True, exist_ok=True)
+    h2_i = source_h2_i if source_h2_i is not None else w_best.sum(axis=1)
     np.savez(a.out, words=words_best, w=w_best, brot=a.brot,
-             U=U_best, W=w_best, H2_I=w_best.sum(axis=1),
+             U=U_best, W=w_best, H2_I=h2_i,
              coded=np.asarray([], np.int64), coded2=np.asarray([], np.int64), **shifts)
     print("saved", a.out, "best_error_2_mHa", 1e3 * best, flush=True)
 
