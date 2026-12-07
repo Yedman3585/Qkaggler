@@ -125,6 +125,9 @@ def main() -> None:
     best = float("inf")
     best_params = params
     print(f"start {U0.shape} brot={a.brot} error_2 is quantized-forward", flush=True)
+    (_, (init_eps, init_D)), _ = value_and_grad(params)
+    print(json.dumps({"step": 0, "error_2_mHa": 1e3 * float(init_eps),
+                      "D": float(init_D), "seconds": time.time() - t0}), flush=True)
     while step < a.steps:
         lr = a.lr * (a.lr_final / a.lr) ** (step / max(a.steps, 1))
         params, state, loss, eps, D = run_chunk(params, state, lr)
@@ -138,7 +141,11 @@ def main() -> None:
                               "seconds": time.time() - t0}), flush=True)
 
     theta_best, w_best = (np.asarray(x) for x in best_params)
-    U_best = np.asarray(decode_theta(jnp.asarray(theta_best, dtype), edges), dtype=np.float64).reshape(R, B, N)
+    # Persist the same quantized forward state that was optimized.  Saving
+    # the continuous theta here would quantize a second time in quantize.py
+    # and silently produce a different word table.
+    tq_best = quantized_ste(jnp.asarray(theta_best, dtype), a.brot)
+    U_best = np.asarray(decode_theta(tq_best, edges), dtype=np.float64).reshape(R, B, N)
     w_best = np.asarray(w_best, dtype=np.float64)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     np.savez(a.out, U=U_best, W=w_best, H2_I=w_best.sum(axis=1), **shifts)
