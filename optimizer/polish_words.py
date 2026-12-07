@@ -139,18 +139,21 @@ def refit_w(p: Polisher, iters: int = 2000) -> np.ndarray:
 
 
 def polish(words: np.ndarray, w: np.ndarray, sweeps: int = 4, log=print, steps=(-1, 1), brot: int = 10,
-           S: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray]:
+           S: np.ndarray | None = None, edges: np.ndarray | None = None,
+           h2_i: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray]:
     """Sweeps of exact word moves (by `steps`), each followed by a w refit; returns the new (words, w).
 
     `S` is the one-body shift of the target (default: our own, from `paths.SHIFTS`)."""
     R, B, C = w.shape
-    edges = encode.log_depth_tree()
+    edges = encode.log_depth_tree() if edges is None else np.asarray(edges, np.int64)
     N = edges.shape[0] + 1
     ref = load_reference(check_fcidump())
     u0 = encode.decode(words, edges, brot).reshape(R, B, N)
     if S is None:
         with np.load(SHIFTS) as z:
-            _, _, S, _ = native_inputs({'U': u0, 'W': w, 'H2_I': w.sum(axis=1), 'H1_I': z['H1_I'],
+            _, _, S, _ = native_inputs({'U': u0, 'W': w,
+                                        'H2_I': w.sum(axis=1) if h2_i is None else h2_i,
+                                        'H1_I': z['H1_I'],
                                         'Hsym_lower': z['Hsym_lower']})
     T = np.asarray(ref['tei'], np.float64).reshape(N * N, N * N).copy()
     eye = np.eye(N).ravel()
@@ -184,10 +187,21 @@ def main() -> None:
     ap.add_argument('--brot', type=int, default=10)
     a = ap.parse_args()
     with np.load(a.rounded) as z:
-        words, w = np.asarray(z['words'], np.int64), np.asarray(z['w'], np.float64)
-    words, w = polish(words, w, a.sweeps, log=lambda *x: print(*x, flush=True), steps=tuple(a.steps), brot=a.brot)
+        arrays = {key: np.array(z[key]) for key in z.files}
+    edges = np.asarray(arrays['tree_edges'], np.int64) if 'tree_edges' in arrays else encode.log_depth_tree()
+    if 'words' in arrays:
+        words = np.asarray(arrays['words'], np.int64)
+    elif 'angle_words' in arrays:
+        words = np.asarray(arrays['angle_words'], np.int64)[len(edges):]
+    else:
+        raise ValueError('input must carry words or angle_words')
+    w = np.asarray(arrays['w'] if 'w' in arrays else arrays['W'], np.float64)
+    h2_i = np.asarray(arrays['H2_I'], np.float64) if 'H2_I' in arrays else None
+    words, w = polish(words, w, a.sweeps, log=lambda *x: print(*x, flush=True), steps=tuple(a.steps),
+                      brot=a.brot, edges=edges, h2_i=h2_i)
     a.out.parent.mkdir(parents=True, exist_ok=True)
-    np.savez(a.out, words=words, w=w, brot=a.brot)
+    arrays.update(words=words, w=w, W=w, brot=np.asarray(a.brot, np.int64), tree_edges=edges)
+    np.savez(a.out, **arrays)
     print('saved', a.out)
 
 
