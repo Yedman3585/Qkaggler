@@ -37,6 +37,7 @@ $runWsl = To-WslPath $runRoot
 $moves = if ($MoveSet -eq 'wide') { '-2 -1 1 2' } else { '-1 1' }
 $linuxCommand = @"
 set -o pipefail
+set -e
 export DFTHC_DATA='$packageWsl'
 export PYTHONPATH='$packageWsl/optimizer:$packageWsl/kickmix:$packageWsl/verifiers'
 export PYTHONDONTWRITEBYTECODE=1

@@ -192,7 +192,7 @@ def main() -> None:
     if 'words' in arrays:
         words = np.asarray(arrays['words'], np.int64)
     elif 'angle_words' in arrays:
-        words = np.asarray(arrays['angle_words'], np.int64)[len(edges):]
+        words = np.asarray(arrays['angle_words'], np.int64)[len(edges) + 1:]
     else:
         raise ValueError('input must carry words or angle_words')
     w = np.asarray(arrays['w'] if 'w' in arrays else arrays['W'], np.float64)
