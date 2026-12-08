@@ -6,6 +6,8 @@ param(
     [string]$Source = 'runs\nightly-20261206-004149\cshrink\cshrink_original_C44_b7.npz',
     [ValidateRange(1, 8)][int]$Sweeps = 2,
     [ValidateSet('small', 'wide')][string]$MoveSet = 'wide',
+    [ValidateRange(0, 3)][int]$RefineRounds = 1,
+    [ValidateRange(0, 1200)][int]$RefineMaxIter = 1000,
     [ValidateRange(0, 1200)][int]$RefitMaxIter = 1200,
     [string]$RunName = (Get-Date -Format 'yyyyMMdd-HHmmss'),
     [switch]$PlanOnly
@@ -44,12 +46,12 @@ export PYTHONDONTWRITEBYTECODE=1
 export XLA_PYTHON_CLIENT_PREALLOCATE=false
 export XLA_PYTHON_CLIENT_MEM_FRACTION=.35
 '$pythonWsl' -u '$optimizerWsl/polish_words.py' '$sourceWsl' '$runWsl/polished.npz' --brot 7 --sweeps $Sweeps --steps $moves
-'$pythonWsl' -u '$optimizerWsl/refine.py' '$runWsl/polished.npz' '$runWsl/refined.npz' --brot 7 --rounds 0 --maxiter 0
+'$pythonWsl' -u '$optimizerWsl/refine.py' '$runWsl/polished.npz' '$runWsl/refined.npz' --brot 7 --rounds $RefineRounds --maxiter $RefineMaxIter
 '$pythonWsl' -u '$optimizerWsl/refit_weights.py' '$runWsl/refined.npz' '$runWsl/refit.npz' --target 19.8 --rounds 0 --maxiter $RefitMaxIter
 '$pythonWsl' -u '$optimizerWsl/build.py' '$runWsl/refit.npz' '$runWsl/reference/submission' --brot 7 --qrom reference --shots 1 --json '$runWsl/reference.json' || true
 echo '=== discrete word search complete ==='
 "@
-$runInfo = "source=$sourcePath`nsweeps=$Sweeps`nmove_set=$MoveSet`nrefit_maxiter=$RefitMaxIter"
+$runInfo = "source=$sourcePath`nsweeps=$Sweeps`nmove_set=$MoveSet`nrefine_rounds=$RefineRounds`nrefine_maxiter=$RefineMaxIter`nrefit_maxiter=$RefitMaxIter"
 Set-Content -LiteralPath (Join-Path $runRoot 'run.txt') -Value $runInfo
 [IO.File]::WriteAllText((Join-Path $runRoot 'command.sh'), $linuxCommand, [Text.UTF8Encoding]::new($false))
 $log = Join-Path $runRoot 'nightly.log'
