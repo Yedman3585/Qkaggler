@@ -1,60 +1,87 @@
-# Qkaggler — Google Quantum AI: Verifiable Quantum Circuit Compilation
+# Qkaggler — Verifiable Quantum Circuit Compilation
 
-Kaggle competition: [Verifiable Quantum Circuit Compilation](https://www.kaggle.com/competitions/google-quantum-ai-verifiable-circuit-compilation)
+Командный журнал, 9 декабря 2026. Цель — собрать три корректные квантовые схемы с общим коэффициентом **35–36×**. Лучший внешний ориентир в наших материалах — **33.62344 на публичной таблице**. Полное воспроизведение этого результата командой пока открыто. [Соревнование на Kaggle](https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation)
 
-**Prize**: $150K | **Deadline**: Jan 20, 2027
+## Что измеряет соревнование
 
-## Current Best: 23.85×
+В каждом треке официальный verifier проверяет поведение схемы и вычисляет её стоимость. Чем меньше стоимость при прохождении проверок, тем выше коэффициент трека. Итог портфеля равен геометрическому среднему трёх отношений `reference_cost / candidate_cost`. Ошибка, нарушающая условия приёмки хотя бы одного трека, обнуляет submission. Salt влияет на выборку проверок и измеренную стоимость.
 
-| Track | Circuit | Score | Factor | Status |
-|-------|---------|-------|--------|--------|
-| invsqrt | v34 (inzainos) | 97,921.63 | **21.21×** | PASS ✓ |
-| DQI | wahyu hybrid6-guard893 (Q=893) | 387,059,384,920 | **63.14×** | PASS ✓ |
-| dfthcsos | ahoirg (J=5, K=15, brot=8) | 331,076,722 | **10.14×** | PASS ✓ |
+| Трек | Задача и условия | Стоимость, которую снижаем | Опубликованный прогон портфеля 33.62 |
+|---|---|---|---|
+| invsqrt | Воспроизвести фазу обратного квадратного корня на допустимых x, вернуть вход и очистить рабочие кубиты | Кубиты × средняя эквивалентная стоимость Toffoli с учётом вращений и T | 36 кубитов × 1670.2163 ≈ 60 127.79 |
+| DQI | Декодер синдромов Reed–Solomon. Проверяются восстановление регистров, рабочая память, фаза и частота ошибок | R(ε) × Q² × средние Toffoli. Дополнительные ошибки увеличивают число повторений | Q=900, T≈316 111, 1 ошибка значения на 102 400 shots, стоимость 306.423 млрд |
+| DFTHC / dfthcsos | Факторизация гамильтониана и семейство схем загрузки углов. Обе ошибки ≤20 mHa, допустимые gap и ресурсы | λ_eff × T_total × Q_total | 46.86153 × 12 872 × 405 ≈ 244.297 млн |
 
-**Overall** = (21.21 × 63.14 × 10.14)^(1/3) = **23.85×**
+**Что у нас на руках.** Внешний ноутбук 33.62344 и хеши всех компонентов сохранены. Его опубликованный запуск дал **33.57213**. Для портфеля 33.40294 локально прошли invsqrt (60 159.25) и DFTHC (249.036 млн). DQI с тем же хешем `3fb3bafb…`, что и в 33.62, исчерпал память WSL. Ранее в чате мы ошибочно назвали 33.40 полностью воспроизведённым. Старый `submission/` относится к этапу 23.85×. Milestone 32.86114 — отдельный контроль. «37Q» обозначает ширину invsqrt. [Манифест 33.62](external_solution_33point6/output) · [Доступные файлы](data/team_shared/README.md) · [Проверки 33.40](experiments/2026-12-01-public-frontier-private-salt.md) · [Milestone](reference/milestone_32_86114/README.md)
 
-## Analysis Summary
+## Что уже проверили
 
-### Track 1 — invsqrt (Fusion Energy)
-- v34 beats ahoirg by 2.7% (21.21× vs 20.65×)
-- Q=62, mean_toffoli=1281.67, rotations=41
+Решения ниже относятся к конкретным схемам и диапазонам параметров. Полные замеры и команды собраны в [журнале DFTHC](experiments/DFTHC_EXPERIMENT_LEDGER.md), [журнале invsqrt](invsqrt_ultra_v3/experiments.md) и [протоколе фазовых экспериментов и DQI](experiments/2026-12-05-post-frontier-plan.md).
 
-### Track 2 — DQI (Combinatorial Optimization)
-- **Ceiling reached at 63.14×**
-- Q=888 attempt: mean_toffoli +7.7% → 59.27× (worse)
-- Q=892 attempt: failed Kaggle draw (2 errors)
-- No further DQI improvement possible
+| Проверенная гипотеза | Результат и решение |
+|---|---|
+| DFTHC, непрерывное уменьшение B/C с последующим округлением | До округления получали 13–16 mHa. C45 после b7/b8 дал 50.11/28.91 mHa. На b9 получили PASS, но reference стоил 805–809 млн. Эти маршруты оставляем контролями. |
+| C-shrink только с подгонкой весов | C46 проходит при 19.98 mHa, C44 даёт 21.35, C36 — 38.43. Дальнейшее удаление компонент с фиксированным U проигрывает. |
+| Поправка к округлению в Adam и прямой 7-битный STE | После исправления повторного округления и передачи дерева C44 дал 21.3467 → 21.3452 mHa за 6000 шагов. Ранние 87–102 mHa получены при ошибках пайплайна. |
+| Одиночные изменения слов C44 с refit | Два прохода ±1/±2 и проход ±3/±4 дали 21.3467 → 21.1718 → 21.1208 → 21.1118 mHa. Финальные error₁=12.9172 и λ_eff=48.3726. Verifier отклонил по error₂. [Три прохода](experiments/results/2026-12-08-discrete-word-search.md) |
+| RM-кодирование и некодированный контроль | 22.27 и 20.86 mHa на проверенной конфигурации. Повтор того же расписания не планируем. |
+| DFTHC, signed gauge, Tensor/Four, J/K и lowbits | Signed gauge сохранил векторы с точностью до знака. Лучший проверенный Tensor b7 стоил 280.96 млн, Four b7 — 438.50 млн. Профиль показал перерасход во всех 15 загрузчиках. |
+| Перестановки строк, локальные cleanup-CCX, общие произведения | 16 случайных порядков ухудшили прокси ANF. Проверка 2438 состояний не нашла удаляемого cleanup-CCX. Восемь топологий дали минимум 4141 статический CCX против 3304 у 33.40. |
+| invsqrt, удаление недостижимых операций и перебор ultra_v3 | Один удалённый CCX никогда не исполнялся. Стоимость сохранилась на трёх salt. Лучший ultra_v3 стоил около 106 925. |
+| invsqrt, удаление ветвей и фазовая компенсация | Для b1408 модель из 1556 членов провалила отложенную выборку. Все 6 кандидатов переписи ветвей провалили быстрый verifier с ошибкой в пол-оборота. При отдельной абляции 24 вентилей единственный отобранный кандидат также упал на x=68. |
+| DQI, старое уменьшение ширины и локальный verifier | В старом гибриде с Q=888 среднее T выросло на 7.7%. Попытки полной проверки нового публичного DQI убил лимит памяти. Уменьшение batch меняет выборку. Потолок DQI остаётся открытым. |
 
-### Track 3 — dfthcsos (Quantum Chemistry)
-- ahoirg factorization: R=9, B=143, C=42, NA=1363, lambda_eff=47.053
-- **32× is mathematically impossible** with this factorization:
-  - Even with zero angle Toffoli: max dfthcsos = 24.09×
-  - Max overall = (21.21 × 63.14 × 24.09)^(1/3) = 31.83×
-- J-optimization analysis: J>5 needs QROAM with limited ancilla (unresolved)
-- **Path to 32×**: new factorization with lambda_eff ≤ 44 (requires JAX + dfthc)
+## Сколько нужно выиграть
 
-## Repository Structure
+Расчёт от опубликованных 33.62344 при сопоставимой выборке. Для долей стоимости f после оптимизации новый общий коэффициент равен `33.62344 / (f_inv × f_dqi × f_chem)^(1/3)`.
 
+| Цель | Снижение стоимости в каждом из трёх поровну | Если улучшить только один трек |
+|---|---:|---:|
+| 35× | 3.93% | 11.34% |
+| 36× | 6.60% | 18.53% |
+
+Например, экономия 3% на invsqrt, 5% на DQI и 4% на DFTHC даёт около **35.03×**. Экономия 5%, 8% и 7% соответственно даёт около **36.03×**. Это бюджеты для проектирования. Доказанной верхней границы 36× у команды нет.
+
+## Как распределить работу
+
+1. **invsqrt, рабочая станция.** Проверить, можно ли переиспользовать очищенные HMR кубиты в другой части вычисления. Новый скрипт сохраняет входные регистры, разбивает жизнь временного кубита после безусловного reset HMR, перепланирует независимые операции и назначает физические кубиты заново. При 36 → 35 и неизменной цене вентилей экономия трека 2.78%. Для большего выигрыша понадобится изменение арифметики нормализации или делителя. Кандидат должен пройти фазовую проверку.
+2. **DQI, машина с достаточной RAM.** Сначала воспроизвести точный исходный DQI. Затем сравнивать схемы декодера GF(2¹²) с повторным использованием произведений и меньшим числом одновременно занятых временных регистров. Например, Q=900 → 880 при тех же T и R даёт 4.40% экономии трека. Записывать Q, T, ошибки значения и фазы, R и полную стоимость на одинаковом наборе salt.
+3. **DFTHC, третий участник.** На проходящей таблице измерить стоимость всей семьи загрузчиков после изменения банков и размещения общих произведений. Далее разрешить парные изменения слов с refit, оценивая одновременно обе ошибки, λ_eff и фактические T×Q нового загрузчика. Цель сравнения — 244.297 млн из манифеста 33.62. Переход C45 → C44 сам по себе даёт лишь около +0.07 общего коэффициента по оценке автора. Для продвижения нужны PASS и меньшая стоимость всей семьи. [Этапы проверки](experiments/DFTHC_EXPERIMENT_LEDGER.md)
+
+## Ночной запуск на Windows / WSL
+
+Из внешней папки `PycharmProjects\QKaggler` в cmd.exe или PowerShell выполнить одну строку:
+
+```cmd
+wsl.exe -d Ubuntu -- .venv-linux/bin/python Qkaggler/tools/nightly_invsqrt_width.py --hours 6 --seeds 4096
 ```
-submission/           # Current best submission
-  submission_v34.zip  # Kaggle-ready zip (without dqi.kmb — too large for git)
-  invsqrt.kmb         # v34 invsqrt circuit
-  dfthcsos/           # ahoirg dfthcsos circuits + factorization
-    angle_k_*.kmb     # 15 angle circuits
-    submission.npz    # Factorization data
-tools/                # Analysis & optimization tools
-  dfthc_fastscore.py  # Fast dfthcsos score evaluator
-  angle_scan.py       # Angle circuit redundancy scanner
-  full_refit.py       # PyTorch joint angle+weight optimizer (abandoned — doesn't converge)
+
+Требуются настроенная Linux-среда проекта, каталог `kickmix`, официальные `verifiers` и импортированный `data/external/imports/public-33.40294-fffb91fe/invsqrt.kmb` внутри репозитория. Другой KMB передаётся через `--circuit`. Скрипт печатает путь к новой папке `runs/width-*`, хеш источника и параметры сохраняются в `source.json`, ширина каждого расписания — в `results.jsonl`. Улучшение ширины запускает быстрый официальный screen, затем полную проверку на default, s1, s2. Сравнивать стоимость из полных отчётов с исходным KMB при том же salt. Бюджет шесть часов включает verifier. При исчерпании вариантов скрипт заканчивает раньше.
+
+## Параллельно в Kaggle или Colab
+
+Для DQI выбрать CPU-сессию с достаточной системной RAM. Подключить официальные каталоги `kickmix/` и `verifiers/` из competition data и файл `dqi.kmb` из скачанного архива 33.40. Сначала выполнить одну ячейку, подставив пути из панели файлов. При работе в Colab выбрать постоянную папку для отчётов. Доступная RAM зависит от сессии. [FAQ Colab](https://research.google.com/colaboratory/faq.html)
+
+```python
+import hashlib, json, os, subprocess, sys
+from pathlib import Path
+
+comp = Path("/kaggle/input/competitions/google-verifiable-quantum-circuit-compilation")
+dqi = Path("/kaggle/working/dqi.kmb")  # извлечь из submission.zip
+out = Path.cwd() / "dqi-receipts"
+out.mkdir(exist_ok=True)
+with dqi.open("rb") as stream:
+    digest = hashlib.file_digest(stream, "sha256").hexdigest()  # Python 3.11+
+assert digest == "3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f"
+env = dict(os.environ, PYTHONPATH=os.pathsep.join(str(comp / p) for p in ("kickmix", "verifiers")))
+for label, salt in [("default", ""), ("s1", "s1"), ("s2", "s2")]:
+    cmd = [sys.executable, str(comp / "verifiers/dqi/verify_submission_dqi.py"),
+           str(dqi), "--num-shots", "102400", "--batch-size", "256",
+           "--max-workers", "1", "--salt", salt]
+    with (out / f"{label}.json").open("w") as log:
+        subprocess.run(cmd, env=env, stdout=log, check=True)
+    receipt = json.loads((out / f"{label}.json").read_text())
+    print(label, receipt["status"], receipt.get("score"), flush=True)
 ```
 
-**Note**: `dqi.kmb` (550 MB) is not in the repo — download from wahyu's submission or rebuild from source.
-
-## Key Formulas
-
-- **Overall Score** = (REF_inv/cost_inv × REF_dqi/cost_dqi × REF_dfthc/cost_dfthc)^(1/3)
-- **DQI Score** = R(eps) × mean_toffoli × Q²
-- **dfthcsos Score** = lambda_eff × T_total × Q_total
-  - T_total = 2 × K × tree_toffoli + heuristic_toffoli
-  - Q_total = 388 + J × brot (for ahoirg params)
+Полная проверка DQI закрывает пробел в воспроизводимости и даёт контроль для экспериментов с декодером. Сохранять хеш, salt и JSON каждого запуска. Генерируемые схемы и большие датасеты остаются в локальных `runs/` и `data/external/`. Сценарии находятся в `tools/`, оптимизаторы — в `optimizer/`, исходные экспериментальные протоколы — в `experiments/`.
