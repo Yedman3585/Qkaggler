@@ -62,6 +62,9 @@ def main() -> None:
     ap.add_argument('--seed', choices=('group32', 'group26', 'group24', 'public'), default='group32')
     ap.add_argument('--init', type=Path, help='continue from this structure (U, W, H2_I) instead of a seed')
     ap.add_argument('--copies', type=int, help='first truncate each group to this many copies (SVD of w)')
+    ap.add_argument('--copies-order', choices=('svd', 'norm'), default='svd',
+                    help='svd: fade the weakest SVD components (mixes the signs of w, D(w) jumps); '
+                         'norm: keep the copies, sort each group by ||X_rc||_F and fade the weakest')
     ap.add_argument('--rho-lam', type=float, default=0.0,
                     help='weight of lambda_eff at the optimal offsets in the fit (gap-aware training)')
     ap.add_argument('--lam-every', type=int, default=200, help='steps between solves of the optimal offsets')
@@ -96,7 +99,17 @@ def main() -> None:
         # Rotate each group's copies into the SVD basis of w: exact, since the two-body tensor
         # only sees w w^T (sum_c X_c (x) X_c = sum_bb' (w w^T)_bb' P_b (x) P_b'). The weakest
         # components are then faded out below, like dropped groups.
-        p = {**p, 'W': np.stack([wr @ np.linalg.svd(wr, full_matrices=False)[2].T for wr in p['W']])}
+        if a.copies_order == 'svd':
+            p = {**p, 'W': np.stack([wr @ np.linalg.svd(wr, full_matrices=False)[2].T for wr in p['W']])}
+        else:
+            # A permutation of each group's copies is exact for error_2 and for lambda_eff
+            # (D(w) keeps the sign structure). ||X_rc||_F^2 = w_rc^T G_r w_rc, G_bb' = (u_b . u_b')^2.
+            u = p['U'] / np.linalg.norm(p['U'], axis=2, keepdims=True)
+            G = np.einsum('rbp,rcp->rbc', u, u) ** 2
+            xn = np.einsum('rbc,rbd,rdc->rc', p['W'], G, p['W'])
+            order = np.argsort(-xn, axis=1)
+            p = {**p, 'W': np.take_along_axis(p['W'], order[:, None, :], axis=2),
+                 'H2_I': np.take_along_axis(p['H2_I'], order, axis=1)}
         if a.copies != a.C:
             sys.exit('--copies must equal C')
     R1, B1, C1 = p['W'].shape
