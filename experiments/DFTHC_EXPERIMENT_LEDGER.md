@@ -57,12 +57,15 @@ table.
 | Public 33.40 `HMR` cleanup-CCX scan | **Passed / no candidate** | All 2,438 reachable forward/reverse states across 15 circuits, with eight HMR histories and a clean register-contract check: zero removable cleanup-CCX. | Do not spend a night on local `CCX -> HMR + CZ` edits of this family. |
 | Public 33.40 row-layout search | **Rejected** | Physics-preserving joint permutations of `(U,W,angle_words)`: original signed table has ANF proxy 3,250; strength-dealt and all 16 random layouts are 3,600. | The public address order is highly structured. Do not do blind row shuffles. |
 | Shared-product topology, safe portfolio | **Rejected** | Eight exact-table compiler topologies: best static total 4,141 CCX, Q=126; target is 3,304. Lowbits=3 reached Q=189; lowbits=5 reached 6,870 CCX. | Close these eight settings. The remaining `max` lane uses only disjoint margin-0/group/order/seed combinations. |
+| Discrete 7-bit word search on C44: two `±1/±2` sweeps plus one `±3/±4` escape sweep | **Rejected** | `error_2` improved from 21.3467 to 21.1118 mHa after 2,520 accepted moves; final `error_1=12.9172` mHa, `lambda_eff=48.3726`, but `error_2` remained 1.1118 mHa above the gate. | Genuine but insufficient chemistry gain. Stop single-word coordinate sweeps; move to joint-word or new-loader/factorisation work. |
 
 Detailed records: [b7 signed-gauge comparison](results/2026-12-01-milestone-b7-gauge-qrom.md),
 [9-bit compact comparison](results/2026-12-01-qrom-compact-9bit.md),
 [RM experiment](results/2026-12-01-rm-safe.md), and
 [exact-word loader sweep](results/2026-12-01-exact-word-loader-sweep.md), and
 [loader profile](results/2026-12-01-loader-profile.md).
+The discrete word-search record is in
+[2026-12-08-discrete-word-search.md](results/2026-12-08-discrete-word-search.md).
 
 An external public portfolio review is recorded in
 [public-frontier-private-salt.md](2026-12-01-public-frontier-private-salt.md).
