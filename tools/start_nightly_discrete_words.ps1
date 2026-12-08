@@ -5,7 +5,7 @@ Discrete 7-bit word search from a validated C44 seed.
 param(
     [string]$Source = 'runs\nightly-20261206-004149\cshrink\cshrink_original_C44_b7.npz',
     [ValidateRange(1, 8)][int]$Sweeps = 2,
-    [ValidateSet('small', 'wide')][string]$MoveSet = 'wide',
+    [ValidateSet('small', 'wide', 'large')][string]$MoveSet = 'wide',
     [ValidateRange(0, 3)][int]$RefineRounds = 1,
     [ValidateRange(0, 1200)][int]$RefineMaxIter = 1000,
     [ValidateRange(0, 1200)][int]$RefitMaxIter = 1200,
@@ -36,7 +36,7 @@ $sourceWsl = To-WslPath $sourcePath
 $pythonWsl = To-WslPath $python
 $optimizerWsl = To-WslPath $optimizer
 $runWsl = To-WslPath $runRoot
-$moves = if ($MoveSet -eq 'wide') { '-2 -1 1 2' } else { '-1 1' }
+$moves = if ($MoveSet -eq 'wide') { '-2 -1 1 2' } elseif ($MoveSet -eq 'large') { '-4 -3 3 4' } else { '-1 1' }
 $linuxCommand = @"
 set -o pipefail
 set -e
