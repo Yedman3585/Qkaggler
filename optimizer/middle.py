@@ -65,6 +65,9 @@ def main() -> None:
     ap.add_argument('--copies-order', choices=('svd', 'norm'), default='svd',
                     help='svd: fade the weakest SVD components (mixes the signs of w, D(w) jumps); '
                          'norm: keep the copies, sort each group by ||X_rc||_F and fade the weakest')
+    ap.add_argument('--bases', type=int,
+                    help="first cut each group to this many vectors: sort by ||w_b|| and fade the weakest "
+                         "(the verifier's inner prep costs R*C*ceil((B+1)/16), so B <= 111 saves R*C)")
     ap.add_argument('--rho-lam', type=float, default=0.0,
                     help='weight of lambda_eff at the optimal offsets in the fit (gap-aware training)')
     ap.add_argument('--lam-every', type=int, default=200, help='steps between solves of the optimal offsets')
@@ -112,9 +115,19 @@ def main() -> None:
                  'H2_I': np.take_along_axis(p['H2_I'], order, axis=1)}
         if a.copies != a.C:
             sys.exit('--copies must equal C')
+    reduce_bases = bool(a.bases) and a.bases < p['W'].shape[1]
+    if reduce_bases:
+        # A permutation of each group's vectors is exact; the weakest ||w_b|| go last and are faded.
+        order = np.argsort(-np.linalg.norm(p['W'], axis=2), axis=1)
+        p = {**p, 'U': np.take_along_axis(p['U'], order[:, :, None], axis=1),
+             'W': np.take_along_axis(p['W'], order[:, :, None], axis=1)}
+        if a.bases != a.B:
+            sys.exit('--bases must equal B')
     R1, B1, C1 = p['W'].shape
     if reduce_copies:
         C1 = a.copies
+    if reduce_bases:
+        B1 = a.bases
     if B1 != a.B or C1 != a.C or R1 < a.R:
         sys.exit(f'merged shape {(R1, B1, C1)} does not reach {(a.R, a.B, a.C)}')
     stages = a.stages or ([a.R] if R1 > a.R else [])  # nothing to drop when continuing at the target shape
@@ -209,6 +222,13 @@ def main() -> None:
         mask = jnp.ones((R1, 1, 1), dtype=df_thc_sga.dtype)
         if stages:
             theta = fit(theta, a.stage_fit, lambda i: 0.0, f'fitC{a.copies:<3d}')
+    if reduce_bases:
+        m = np.ones((R1, p['W'].shape[1], 1))
+        m[:, a.bases:, :] = 0.0
+        mask = jnp.asarray(m, dtype=df_thc_sga.dtype)
+        theta = fit(theta, a.fade, lambda i: max(0.0, 1.0 - i / max(a.fade, 1)), f'fadeB{a.bases:<3d}')
+        theta = {'U': theta['U'][:, :a.bases], 'w': theta['w'][:, :a.bases]}
+        mask = jnp.ones((R1, 1, 1), dtype=df_thc_sga.dtype)
     alive = np.arange(R1)  # merged groups still present
     for n, target in enumerate(stages):
         # Drop a slice at a time (the public pipeline: 65 -> 55 -> ... -> 32), refitting after
