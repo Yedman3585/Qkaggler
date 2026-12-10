@@ -97,6 +97,25 @@ def main() -> None:
     ap.add_argument('--lbfgs-host', action='store_true',
                     help="SciPy's L-BFGS-B on the host (the original; ~9 it/s on an A100) instead of optax's on the device")
     ap.add_argument('--x64', action='store_true', help='float64 throughout (with --lbfgs-until, on CPU)')
+    ap.add_argument('--resume', type=Path, help='npz of a previous run (words, w): start with every angle frozen at its word')
+    ap.add_argument('--cycles', type=int, default=0, help='re-quantization cycles after the schedule: unfreeze the '
+                    'angles with the largest estimated regret (g^2/c), refit, round them again, keep if better')
+    ap.add_argument('--cycle-frac', type=float, default=0.03, help='fraction of angles unfrozen per cycle')
+    ap.add_argument('--cycle-steps', type=int, default=3000, help='Adam steps of a cycle refit')
+    ap.add_argument('--ramp', type=float, default=0.0, help='slide the newly frozen angles of a stage linearly onto '
+                    'the grid over this fraction of its Adam steps (0: jump at once)')
+    ap.add_argument('--ste', type=int, default=0, help='after the schedule: this many Adam steps of quantization-aware '
+                    'training (straight-through rounding: the error is always that of the rounded angles; latent '
+                    'angles move and a word changes when the push carries its latent angle over half a step)')
+    ap.add_argument('--ste-lr', type=float, default=2e-4, help='Adam rate of the latent angles in --ste')
+    ap.add_argument('--signs', action='store_true', help='keep every weight column (r, c) of one sign (D(w) = 0, '
+                    'as Lambda wants): projected after every Adam step')
+    ap.add_argument('--cont-iters', type=int, default=0, help='before the schedule: this many L-BFGS iterations of the '
+                    'continuous fit (with --signs through w = sign * v^2, so D stays 0)')
+    ap.add_argument('--save-cont', type=Path, help='write the continuous fit (U, W) here after --cont-iters and stop')
+    ap.add_argument('--checkpoint', type=Path, help='write the best words and w so far here (after every accepted '
+                    '--cycles cycle, every 5,000 --ste steps)')
+    ap.add_argument('--edges', type=Path, help='npz/npy with the Givens tree_edges to use (default: the log-depth tree)')
     ap.add_argument('--coded', type=str, help='batches (five-word groups, e.g. "3-14") whose words get a coded low '
                     'bit: on every block of 16 addresses bit 0 is an affine function of the 4 low address bits '
                     '(a first-order Reed-Muller word; SomeJoint\'s idea), so the loaders need no products for it')
@@ -104,6 +123,7 @@ def main() -> None:
                     'affine per block too). Every angle then stays in the signed gauge during the rounding, since the '
                     'gauge fix at the end would negate words, which flips bit 1 of the odd ones')
     a = ap.parse_args()
+    assert not (a.signs and a.lbfgs_until > 0), '--signs is applied in the Adam stages only'
     if a.x64:
         jax.config.update('jax_enable_x64', True)
         df_thc_sga.dtype = jnp.float64
@@ -117,7 +137,11 @@ def main() -> None:
     with np.load(a.structure) as z:
         U, w0 = np.asarray(z['U'], np.float64), np.asarray(z['W'], np.float64)
     R, B, N = U.shape
-    edges = encode.log_depth_tree(N)
+    if a.edges is None:
+        edges = encode.log_depth_tree(N)
+    else:
+        e = np.load(a.edges)
+        edges = np.asarray(e['tree_edges'] if hasattr(e, 'files') else e, np.int64)
     scale = float(1 << (a.brot - 1))
     # Angles are not clipped to the signed range: theta and theta + 1 give the same projector, and
     # a few % sit in (1/2 - 1/scale, 1/2), where clipping costs up to twice a rounding step. Each
@@ -138,6 +162,11 @@ def main() -> None:
         u = decode(theta, edges, N).reshape(R, B, N)
         H2_sqrt = df_thc_sga.Compute_H2_sqrt(u, w)
         return sqrt_mm * df_thc_sga.Compute_H2_residual_after_symmetry_shift(frozen_shift, ref, H2_sqrt)
+
+    # --signs: every weight column (r, c) keeps one sign (that of its sum in the start), so D(w) = 0 exactly,
+    # as in the public tables; w is projected onto it after every Adam step.
+    wsign = f32(np.where(w0.sum(axis=1, keepdims=True) < 0, -1.0, 1.0))
+    wproj = (lambda w: wsign * jnp.maximum(wsign * w, 0.0)) if a.signs else (lambda w: w)  # noqa: E731
 
     def d_penalty(w):
         return 0.5 * jnp.sum(jnp.sum(jnp.abs(w), axis=1) ** 2 - jnp.sum(w, axis=1) ** 2)
@@ -287,22 +316,90 @@ def main() -> None:
         (_, eps), _ = vg(f32(theta), w)
         return theta, w, float(start), float(eps)
 
-    theta, w = np.asarray(gauge(theta0.copy()), np.float64), f32(w0)
+    def adam_stage(theta, w, frozen, qvals, steps, ramp_from=None):
+        """Adam refit of the free angles and w; returns (theta, w, error after the freeze, best error).
+        With ramp_from (and --ramp), the frozen angles start there and slide linearly onto qvals over the first
+        --ramp fraction of the steps; only steps with every frozen angle on its grid value count as `best`."""
+        fmask, fq = f32(frozen), f32(qvals)
+        rdelta = f32(np.zeros_like(qvals) if ramp_from is None else np.asarray(ramp_from) - np.asarray(qvals))
+        nramp = int(a.ramp * steps) if ramp_from is not None else 0
+        train_theta = not frozen.all()
+        sched = lambda lr: optax.exponential_decay(lr, max(steps, 1), 0.2)  # noqa: E731
+        opt = optax.multi_transform({'theta': optax.adam(sched(a.lr_theta)) if train_theta else optax.set_to_zero(),
+                                     'w': optax.adam(sched(a.lr_w))}, {'theta': 'theta', 'w': 'w'})
+        params = {'theta': f32(theta), 'w': w}
+        state = opt.init(params)
+
+        @jax.jit
+        def step(params, state, alpha):
+            def loss(pp):
+                th = fmask * (fq + (1.0 - alpha) * rdelta) + (1.0 - fmask) * pp['theta']
+                return cost(th, pp['w'])
+            (value, eps), g = jax.value_and_grad(loss, has_aux=True)(params)
+            upd, state = opt.update(g, state, params)
+            params = optax.apply_updates(params, upd)
+            params = {'theta': gauge(params['theta']), 'w': wproj(params['w'])}
+            return params, state, value, eps
+
+        best = (np.inf, params, np.nan)
+        for i in range(steps + 1):
+            alpha = min(1.0, i / nramp) if nramp else 1.0
+            new, state_new, value, eps = step(params, state, jnp.asarray(alpha, df_thc_sga.dtype))
+            if i == 0:
+                start = float(eps)  # right after this stage's freeze (before the ramp, if any), before any refit
+            if alpha >= 1.0 and float(value) < best[0]:
+                best = (float(value), params, float(eps))  # value and eps are those of `params`
+            if i == steps:
+                break
+            params, state = new, state_new
+        return np.asarray(best[1]['theta'], np.float64), best[1]['w'], start, best[2]
+
+    theta, w = np.asarray(gauge(theta0.copy()), np.float64), wproj(f32(w0))
+    if a.cont_iters:
+        wmap = (lambda v: wsign * v * v) if a.signs else (lambda v: v)  # noqa: E731
+        v0 = np.sqrt(np.abs(np.asarray(w))) if a.signs else np.asarray(w)
+        (_, e0) = cost(f32(theta), w)
+        t_c = time.time()
+
+        def report(done, p):
+            ee = cost(p[0], wmap(p[1]))[1]
+            print(f'continuous L-BFGS {done:6d}: error_2 {1e3 * float(ee):7.3f} mHa  D {float(d_penalty(wmap(p[1]))):6.3f}  '
+                  f'({time.time() - t_c:.0f} s)', flush=True)
+        th, v = fastfit.lbfgs(lambda p: cost(p[0], wmap(p[1]))[0], (f32(theta), f32(v0)), a.cont_iters, report=report)
+        theta, w = np.asarray(gauge(th), np.float64), wmap(v)
+        print(f'continuous fit: error_2 {1e3 * float(e0):.3f} -> {1e3 * float(cost(f32(theta), w)[1]):.3f} mHa', flush=True)
+        if a.save_cont is not None:
+            Uc = np.asarray(decode(f32(theta), edges, N), np.float64).reshape(R, B, N)
+            np.savez(a.save_cont, U=Uc, W=np.asarray(w, np.float64), tree_edges=edges)
+            print('saved', a.save_cont)
+            return
     frozen = np.zeros(theta.shape, dtype=bool)
     qvals = np.zeros_like(theta)
     key = jax.random.key(0)
     t0 = time.time()
     schedule = tuple(float(x) for x in a.free.split(',')) if a.free else FREE
+    if a.resume is not None:
+        with np.load(a.resume) as zr:
+            rw = np.asarray(zr['words'], np.int64)
+            w = f32(zr['w'])
+        k = np.where(rw >= (1 << (a.brot - 1)), rw - (1 << a.brot), rw)       # words as signed steps
+        qvals = k / scale
+        theta = qvals.copy()
+        frozen[:] = True
+        schedule = ()
     for stage, free in enumerate(schedule + (None,)):
         if free is not None:
             need = int(round((1.0 - free) * theta.size)) - int(frozen.sum())
+            stage_new = None
             if need > 0:
                 key, sub = jax.random.split(key)
-                q, impact = choose(np.where(frozen, qvals, theta), w, sub)
+                theta_before = np.where(frozen, qvals, theta)
+                q, impact = choose(theta_before, w, sub)
                 impact[frozen] = -np.inf
                 pick = np.argsort(-impact, axis=None)[:need]
                 frozen.flat[pick] = True
                 qvals.flat[pick] = q.flat[pick]
+                stage_new = pick
                 if len(ccols):  # a frozen coded angle fixes its block's pattern
                     rows, cols = np.unravel_index(pick, theta.shape)
                     col_index = {int(col): i for i, col in enumerate(ccols)}
@@ -312,42 +409,93 @@ def main() -> None:
         steps = a.final_steps if free is None else a.fit_steps if free >= 1.0 else a.stage_steps
         fmask, fq = f32(frozen), f32(qvals)
         train_theta = not frozen.all()
-        if free is not None and frozen.mean() <= a.lbfgs_until:
+        if free is not None and a.lbfgs_until > 0 and frozen.mean() <= a.lbfgs_until:
             theta, w, start, eps = lbfgs_stage(theta, w, fmask, fq)
             print(f'stage {stage:2d}: frozen {frozen.mean():.4f}  error_2 {1e3 * start:7.3f} -> {1e3 * eps:7.3f} mHa  '
                   f'D {float(d_penalty(w)):7.2f}  L-BFGS ({time.time() - t0:.0f} s)', flush=True)
             continue
-        sched = lambda lr: optax.exponential_decay(lr, max(steps, 1), 0.2)  # noqa: E731
-        opt = optax.multi_transform({'theta': optax.adam(sched(a.lr_theta)) if train_theta else optax.set_to_zero(),
-                                     'w': optax.adam(sched(a.lr_w))}, {'theta': 'theta', 'w': 'w'})
-        params = {'theta': f32(theta), 'w': w}
+        ramp_from = np.where(frozen, qvals, theta) if a.ramp > 0 and free is not None else None
+        if ramp_from is not None and stage_new is not None:
+            ramp_from.flat[stage_new] = theta_before.flat[stage_new]
+        theta, w, start, best_eps = adam_stage(theta, w, frozen, qvals, steps, ramp_from)
+        print(f'stage {stage:2d}: frozen {frozen.mean():.4f}  error_2 {1e3 * start:7.3f} -> {1e3 * best_eps:7.3f} mHa  '
+              f'D {float(d_penalty(w)):7.2f}  ({time.time() - t0:.0f} s)', flush=True)
+
+    if a.cycles:
+        assert not len(ccols), 'cycles are not implemented for coded columns'
+        theta_now = np.where(frozen, qvals, theta)
+        cur_w = w
+        _, cur = adam_stage(theta_now, cur_w, np.ones_like(frozen), theta_now, 1)[2:]
+        rng = np.random.default_rng(1)
+        for cyc_i in range(a.cycles):
+            key, sub = jax.random.split(key)
+            c = np.asarray(curvature(f32(theta_now), cur_w, sub), np.float64)
+            g = np.asarray(half_sq(f32(theta_now), cur_w), np.float64)
+            regret = g ** 2 / (c + 1e-12 * c.mean()) * rng.lognormal(0.0, 0.5, size=g.shape)
+            pick = np.argsort(-regret, axis=None)[:int(a.cycle_frac * theta.size)]
+            fr = np.ones_like(frozen); fr.flat[pick] = False
+            th1, w1, _, e1 = adam_stage(theta_now, cur_w, fr, theta_now, a.cycle_steps)
+            # re-freeze the picked angles in halves (largest estimated harm first), refitting the rest in between
+            th2, w2, qv = th1, w1, theta_now.copy()
+            left = np.array(pick)
+            while len(left):
+                theta = th2
+                key, sub = jax.random.split(key)
+                q, harm = choose(th2, w2, sub)
+                take = left if len(left) <= max(8, len(pick) // 4) else left[np.argsort(-harm.flat[left])[:len(left) // 2]]
+                qv.flat[take] = q.flat[take]
+                fr.flat[take] = True
+                left = np.setdiff1d(left, take)
+                th2, w2, _, e2 = adam_stage(np.where(fr, qv, th2), w2, fr, qv, a.cycle_steps // 2)
+            th2 = qv
+            ok = e2 < cur - 1e-9
+            print(f'cycle {cyc_i:3d}: {len(pick)} angles  continuous {1e3 * e1:7.3f}  re-rounded {1e3 * e2:7.3f}  '
+                  f'{"ACCEPT" if ok else "reject"}  best {1e3 * min(cur, e2):7.3f} mHa  ({time.time() - t0:.0f} s)', flush=True)
+            if ok:
+                theta_now, cur_w, cur = th2, w2, e2
+                if a.checkpoint is not None:
+                    rawc = np.mod(np.round(theta_now * scale).astype(np.int64), 1 << a.brot)
+                    np.savez(a.checkpoint, words=onebody.signed_gauge(rawc, edges, a.brot), w=np.asarray(cur_w, np.float64),
+                             brot=a.brot, tree_edges=edges, error_2=cur)
+        qvals, theta, w = theta_now, theta_now, cur_w
+        frozen[:] = True
+    if a.ste:
+        assert not len(ccols), '--ste is not implemented for coded columns'
+        start_q = np.where(frozen, qvals, qround(theta))
+        qfun = lambda th: th + jax.lax.stop_gradient(jnp.round(th * scale) / scale - th)  # noqa: E731
+        opt = optax.multi_transform({'theta': optax.adam(a.ste_lr), 'w': optax.adam(a.lr_w)}, {'theta': 'theta', 'w': 'w'})
+        params = {'theta': f32(start_q), 'w': w}
         state = opt.init(params)
 
         @jax.jit
-        def step(params, state):
-            def loss(pp):
-                th = fmask * fq + (1.0 - fmask) * pp['theta']
-                return cost(th, pp['w'])
-            (value, eps), g = jax.value_and_grad(loss, has_aux=True)(params)
+        def ste_step(params, state):
+            (value, eps), g = jax.value_and_grad(lambda pp: cost(qfun(pp['theta']), pp['w']), has_aux=True)(params)
             upd, state = opt.update(g, state, params)
-            params = optax.apply_updates(params, upd)
-            params = {'theta': gauge(params['theta']), 'w': params['w']}
-            return params, state, value, eps
+            return optax.apply_updates(params, upd), state, value, eps
 
         best = (np.inf, params, np.nan)
-        for i in range(steps + 1):
-            new, state_new, value, eps = step(params, state)
-            if i == 0:
-                start = float(eps)  # right after this stage's freeze, before any refit
+        for i in range(a.ste + 1):
+            new, state_new, value, eps = ste_step(params, state)
             if float(value) < best[0]:
-                best = (float(value), params, float(eps))  # value and eps are those of `params`
-            if i == steps:
+                best = (float(value), params, float(eps))
+            if i % 1000 == 0 or i == a.ste:
+                moved = int(np.sum(np.round(np.asarray(params['theta'], np.float64) * scale) != np.round(start_q * scale)))
+                print(f'ste {i:6d}: error_2 {1e3 * float(eps):7.3f}  best {1e3 * best[2]:7.3f} mHa  words moved {moved}  '
+                      f'D {float(d_penalty(params["w"])):6.2f}  ({time.time() - t0:.0f} s)', flush=True)
+                if a.checkpoint is not None and i % 5000 == 0 and i:
+                    thb = qround(np.asarray(best[1]['theta'], np.float64))
+                    rawc = np.mod(np.round(thb * scale).astype(np.int64), 1 << a.brot)
+                    np.savez(a.checkpoint, words=onebody.signed_gauge(rawc, edges, a.brot),
+                             w=np.asarray(best[1]['w'], np.float64), brot=a.brot, tree_edges=edges, error_2=best[2])
+            if i == a.ste:
                 break
             params, state = new, state_new
-        theta, w = np.asarray(best[1]['theta'], np.float64), best[1]['w']
-        print(f'stage {stage:2d}: frozen {frozen.mean():.4f}  error_2 {1e3 * start:7.3f} -> {1e3 * best[2]:7.3f} mHa  '
-              f'D {float(d_penalty(w)):7.2f}  ({time.time() - t0:.0f} s)', flush=True)
-
+        theta = qround(np.asarray(best[1]['theta'], np.float64))
+        w = best[1]['w']
+        qvals, frozen[:] = theta.copy(), True
+        if a.final_steps:
+            theta, w, start, best_eps = adam_stage(theta, w, frozen, qvals, a.final_steps)
+            print(f'ste w refit: error_2 {1e3 * start:7.3f} -> {1e3 * best_eps:7.3f} mHa  D {float(d_penalty(w)):6.2f}', flush=True)
     final = np.where(frozen, qvals, qround(theta))
     assert not len(ccols) or frozen.all(), 'coded rounding needs a schedule that ends at 0.0'
     raw = np.mod(np.round(final * scale).astype(np.int64), 1 << a.brot)
@@ -374,7 +522,7 @@ def main() -> None:
     drift = np.abs(np.abs(np.sum(encode.decode(raw, edges, a.brot) * encode.decode(words, edges, a.brot), axis=1)) - 1)
     assert drift.max() < 1e-9, 'gauge conversion changed a vector'
     a.out.parent.mkdir(parents=True, exist_ok=True)
-    np.savez(a.out, words=words, w=np.asarray(w, np.float64), brot=a.brot, coded=ccols, coded2=ccols2)
+    np.savez(a.out, words=words, w=np.asarray(w, np.float64), brot=a.brot, coded=ccols, coded2=ccols2, tree_edges=edges)
     print('saved', a.out)
 
 
