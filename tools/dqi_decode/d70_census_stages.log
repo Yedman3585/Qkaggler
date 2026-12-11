@@ -1,0 +1,20 @@
+{"stage": "pivot70_census_sort_peak", "live_Q": 840, "seconds": 14.487864150000007, "T": 0}
+{"stage": "pivot69_census_sort_peak", "live_Q": 840, "seconds": 14.520961642000003, "T": 0}
+{"stage": "pivot68_census_sort_peak", "live_Q": 840, "seconds": 14.55392165100001, "T": 0}
+{"stage": "hybrid_adaptive_mask_gauge", "live_Q": 840, "seconds": 15.500941028, "T": 0}
+{"stage": "repeated_first3_prefix", "live_Q": 865, "seconds": 18.37353503300001, "T": 1171}
+{"stage": "repeated_axis_prefix", "live_Q": 866, "seconds": 28.50529863300001, "T": 56828}
+{"stage": "repeated_local_prefix", "live_Q": 865, "seconds": 29.150083671000004, "T": 63182}
+{"stage": "odd_border_and_elimination", "live_Q": 865, "seconds": 41.997982195000006, "T": 92759}
+outer4 quotients 75
+{"stage": "odd_full_preimage", "live_Q": 865, "seconds": 50.661310274000016, "T": 145948}
+{"stage": "raw_boundary", "live_Q": 865, "seconds": 50.6652239, "T": 145948}
+{"stage": "hybrid_finish_prefix", "live_Q": 865, "seconds": 51.502421931000015, "T": 147700}
+{"stage": "hybrid_shared_finish_return", "live_Q": 877, "seconds": 68.957700357, "T": 199259}
+{"stage": "shared_seam_undo_odd_full_preimage", "live_Q": 865, "seconds": 69.12722384100002, "T": 200729}
+{"stage": "shared_seam_restored_raw_inputs", "live_Q": 865, "seconds": 80.574444481, "T": 254935}
+{"stage": "repeated_local_return", "live_Q": 866, "seconds": 95.96583220900001, "T": 292128}
+{"stage": "repeated_first3_return", "live_Q": 864, "seconds": 112.44601700500002, "T": 359293}
+{"stage": "hybrid_all_original_inputs_restored", "live_Q": 840, "seconds": 117.37759697300001, "T": 359293}
+{"d68_recorders": {"get_max_q": {"890": 13}, "can_hold": {"25:True": 1}, "masked_mul_max_helpers": {"11": 12}, "cspb_max_helpers": {"12": 1, "11": 1}, "recorders_restored": true}}
+{"source_sha256": "e491f6b18aefba9664327a1711d7f0655b4a1cc2c4edfacd49e81b948fd1dbbc", "parts": ["61A", "62A", "62B", "62C", "63A", "65A", "66A", "66B", "67A", "67B", "68A", "68B", "P4B", "P4O", "P4P", "P4R", "P4S", "P4V", "P4AD", "P4AE", "P4AI", "P4BL", "P4BM", "P4BN", "69H", "69I", "ALL183", "70B1", "70B2", "70B3", "70B4", "70B5", "70B6"], "actual_affine_static_cut_T": null, "probe_counts": {}, "status": "PASS_MERGED_COMPLETE_CENSUS", "measured_raw_T": 359293, "measured_Q": 890, "raw_static_cut_vs_pro2_eeb4_raw": 5512, "seconds": 117.41078442599999}

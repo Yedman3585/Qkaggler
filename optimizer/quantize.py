@@ -122,6 +122,11 @@ def main() -> None:
     ap.add_argument('--coded2', type=str, help='batches (within --coded) whose words get a second coded bit (bit 1 '
                     'affine per block too). Every angle then stays in the signed gauge during the rounding, since the '
                     'gauge fix at the end would negate words, which flips bit 1 of the odd ones')
+    ap.add_argument('--gptq', type=float, default=0.0, help='round the angles picked in each stage by GPTQ: '
+                    'sequential nearest rounding (in pick order) with exact error feedback onto the still-free angles '
+                    'of the same group, in that group Gauss-Newton model of error_2^2 with its weights eliminated '
+                    '(tools/chemquant/gnlib.py, float64 on the host), damped by this times the mean curvature; 0: off')
+    ap.add_argument('--gptq-cache', type=Path, default=None, help='directory caching the packed two-body target for --gptq')
     a = ap.parse_args()
     assert not (a.signs and a.lbfgs_until > 0), '--signs is applied in the Adam stages only'
     if a.x64:
@@ -354,6 +359,70 @@ def main() -> None:
             params, state = new, state_new
         return np.asarray(best[1]['theta'], np.float64), best[1]['w'], start, best[2]
 
+    if a.gptq > 0:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools' / 'chemquant'))
+        import gnlib  # noqa: E402
+        import scipy.linalg as sla  # noqa: E402
+        from paths import DATA  # noqa: E402
+        gl_target = gnlib.load_target(str(DATA / 'verifiers'), str(a.gptq_cache) if a.gptq_cache else None)
+
+    def gptq_stage(theta_now, w_np, frozen_now, pick):
+        """GPTQ rounding of the picked angles (flat indices, in pick order), group by group: each picked angle is
+        rounded to the nearest grid value after the feedback of the ones before it; the group's other free angles
+        take the feedback too.  Returns theta with the picked angles on the grid and the free ones moved."""
+        t_g = time.time()
+        th = np.array(theta_now, np.float64)
+        prob = gnlib.Problem(gl_target, th, w_np, edges)
+        prow, pcol = np.unravel_index(pick, th.shape)
+        grp = prow // B
+        moved = 0.0
+        for r in range(R):
+            sel = np.flatnonzero(grp == r)
+            if not len(sel):
+                continue
+            loc_pick = (prow[sel] - r * B) * (N - 1) + pcol[sel]          # in pick order
+            Ht, _, _ = gnlib.group_model(prob, th, w_np, r)
+            fr = frozen_now[r * B:(r + 1) * B].ravel()
+            rest = np.setdiff1d(np.flatnonzero(~fr), loc_pick)
+            sub = np.concatenate([loc_pick, rest])
+            lam = a.gptq * float(np.mean(np.diag(Ht)[sub]))
+            k = len(loc_pick)
+            # eliminate the rest (free, not picked): Babai on the picked angles in the Schur complement, then the
+            # rest at its conditional optimum -- the same as GPTQ over [picked, rest] stopped after the picked ones
+            Hpp = Ht[np.ix_(loc_pick, loc_pick)] + lam * np.eye(k)
+            x = th[r * B:(r + 1) * B].ravel().copy()
+            xp0 = x[loc_pick].copy()
+            if len(rest):
+                Hff = Ht[np.ix_(rest, rest)]
+                Hff[np.diag_indices(len(rest))] += lam
+                Hfp = Ht[np.ix_(rest, loc_pick)]
+                del Ht
+                cf = sla.cho_factor(Hff, lower=True, check_finite=False)
+                del Hff
+                Z = sla.cho_solve(cf, Hfp, check_finite=False)          # Hff^-1 Hfp
+                del cf
+                Hpp -= Hfp.T @ Z
+                del Hfp
+            else:
+                del Ht
+            Sinv = sla.inv(0.5 * (Hpp + Hpp.T), check_finite=False)
+            Uc = sla.cholesky(0.5 * (Sinv + Sinv.T), lower=False, check_finite=False)
+            xs = xp0.copy()
+            for i in range(k):
+                v = np.round(xs[i] * scale) / scale
+                e = (xs[i] - v) / Uc[i, i]
+                xs[i:] -= e * Uc[i, i:]
+                xs[i] = v
+            x[loc_pick] = xs
+            if len(rest):
+                dx = Z @ (xs - xp0)
+                x[rest] -= dx
+                moved = max(moved, float(np.max(np.abs(dx))) * scale)
+            th[r * B:(r + 1) * B] = x.reshape(B, N - 1)
+        print(f'  gptq: {len(pick)} angles in {len(set(grp.tolist()))} groups, free angles moved up to {moved:.2f} '
+              f'steps ({time.time() - t_g:.0f} s)', flush=True)
+        return th
+
     theta, w = np.asarray(gauge(theta0.copy()), np.float64), wproj(f32(w0))
     if a.cont_iters:
         wmap = (lambda v: wsign * v * v) if a.signs else (lambda v: v)  # noqa: E731
@@ -397,6 +466,10 @@ def main() -> None:
                 q, impact = choose(theta_before, w, sub)
                 impact[frozen] = -np.inf
                 pick = np.argsort(-impact, axis=None)[:need]
+                if a.gptq > 0:
+                    assert not len(ccols), '--gptq is not implemented for coded columns'
+                    theta = gptq_stage(theta_before, np.asarray(w, np.float64), frozen, pick)
+                    q = theta
                 frozen.flat[pick] = True
                 qvals.flat[pick] = q.flat[pick]
                 stage_new = pick
