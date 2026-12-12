@@ -1,0 +1,10 @@
+[   24.3s] brot 6: group model built, n 9525, mean diag 3.248e-02
+[   24.3s] model loss (undamped) nearest 32356.9
+[   46.5s] GPTQ damp 0.01: model loss undamped 1763.5
+[   57.1s]   tabu (tenure 60) from it: model loss undamped 1752.8, undamped gain over GPTQ 10.7, moved 212
+[   68.1s]   tabu (tenure 400) from it: model loss undamped 1747.0, undamped gain over GPTQ 16.5, moved 313
+[   88.6s] GPTQ damp 0.003: model loss undamped 1209.6
+[   99.5s]   tabu (tenure 60) from it: model loss undamped 1207.2, undamped gain over GPTQ 2.4, moved 156
+[  110.7s]   tabu (tenure 400) from it: model loss undamped 1207.2, undamped gain over GPTQ 2.4, moved 357
+[  491.7s] RESULT gptq0.01: max move 6.01 steps; refit 34.7376 mHa; loss over continuous 1022.9 mHa^2
+[  972.9s] RESULT tabu0.003_400: max move 9.48 steps; refit 34.8692 mHa; loss over continuous 1032.1 mHa^2

@@ -1,0 +1,35 @@
+op 7500: 34 non-constant live wires
+  q 0: determined; greedy support 14 wires ['q29', 'q32', 'q16', 'q21', 'q20', 'q6', 'q26', 'q15', 'q35', 'q9', 'q10', 'q3', 'q7', 'q2']  exact H 0.99577 mixed 16384
+  q 1: NOT determined by the other 33 (H 0.0360, mixed groups 56376)
+  q 2: NOT determined by the other 33 (H 0.0289, mixed groups 45218)
+  q 3: NOT determined by the other 33 (H 0.0242, mixed groups 37977)
+  q 4: NOT determined by the other 33 (H 0.0088, mixed groups 13777)
+  q 5: NOT determined by the other 33 (H 0.0447, mixed groups 70081)
+  q 6: NOT determined by the other 33 (H 0.0452, mixed groups 70754)
+  q 7: NOT determined by the other 33 (H 0.0445, mixed groups 69680)
+  q 8: NOT determined by the other 33 (H 0.0434, mixed groups 67990)
+  q 9: NOT determined by the other 33 (H 0.0404, mixed groups 63235)
+  q10: NOT determined by the other 33 (H 0.0341, mixed groups 53382)
+  q11: NOT determined by the other 33 (H 0.0250, mixed groups 39176)
+  q12: NOT determined by the other 33 (H 0.0134, mixed groups 20950)
+  q13: NOT determined by the other 33 (H 0.0080, mixed groups 12574)
+  q14: NOT determined by the other 33 (H 0.0084, mixed groups 13161)
+  q15: determined; greedy support 14 wires ['q23', 'q19', 'q20', 'q26', 'q34', 'q17', 'q30', 'q16', 'q21', 'q18', 'q14', 'q13', 'q12', 'q11']  exact H 0.01679 mixed 64
+  q16: determined; greedy support 10 wires ['q30', 'q19', 'q20', 'q23', 'q18', 'q15', 'q35', 'q21', 'q17', 'q26']  exact H 0.00000 mixed 0
+  q17: determined; greedy support 9 wires ['q35', 'q19', 'q34', 'q18', 'q20', 'q30', 'q21', 'q16', 'q23']  exact H 0.00000 mixed 0
+  q18: NOT determined by the other 33 (H 0.0002, mixed groups 283)
+  q19: NOT determined by the other 33 (H 0.0022, mixed groups 3522)
+  q20: NOT determined by the other 33 (H 0.0006, mixed groups 926)
+  q21: NOT determined by the other 33 (H 0.0011, mixed groups 1663)
+  q23: NOT determined by the other 33 (H 0.0019, mixed groups 2966)
+  q24: NOT determined by the other 33 (H 0.0000, mixed groups 12)
+  q25: NOT determined by the other 33 (H 0.0000, mixed groups 8)
+  q26: NOT determined by the other 33 (H 0.0106, mixed groups 16645)
+  q28: NOT determined by the other 33 (H 0.0078, mixed groups 12177)
+  q29: NOT determined by the other 33 (H 0.0000, mixed groups 19)
+  q30: determined; greedy support 14 wires ['q16', 'q19', 'q20', 'q21', 'q17', 'q35', 'q18', 'q15', 'q23', 'q26', 'q14', 'q12', 'q11', 'q13']  exact H 0.00004 mixed 1
+  q31: determined; greedy support 14 wires ['q10', 'q17', 'q35', 'q2', 'q18', 'q3', 'q33', 'q21', 'q8', 'q29', 'q0', 'q5', 'q26', 'q1']  exact H 0.99458 mixed 16382
+  q32: NOT determined by the other 33 (H 0.3661, mixed groups 573636)
+  q33: NOT determined by the other 33 (H 0.1152, mixed groups 180417)
+  q34: determined; greedy support 7 wires ['q21', 'q18', 'q17', 'q19', 'q20', 'q35', 'q16']  exact H 0.00000 mixed 0
+  q35: determined; greedy support 8 wires ['q17', 'q19', 'q21', 'q16', 'q20', 'q18', 'q30', 'q15']  exact H 0.00000 mixed 0

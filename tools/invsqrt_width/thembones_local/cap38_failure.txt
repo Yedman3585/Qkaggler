@@ -1,0 +1,3 @@
+    assert sched is not None, "no schedule within %d temporaries" % budget
+           ^^^^^^^^^^^^^^^^^
+AssertionError: no schedule within 1 temporaries
