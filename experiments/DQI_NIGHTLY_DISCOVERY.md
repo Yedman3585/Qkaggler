@@ -25,9 +25,13 @@ The frontier scratch data is not committed:
 
 The teammate decoder tools must be present under tools/dqi_decode/.
 
-Run from the inner repository root:
+Run from the inner repository root in Windows PowerShell:
 
-    powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tools\start_nightly_dqi_discovery.ps1" -ScratchRoot "$env:USERPROFILE\dqiw" -Hours 6
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tools\start_nightly_dqi_discovery.ps1" -ScratchRoot "C:\Users\Yedman\dqiw" -Hours 6
+
+The explicit Windows path is intentional. In WSL or cmd.exe, an argument such
+as "$env:USERPROFILE\dqiw" is not expanded by PowerShell before the script
+receives it.
 
 Use -PlanOnly first to validate paths. Generated traces stay in runs/ and
 must not be committed.

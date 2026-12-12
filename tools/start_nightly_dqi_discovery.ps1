@@ -24,6 +24,11 @@ $python = Join-Path $workspaceRoot '.venv-linux\bin\python'
 $decodeRoot = Join-Path $packageRoot 'tools\dqi_decode'
 $runRoot = Join-Path $packageRoot "runs\dqi-discovery-$RunName"
 
+# If cmd.exe or WSL passed the PowerShell expression literally, normalize it.
+if ($ScratchRoot -match '^(?:\$env:|:)USERPROFILE[\\/](.*)$') {
+    $ScratchRoot = Join-Path $env:USERPROFILE $matches[1]
+}
+
 function To-WslPath([string]$Path) {
     $absolute = [IO.Path]::GetFullPath($Path)
     if ($absolute -notmatch '^([A-Za-z]):\\(.*)$') { throw "Not a Windows path: $absolute" }
