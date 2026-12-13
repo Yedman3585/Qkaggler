@@ -104,3 +104,27 @@ See `experiments/results/2026-12-11-dqi-decoder-decoding-progress.md` for what t
 * `dqitrace_fix.cpp`: tracer variant whose stress mode 2 uses weight 35 with fixed error positions.
 * `bituse.py OPSFILE LO HI [END]`: for the classical bits written in an op window (HMR outcomes, BIT_STORE, BIT_INVERT),
   where they are first read later.  It finds HMR phase fixups deferred from the forward chain to the return.
+
+## Data for a new machine (13 December)
+
+`data/` holds the two small inputs; copy them into `~/dqiw/`:
+
+| File | Size | SHA-256 |
+| --- | ---: | --- |
+| `data/tables.bin` | 33,068 | `da7c68c0605744851c414d3f377fc6115844bd1c0fbdf7845dafd412a7700456` |
+| `data/4b57.kmx.ranges.json` | 2,106 | `30f0cbb2c054d697eee81ae20a6732e811030d3b6bf111d88c2edb1c064c56d2` |
+
+`tables.bin` can also be rebuilt with `tools/dqi_shots.py tables tables.bin`.
+
+`4b57.ops` (1,395,860,364 bytes, SHA-256 `15924dfcd9acbb50d88fb5e5c8988a43fcb093a323b3a85dc02b226994989874`) is too
+large for GitHub.  Rebuild it from the public circuit `dqi_4b572141.kmb` (617,641,621 bytes, SHA-256
+`4b5721411adc239f61fc11c773a2358b75dfe7cb15586efae4f0459c77d77e52`, from Tony Li's public 32.85306 package):
+
+```sh
+R=/path/to/Qkaggler; PY=/path/to/.venv-linux/bin/python
+g++ -O3 -march=native -std=c++17 -pthread -o ~/ds/dqisim $R/tools/dqisim.cpp
+PYTHONPATH=$R/kickmix:$R/verifiers $PY $R/tools/dqi_export_ops.py dqi_4b572141.kmb ~/dqiw/4b57.ops --dqisim ~/ds/dqisim
+sha256sum ~/dqiw/4b57.ops   # must match the hash above
+```
+
+The export needs about 1.3 GB of temporary disk for the KMX text, written next to the output.
