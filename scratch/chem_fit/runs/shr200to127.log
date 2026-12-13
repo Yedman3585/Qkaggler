@@ -1,0 +1,9 @@
+start (0.022001245335658535, 6.710021605676819) shape (9, 200, 45)
+shape (9, 196, 45)  after prune 25.253  after refit 21.997 mHa  D=6.58  t=40s
+shape (9, 192, 45)  after prune 31.341  after refit 22.232 mHa  D=6.44  t=76s
+shape (9, 188, 45)  after prune 38.333  after refit 22.514 mHa  D=6.36  t=114s
+shape (9, 184, 45)  after prune 47.218  after refit 22.869 mHa  D=6.31  t=155s
+shape (9, 180, 45)  after prune 59.452  after refit 23.446 mHa  D=6.33  t=198s
+shape (9, 176, 45)  after prune 78.039  after refit 24.025 mHa  D=6.41  t=248s
+shape (9, 172, 45)  after prune 86.108  after refit 24.754 mHa  D=6.44  t=286s
+shape (9, 168, 45)  after prune 100.342  after refit 25.608 mHa  D=6.47  t=327s

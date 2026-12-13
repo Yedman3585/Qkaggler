@@ -1,0 +1,17 @@
+start error_2 24.0654630313964 D 34.29627738630207
+    250 it t=    102s error_2=24.1085 mHa D=32.33
+    500 it t=    212s error_2=24.0828 mHa D=29.97
+    750 it t=    298s error_2=24.0812 mHa D=27.27
+   1000 it t=    386s error_2=24.0266 mHa D=25.59
+   1250 it t=    473s error_2=23.9889 mHa D=24.14
+   1500 it t=    561s error_2=23.9761 mHa D=22.22
+   1750 it t=    647s error_2=23.9670 mHa D=20.11
+   2000 it t=    733s error_2=23.9195 mHa D=18.54
+   2250 it t=    823s error_2=23.8770 mHa D=17.27
+   2500 it t=    911s error_2=23.8261 mHa D=16.28
+   2750 it t=    996s error_2=23.7768 mHa D=15.32
+   3000 it t=   1082s error_2=23.7236 mHa D=14.57
+   3250 it t=   1170s error_2=23.6773 mHa D=13.88
+   3500 it t=   1256s error_2=23.6305 mHa D=13.31
+   3750 it t=   1343s error_2=23.5864 mHa D=12.82
+   4000 it t=   1427s error_2=23.5431 mHa D=12.33

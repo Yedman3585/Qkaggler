@@ -1,0 +1,32 @@
+shape (9, 127, 76) (9, 127, 45) start exact (2.662664060685431, 908.8654092741294)
+   1000 it  t=     15s  loss=471.51544
+   2000 it  t=     29s  loss=188.19995
+   3000 it  t=     42s  loss=99.98627
+   4000 it  t=     55s  loss=122.31295
+   5000 it  t=     69s  loss=84.50341  error_2=128.047 mHa  D=28.47
+   6000 it  t=     82s  loss=99.22475
+   7000 it  t=     96s  loss=63.88873
+   8000 it  t=    109s  loss=36.65208
+   9000 it  t=    122s  loss=260.29285
+  10000 it  t=    136s  loss=41.2565  error_2=75.746 mHa  D=13.42
+  11000 it  t=    149s  loss=28.11992
+  12000 it  t=    163s  loss=66.454
+  13000 it  t=    176s  loss=25.92183
+  14000 it  t=    189s  loss=31.74308
+  15000 it  t=    203s  loss=31.39055  error_2=51.398 mHa  D=3.76
+  16000 it  t=    217s  loss=22.74185
+  17000 it  t=    230s  loss=21.28388
+  18000 it  t=    243s  loss=39.48594
+  19000 it  t=    257s  loss=26.58372
+  20000 it  t=    270s  loss=19.06744  error_2=41.844 mHa  D=1.70
+  21000 it  t=    284s  loss=18.44704
+  22000 it  t=    297s  loss=17.65098
+  23000 it  t=    310s  loss=18.37012
+  24000 it  t=    324s  loss=17.05523
+  25000 it  t=    337s  loss=16.59288  error_2=39.418 mHa  D=1.05
+  26000 it  t=    351s  loss=16.17459
+  27000 it  t=    364s  loss=15.88295
+  28000 it  t=    378s  loss=15.65845
+  29000 it  t=    391s  loss=15.49905
+  30000 it  t=    404s  loss=15.3982  error_2=38.179 mHa  D=0.82
+final error_2 mHa 38.17902814852124 D 0.8217437122032862

@@ -1,0 +1,72 @@
+shape (9, 200, 76) (9, 200, 45) start exact (1.9958710712794687, 1213.525841562704)
+   1000 it  t=     17s  loss=130.81535
+   2000 it  t=     32s  loss=83.8601
+   3000 it  t=     46s  loss=84.6272
+   4000 it  t=     61s  loss=73.71837
+   5000 it  t=     76s  loss=248.13216  error_2=122.739 mHa  D=971.99
+   6000 it  t=    110s  loss=135.33125
+   7000 it  t=    127s  loss=101.23328
+   8000 it  t=    142s  loss=80.83807
+   9000 it  t=    157s  loss=74.94325
+  10000 it  t=    172s  loss=54.75986  error_2=40.217 mHa  D=385.89
+  11000 it  t=    187s  loss=47.50758
+  12000 it  t=    202s  loss=39.1232
+  13000 it  t=    217s  loss=39.15046
+  14000 it  t=    232s  loss=29.5763
+  15000 it  t=    247s  loss=26.06808  error_2=31.178 mHa  D=164.42
+  16000 it  t=    262s  loss=22.9316
+  17000 it  t=    277s  loss=20.72482
+  18000 it  t=    292s  loss=19.12542
+  19000 it  t=    307s  loss=18.16492
+  20000 it  t=    321s  loss=17.72451  error_2=27.291 mHa  D=102.76
+    200 it  t=    327s  loss=None
+    400 it  t=    332s  loss=None
+    600 it  t=    336s  loss=None
+    800 it  t=    339s  loss=None
+   1000 it  t=    343s  loss=None  error_2=28.017 mHa  D=28.39
+   1200 it  t=    347s  loss=None
+   1400 it  t=    350s  loss=None
+   1600 it  t=    354s  loss=None
+   1800 it  t=    357s  loss=None
+   2000 it  t=    361s  loss=None  error_2=26.697 mHa  D=17.88
+   2200 it  t=    365s  loss=None
+   2400 it  t=    369s  loss=None
+   2600 it  t=    372s  loss=None
+   2800 it  t=    376s  loss=None
+   3000 it  t=    379s  loss=None  error_2=25.697 mHa  D=13.83
+   3200 it  t=    383s  loss=None
+   3400 it  t=    387s  loss=None
+   3600 it  t=    391s  loss=None
+   3800 it  t=    394s  loss=None
+   4000 it  t=    398s  loss=None  error_2=24.887 mHa  D=11.67
+   4200 it  t=    402s  loss=None
+   4400 it  t=    406s  loss=None
+   4600 it  t=    409s  loss=None
+   4800 it  t=    413s  loss=None
+   5000 it  t=    416s  loss=None  error_2=24.194 mHa  D=10.10
+   5200 it  t=    420s  loss=None
+   5400 it  t=    424s  loss=None
+   5600 it  t=    428s  loss=None
+   5800 it  t=    431s  loss=None
+   6000 it  t=    435s  loss=None  error_2=23.596 mHa  D=8.99
+   6200 it  t=    439s  loss=None
+   6400 it  t=    442s  loss=None
+   6600 it  t=    446s  loss=None
+   6800 it  t=    450s  loss=None
+   7000 it  t=    453s  loss=None  error_2=23.092 mHa  D=8.20
+   7200 it  t=    457s  loss=None
+   7400 it  t=    461s  loss=None
+   7600 it  t=    465s  loss=None
+   7800 it  t=    468s  loss=None
+   8000 it  t=    472s  loss=None  error_2=22.669 mHa  D=7.62
+   8200 it  t=    476s  loss=None
+   8400 it  t=    479s  loss=None
+   8600 it  t=    483s  loss=None
+   8800 it  t=    487s  loss=None
+   9000 it  t=    490s  loss=None  error_2=22.300 mHa  D=7.14
+   9200 it  t=    494s  loss=None
+   9400 it  t=    498s  loss=None
+   9600 it  t=    502s  loss=None
+   9800 it  t=    505s  loss=None
+  10000 it  t=    509s  loss=None  error_2=22.001 mHa  D=6.71
+final error_2 mHa 22.001245335658535 D 6.710021605676819

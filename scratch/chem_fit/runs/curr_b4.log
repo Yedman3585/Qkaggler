@@ -1,0 +1,9 @@
+phase 1 (weighted)
+   5000 t=   283s error_2=47.749 mHa D=422.33
+  10000 t=   565s error_2=39.287 mHa D=206.14
+  15000 t=   785s error_2=27.251 mHa D=121.06
+phase 2 (plain)
+   5000 t=   964s error_2=29.122 mHa D=65.99
+  10000 t=  1143s error_2=23.902 mHa D=45.94
+  15000 t=  1321s error_2=23.137 mHa D=36.75
+final error_2 23.136539247721682 D 36.75282767006814
