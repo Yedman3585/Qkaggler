@@ -94,21 +94,36 @@ def main() -> None:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--degrees", default="4,5", help="Toy field degrees.")
     ap.add_argument("--shorten", default="0,2,4", help="EEA iterations removed.")
+    ap.add_argument("--full", action="store_true",
+                    help="Use the full competition parameters m=4095,n=70,degree=12.")
+    ap.add_argument("--no-verify", action="store_true",
+                    help="Emit circuits and metrics without invoking the toy verifier.")
     args = ap.parse_args()
 
     args.out.mkdir(parents=True, exist_ok=True)
     rows = []
-    for degree in (int(x) for x in args.degrees.split(",") if x.strip()):
-        # Keep the toy instances small but retain the same l=n//2 decoder shape.
-        n = degree + 2
-        m = (1 << degree) - 1
+    cases = [(4095, 70, 12)] if args.full else [
+        ((1 << degree) - 1, degree + 2, degree)
+        for degree in (int(x) for x in args.degrees.split(",") if x.strip())
+    ]
+    for m, n, degree in cases:
         default = reference.default_n_iters(n)
         for removed in (int(x) for x in args.shorten.split(",") if x.strip()):
             n_iters = default - removed
             path = args.out / f"toy-gf{degree}-minus{removed}.kmb"
             row = build(path, m, n, degree, n_iters)
             row["removed_iters"] = removed
-            row["verifier"] = verify(path, m, n, degree)
+            (args.out / f"metrics-minus{removed}.json").write_text(
+                json.dumps(row, indent=2) + "\n"
+            )
+            print(
+                f"built GF(2^{degree}) iters={n_iters} "
+                f"T={row['toffoli_static']} Q={row['num_qubits']}",
+                flush=True,
+            )
+            row["verifier"] = (
+                {"status": "SKIPPED"} if args.no_verify else verify(path, m, n, degree)
+            )
             rows.append(row)
             print(
                 f"GF(2^{degree}) m={m} n={n} iters={n_iters} "

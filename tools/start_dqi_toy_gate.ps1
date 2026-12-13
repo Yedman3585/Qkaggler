@@ -9,6 +9,8 @@ param(
     [string]$RunName = (Get-Date -Format 'yyyyMMdd-HHmmss'),
     [string]$Degrees = '4,5',
     [string]$Shorten = '0,2,4',
+    [switch]$Full,
+    [switch]$NoVerify,
     [switch]$PlanOnly
 )
 
@@ -33,9 +35,11 @@ $pythonWsl = To-WslPath $python
 $runnerWsl = To-WslPath $runner
 $runWsl = To-WslPath $runRoot
 $log = Join-Path $runRoot 'toy.log'
-$command = "'$pythonWsl' -u '$runnerWsl' --out '$runWsl' --degrees '$Degrees' --shorten '$Shorten'"
+$fullArg = if ($Full) { '--full' } else { '' }
+$verifyArg = if ($NoVerify) { '--no-verify' } else { '' }
+$command = "'$pythonWsl' -u '$runnerWsl' --out '$runWsl' --degrees '$Degrees' --shorten '$Shorten' $fullArg $verifyArg"
 [IO.File]::WriteAllText((Join-Path $runRoot 'command.sh'), $command + [Environment]::NewLine, [Text.UTF8Encoding]::new($false))
-@("degrees=$Degrees", "shorten=$Shorten") -join [Environment]::NewLine | Set-Content (Join-Path $runRoot 'run.txt')
+@("degrees=$Degrees", "shorten=$Shorten", "full=$Full", "verify=$(-not $NoVerify)") -join [Environment]::NewLine | Set-Content (Join-Path $runRoot 'run.txt')
 
 Write-Host "Run directory: $runRoot"
 Write-Host "Log: $log"

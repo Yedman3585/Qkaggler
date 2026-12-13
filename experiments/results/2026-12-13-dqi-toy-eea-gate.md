@@ -26,3 +26,13 @@ considering any product-reuse or workspace changes.
 Launcher:
 
     powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\tools\start_dqi_toy_gate.ps1" -Degrees "4,5,6" -Shorten "0,2,4"
+
+## Full GF(2^12) attempt
+
+The full gate was started with `(m,n,b)=(4095,70,12)` and two synchronized EEA
+iterations removed. It emitted
+`runs/dqi-toy-20261213-181851/toy-gf12-minus2.kmb` (about 882 MB). The official
+low-shot verifier was then OOM-killed by WSL at roughly 6.5 GB resident memory.
+Therefore this is **built, not verified**: there is no valid PASS, FAIL, or
+score to promote. Re-run the verifier on a higher-memory machine, or first add
+a streaming/memory-bounded verifier.
