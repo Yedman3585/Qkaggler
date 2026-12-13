@@ -47,8 +47,8 @@ $required = @(
     (Join-Path $decodeRoot 'cfgreedy.py'),
     (Join-Path $decodeRoot 'findF.py'),
     (Join-Path $ScratchRoot '4b57.ops'),
-    (Join-Path $ScratchRoot 'tables.bin'),
-    (Join-Path $ScratchRoot '4b57.kmx.ranges.json')
+    (Join-Path $decodeRoot 'data\tables.bin'),
+    (Join-Path $decodeRoot 'data\4b57.kmx.ranges.json')
 )
 foreach ($path in $required) {
     if (-not (Test-Path -LiteralPath $path)) {
@@ -64,6 +64,7 @@ $pythonWsl = To-WslPath $python
 $decodeWsl = To-WslPath $decodeRoot
 $scratchWsl = To-WslPath $ScratchRoot
 $runWsl = To-WslPath $runRoot
+$tablesWsl = To-WslPath (Join-Path $decodeRoot 'data\tables.bin')
 $log = Join-Path $runRoot 'nightly.log'
 
 $linuxCommand = @'
@@ -100,7 +101,7 @@ for seed in __SEEDS__; do
   if [ $(date +%s) -ge "$deadline" ]; then break; fi
   prefix='__RUN_WSL__/traces/seed_'$seed
   echo "=== trace seed $seed ==="
-  '__RUN_WSL__/dqitrace128' run '__SCRATCH_WSL__/4b57.ops' '__SCRATCH_WSL__/tables.bin' "$seed" 0 '__RUN_WSL__/snapshots.txt' "$prefix"
+  '__RUN_WSL__/dqitrace128' run '__SCRATCH_WSL__/4b57.ops' '__TABLES_WSL__' "$seed" 0 '__RUN_WSL__/snapshots.txt' "$prefix"
   '__PYTHON_WSL__' -u '__DECODE_WSL__/cftime.py' "$prefix" > "$prefix.cftime.txt"
   '__PYTHON_WSL__' -u '__DECODE_WSL__/meantof.py' "$prefix" > "$prefix.meantof.txt"
   '__PYTHON_WSL__' -u '__DECODE_WSL__/bituse.py' '__SCRATCH_WSL__/4b57.ops' 19984000 29850000 > "$prefix.bituse.txt"
@@ -122,6 +123,7 @@ $linuxCommand = $linuxCommand.Replace('__PACKAGE_WSL__', (To-WslPath $packageRoo
 $linuxCommand = $linuxCommand.Replace('__PYTHON_WSL__', $pythonWsl)
 $linuxCommand = $linuxCommand.Replace('__DECODE_WSL__', $decodeWsl)
 $linuxCommand = $linuxCommand.Replace('__SCRATCH_WSL__', $scratchWsl)
+$linuxCommand = $linuxCommand.Replace('__TABLES_WSL__', $tablesWsl)
 $linuxCommand = $linuxCommand.Replace('__RUN_WSL__', $runWsl)
 $linuxCommand = $linuxCommand.Replace('__SEEDS__', $seedList)
 $linuxCommand = $linuxCommand.Replace('__HOURS__', [string]$Hours)

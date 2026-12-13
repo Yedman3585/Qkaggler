@@ -17,13 +17,13 @@ dqisim, and accepted by the official verifier.
 
 ## Required inputs
 
-The frontier scratch data is not committed:
+The small inputs are committed under tools/dqi_decode/data. Only the frontier
+operation stream is external:
 
 <scratch>/4b57.ops
-<scratch>/tables.bin
-<scratch>/4b57.kmx.ranges.json
 
-The teammate decoder tools must be present under tools/dqi_decode/.
+The launcher reads tables.bin and 4b57.kmx.ranges.json from the repository.
+The teammate decoder tools are also present under tools/dqi_decode/.
 
 Run from the inner repository root in Windows PowerShell:
 
