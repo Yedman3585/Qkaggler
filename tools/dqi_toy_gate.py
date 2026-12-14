@@ -22,7 +22,7 @@ from dqi import dqi_reference_circuit as reference  # noqa: E402
 
 def build(path: Path, m: int, n: int, degree: int, n_iters: int,
           *, compact_counters: bool = False,
-          compact_halting: bool = False) -> dict:
+          compact_halting: bool = False, tower42: bool = False) -> dict:
     builder = km.CircuitBuilder()
     syndromes = [
         builder.create_quantum_register(degree, name=f"S{i}") for i in range(n)
@@ -33,6 +33,7 @@ def build(path: Path, m: int, n: int, degree: int, n_iters: int,
     decoder = reference.ProosAndZalkaDecoder(
         n, km.GF2Field(degree), compact_counters=compact_counters,
         compact_halting=compact_halting,
+        tower42=tower42,
     )
     decoder.build_syndrome_decoding_mbuc(
         builder,
@@ -50,6 +51,7 @@ def build(path: Path, m: int, n: int, degree: int, n_iters: int,
         "degree": degree,
         "n_iters": n_iters,
         "compact_counters": compact_counters,
+        "tower42": tower42,
         "counter_bits": (n + 3).bit_length() if compact_counters else (n + 3).bit_length() + 1,
         "halting_bits": n.bit_length() if compact_halting else n_iters.bit_length(),
         "toffoli_static": stats.num_toffoli_like,
@@ -108,11 +110,18 @@ def main() -> None:
                     help="Use the compact EEA counter allocation hypothesis.")
     ap.add_argument("--compact-halting", action="store_true",
                     help="Use the compact halting-counter allocation hypothesis.")
+    ap.add_argument("--tower42", action="store_true", help="Use experimental controlled GF(2^12) multiplier in EEA.")
+    ap.add_argument("--m", type=int, help="Custom codeword length; requires --n and --degree.")
+    ap.add_argument("--n", type=int, help="Custom syndrome count; requires --m and --degree.")
+    ap.add_argument("--degree", type=int, help="Custom field degree; requires --m and --n.")
     args = ap.parse_args()
 
     args.out.mkdir(parents=True, exist_ok=True)
     rows = []
-    cases = [(4095, 70, 12)] if args.full else [
+    custom = (args.m, args.n, args.degree)
+    if any(x is not None for x in custom) and (args.full or any(x is None for x in custom)):
+        ap.error("--m, --n, --degree must be given together and without --full")
+    cases = [custom] if args.m is not None else [(4095, 70, 12)] if args.full else [
         ((1 << degree) - 1, degree + 2, degree)
         for degree in (int(x) for x in args.degrees.split(",") if x.strip())
     ]
@@ -123,11 +132,14 @@ def main() -> None:
             suffix = "-compact" if args.compact_counters else ""
             if args.compact_halting:
                 suffix += "-halt"
+            if args.tower42:
+                suffix += "-tower42"
             path = args.out / f"toy-gf{degree}-minus{removed}{suffix}.kmb"
             row = build(
                 path, m, n, degree, n_iters,
                 compact_counters=args.compact_counters,
                 compact_halting=args.compact_halting,
+                tower42=args.tower42,
             )
             row["removed_iters"] = removed
             (args.out / f"metrics-minus{removed}.json").write_text(
@@ -152,6 +164,7 @@ def main() -> None:
         "hypothesis": "shortened-synchronized-eea",
         "compact_counters": args.compact_counters,
         "compact_halting": args.compact_halting,
+        "tower42": args.tower42,
         "rows": rows,
     }
     (args.out / "report.json").write_text(json.dumps(report, indent=2) + "\n")

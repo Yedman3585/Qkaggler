@@ -66,13 +66,29 @@ class ProosAndZalkaDecoder:
 
     def __init__(self, n_syndromes: int, field: km.GF2Field, *,
                  compact_counters: bool = False,
-                 compact_halting: bool = False):
+                 compact_halting: bool = False, tower42: bool = False):
         if n_syndromes < 2:
             raise ValueError(f'n_syndromes must be at least 2, got {n_syndromes}.')
         self.n_syndromes = n_syndromes
         self.field = field
         self.compact_counters = compact_counters
         self.compact_halting = compact_halting
+        self.tower42 = tower42
+        if tower42:
+            if field.degree != 12:
+                raise ValueError('tower42 currently supports degree 12 only')
+            import sys
+            from pathlib import Path
+            sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+            from dqi_gf12_multiplier_probe import formula, tower42_xor
+            self._tower_terms = formula()
+            self._tower_xor = tower42_xor
+
+    def _product_xor(self, builder, lhs, rhs, target, control):
+        if self.tower42:
+            self._tower_xor(builder, lhs, rhs, target, control, self._tower_terms)
+        else:
+            builder.ixor_gf2_mul(lhs, rhs, target=target, field=self.field, control=control)
 
     def build_syndrome_decoding_mbuc(self, builder: km.CircuitBuilder, *,
                                      syndromes: Sequence[km.array],
@@ -360,8 +376,7 @@ class ProosAndZalkaDecoder:
                         multiplies = i < lim_a or i >= 2
 
                         if is_adjoint and multiplies:
-                            builder.ixor_gf2_mul(q_i, reg_a[i], target=reg_b[i], field=gf,
-                                                 control=mul)
+                            self._product_xor(builder, q_i, reg_a[i], reg_b[i], mul)
                         if len(swaps) == 1:
                             builder.cswap(swaps[0], q_i, reg_a[i])
                         elif swaps:
@@ -371,8 +386,7 @@ class ProosAndZalkaDecoder:
                             builder.cx(km.array(swaps), both)
                             builder.free(both)
                         if not is_adjoint and multiplies:
-                            builder.ixor_gf2_mul(q_i, reg_a[i], target=reg_b[i], field=gf,
-                                                 control=mul)
+                            self._product_xor(builder, q_i, reg_a[i], reg_b[i], mul)
 
                     endpoint(prev)
                     builder.free(mul)
