@@ -67,7 +67,7 @@ class ProosAndZalkaDecoder:
     def __init__(self, n_syndromes: int, field: km.GF2Field, *,
                  compact_counters: bool = False,
                  compact_halting: bool = False, tower42: bool = False,
-                 tower42_shared: bool = False):
+                 tower42_shared: bool = False, shared_quotient: bool = False):
         if n_syndromes < 2:
             raise ValueError(f'n_syndromes must be at least 2, got {n_syndromes}.')
         self.n_syndromes = n_syndromes
@@ -77,8 +77,9 @@ class ProosAndZalkaDecoder:
         if tower42 and tower42_shared:
             raise ValueError('Choose only one tower42 variant')
         self.tower42_shared = tower42_shared
+        self.shared_quotient = shared_quotient
         self.tower42 = tower42
-        if tower42 or tower42_shared:
+        if tower42 or tower42_shared or shared_quotient:
             if field.degree != 12:
                 raise ValueError('tower42 currently supports degree 12 only')
             import sys
@@ -87,6 +88,7 @@ class ProosAndZalkaDecoder:
             from dqi_gf12_multiplier_probe import formula, tower42_xor, tower42_shared_control_xor
             self._tower_terms = formula()
             self._tower_xor = tower42_shared_control_xor if tower42_shared else tower42_xor
+            self._shared_quotient_xor = tower42_shared_control_xor
 
     def _product_xor(self, builder, lhs, rhs, target, control):
         if self.tower42 or self.tower42_shared:
@@ -331,12 +333,18 @@ class ProosAndZalkaDecoder:
 
         def accumulate_quotient(index: int, control) -> None:
             with builder.mark('quotient_div'):
-                ratio, scaffold = builder.init_gf2_div_with_scaffold(
-                    reg_b[index], reg_a[index], field=gf)
-                builder.gf2_iadd(ratio, target=q_i, field=gf, control=control)
-                builder.del_gf2_div_with_scaffold(
-                    reg_b[index], reg_a[index], target=ratio, scaffold=scaffold, field=gf)
-                builder.free(scaffold + ratio)
+                if self.shared_quotient:
+                    inverse, scaffold = builder.init_gf2_inverse_with_scaffold(reg_a[index], field=gf)
+                    self._shared_quotient_xor(builder, reg_b[index], inverse, q_i, control, self._tower_terms)
+                    builder.del_gf2_inverse_with_scaffold(reg_a[index], target=inverse, scaffold=scaffold, field=gf)
+                    builder.free(scaffold + inverse)
+                else:
+                    ratio, scaffold = builder.init_gf2_div_with_scaffold(
+                        reg_b[index], reg_a[index], field=gf)
+                    builder.gf2_iadd(ratio, target=q_i, field=gf, control=control)
+                    builder.del_gf2_div_with_scaffold(
+                        reg_b[index], reg_a[index], target=ratio, scaffold=scaffold, field=gf)
+                    builder.free(scaffold + ratio)
 
         def sweep_positions() -> None:
             with builder.mark('sweep_positions'):
