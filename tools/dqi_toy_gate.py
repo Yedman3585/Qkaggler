@@ -21,7 +21,8 @@ from dqi import dqi_reference_circuit as reference  # noqa: E402
 
 
 def build(path: Path, m: int, n: int, degree: int, n_iters: int,
-          *, compact_counters: bool = False) -> dict:
+          *, compact_counters: bool = False,
+          compact_halting: bool = False) -> dict:
     builder = km.CircuitBuilder()
     syndromes = [
         builder.create_quantum_register(degree, name=f"S{i}") for i in range(n)
@@ -30,7 +31,8 @@ def build(path: Path, m: int, n: int, degree: int, n_iters: int,
         builder.create_classical_register(degree, name=f"E{j}") for j in range(m)
     ]
     decoder = reference.ProosAndZalkaDecoder(
-        n, km.GF2Field(degree), compact_counters=compact_counters
+        n, km.GF2Field(degree), compact_counters=compact_counters,
+        compact_halting=compact_halting,
     )
     decoder.build_syndrome_decoding_mbuc(
         builder,
@@ -49,6 +51,7 @@ def build(path: Path, m: int, n: int, degree: int, n_iters: int,
         "n_iters": n_iters,
         "compact_counters": compact_counters,
         "counter_bits": (n + 3).bit_length() if compact_counters else (n + 3).bit_length() + 1,
+        "halting_bits": n.bit_length() if compact_halting else n_iters.bit_length(),
         "toffoli_static": stats.num_toffoli_like,
         "num_qubits": circuit.num_qubits,
         "reaction_depth": circuit.reaction_depth(),
@@ -103,6 +106,8 @@ def main() -> None:
                     help="Emit circuits and metrics without invoking the toy verifier.")
     ap.add_argument("--compact-counters", action="store_true",
                     help="Use the compact EEA counter allocation hypothesis.")
+    ap.add_argument("--compact-halting", action="store_true",
+                    help="Use the compact halting-counter allocation hypothesis.")
     args = ap.parse_args()
 
     args.out.mkdir(parents=True, exist_ok=True)
@@ -116,10 +121,13 @@ def main() -> None:
         for removed in (int(x) for x in args.shorten.split(",") if x.strip()):
             n_iters = default - removed
             suffix = "-compact" if args.compact_counters else ""
+            if args.compact_halting:
+                suffix += "-halt"
             path = args.out / f"toy-gf{degree}-minus{removed}{suffix}.kmb"
             row = build(
                 path, m, n, degree, n_iters,
                 compact_counters=args.compact_counters,
+                compact_halting=args.compact_halting,
             )
             row["removed_iters"] = removed
             (args.out / f"metrics-minus{removed}.json").write_text(
@@ -143,6 +151,7 @@ def main() -> None:
     report = {
         "hypothesis": "shortened-synchronized-eea",
         "compact_counters": args.compact_counters,
+        "compact_halting": args.compact_halting,
         "rows": rows,
     }
     (args.out / "report.json").write_text(json.dumps(report, indent=2) + "\n")

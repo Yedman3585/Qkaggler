@@ -65,12 +65,14 @@ class ProosAndZalkaDecoder:
     """Builds the reversible Reed-Solomon MBUC decoder circuit (arXiv:2510.10967)."""
 
     def __init__(self, n_syndromes: int, field: km.GF2Field, *,
-                 compact_counters: bool = False):
+                 compact_counters: bool = False,
+                 compact_halting: bool = False):
         if n_syndromes < 2:
             raise ValueError(f'n_syndromes must be at least 2, got {n_syndromes}.')
         self.n_syndromes = n_syndromes
         self.field = field
         self.compact_counters = compact_counters
+        self.compact_halting = compact_halting
 
     def build_syndrome_decoding_mbuc(self, builder: km.CircuitBuilder, *,
                                      syndromes: Sequence[km.array],
@@ -118,7 +120,10 @@ class ProosAndZalkaDecoder:
         n_q = builder.alloc_qubits(logm)
         flag = builder.alloc_qubits(1)[0]
         counter = builder.alloc_qubits(2)
-        halting_counter = builder.alloc_qubits(n_iters.bit_length())
+        halting_bits = (
+            n.bit_length() if self.compact_halting else n_iters.bit_length()
+        )
+        halting_counter = builder.alloc_qubits(halting_bits)
         eea = (reg_a, reg_b, n_A, n_B, n_a, n_b, n_q, flag, counter, halting_counter)
 
         init_ones = km.array([reg_a[0][0], reg_b[m - 1][0], n_a[0], flag])
@@ -623,13 +628,15 @@ def default_n_iters(n_syndromes: int) -> int:
 
 
 def build_reference_circuit(m: int, n: int, degree: int, *,
-                            compact_counters: bool = False) -> km.Circuit:
+                            compact_counters: bool = False,
+                            compact_halting: bool = False) -> km.Circuit:
     """Builds the standalone reference Reed-Solomon MBUC decoder circuit."""
     builder = km.CircuitBuilder()
     syndromes = [builder.create_quantum_register(degree, name=f'S{i}') for i in range(n)]
     error_mbuc = [builder.create_classical_register(degree, name=f'E{j}') for j in range(m)]
     ProosAndZalkaDecoder(
-        n, km.GF2Field(degree), compact_counters=compact_counters
+        n, km.GF2Field(degree), compact_counters=compact_counters,
+        compact_halting=compact_halting,
     ).build_syndrome_decoding_mbuc(
         builder, syndromes=syndromes, error_mbuc=error_mbuc, n_iters=default_n_iters(n))
     return builder.finish_circuit()
@@ -647,10 +654,16 @@ def main() -> None:
                         help="Output circuit format: 'kmb' (binary, default) or 'kmx' (text).")
     parser.add_argument('--compact-counters', action='store_true',
                         help='Use the minimal bit width for EEA degree counters.')
+    parser.add_argument('--compact-halting', action='store_true',
+                        help='Use n.bit_length() bits for the halting counter.')
     args = parser.parse_args()
 
     circuit = build_reference_circuit(
-        args.m, args.n, args.degree, compact_counters=args.compact_counters
+        args.m,
+        args.n,
+        args.degree,
+        compact_counters=args.compact_counters,
+        compact_halting=args.compact_halting,
     )
     circuit.to_file(args.output, format=args.format)
     toffolis = circuit.operation_statistics().num_toffoli_like
