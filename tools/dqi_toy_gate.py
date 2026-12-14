@@ -20,7 +20,8 @@ import kickmix as km  # noqa: E402
 from dqi import dqi_reference_circuit as reference  # noqa: E402
 
 
-def build(path: Path, m: int, n: int, degree: int, n_iters: int) -> dict:
+def build(path: Path, m: int, n: int, degree: int, n_iters: int,
+          *, compact_counters: bool = False) -> dict:
     builder = km.CircuitBuilder()
     syndromes = [
         builder.create_quantum_register(degree, name=f"S{i}") for i in range(n)
@@ -28,7 +29,9 @@ def build(path: Path, m: int, n: int, degree: int, n_iters: int) -> dict:
     error_mbuc = [
         builder.create_classical_register(degree, name=f"E{j}") for j in range(m)
     ]
-    decoder = reference.ProosAndZalkaDecoder(n, km.GF2Field(degree))
+    decoder = reference.ProosAndZalkaDecoder(
+        n, km.GF2Field(degree), compact_counters=compact_counters
+    )
     decoder.build_syndrome_decoding_mbuc(
         builder,
         syndromes=syndromes,
@@ -44,6 +47,8 @@ def build(path: Path, m: int, n: int, degree: int, n_iters: int) -> dict:
         "n": n,
         "degree": degree,
         "n_iters": n_iters,
+        "compact_counters": compact_counters,
+        "counter_bits": (n + 3).bit_length() if compact_counters else (n + 3).bit_length() + 1,
         "toffoli_static": stats.num_toffoli_like,
         "num_qubits": circuit.num_qubits,
         "reaction_depth": circuit.reaction_depth(),
@@ -98,6 +103,8 @@ def main() -> None:
                     help="Use the full competition parameters m=4095,n=70,degree=12.")
     ap.add_argument("--no-verify", action="store_true",
                     help="Emit circuits and metrics without invoking the toy verifier.")
+    ap.add_argument("--compact-counters", action="store_true",
+                    help="Use the compact EEA counter allocation hypothesis.")
     args = ap.parse_args()
 
     args.out.mkdir(parents=True, exist_ok=True)
@@ -110,8 +117,12 @@ def main() -> None:
         default = reference.default_n_iters(n)
         for removed in (int(x) for x in args.shorten.split(",") if x.strip()):
             n_iters = default - removed
-            path = args.out / f"toy-gf{degree}-minus{removed}.kmb"
-            row = build(path, m, n, degree, n_iters)
+            suffix = "-compact" if args.compact_counters else ""
+            path = args.out / f"toy-gf{degree}-minus{removed}{suffix}.kmb"
+            row = build(
+                path, m, n, degree, n_iters,
+                compact_counters=args.compact_counters,
+            )
             row["removed_iters"] = removed
             (args.out / f"metrics-minus{removed}.json").write_text(
                 json.dumps(row, indent=2) + "\n"
@@ -131,7 +142,11 @@ def main() -> None:
                 f"status={row['verifier'].get('status')}",
                 flush=True,
             )
-    report = {"hypothesis": "shortened-synchronized-eea", "rows": rows}
+    report = {
+        "hypothesis": "shortened-synchronized-eea",
+        "compact_counters": args.compact_counters,
+        "rows": rows,
+    }
     (args.out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
     print(f"wrote {args.out / 'report.json'}")
 

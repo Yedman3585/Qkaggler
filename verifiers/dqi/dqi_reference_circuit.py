@@ -64,11 +64,13 @@ def _xor_threshold(builder: km.CircuitBuilder, cursor: km.UnaryIterationCursor,
 class ProosAndZalkaDecoder:
     """Builds the reversible Reed-Solomon MBUC decoder circuit (arXiv:2510.10967)."""
 
-    def __init__(self, n_syndromes: int, field: km.GF2Field):
+    def __init__(self, n_syndromes: int, field: km.GF2Field, *,
+                 compact_counters: bool = False):
         if n_syndromes < 2:
             raise ValueError(f'n_syndromes must be at least 2, got {n_syndromes}.')
         self.n_syndromes = n_syndromes
         self.field = field
+        self.compact_counters = compact_counters
 
     def build_syndrome_decoding_mbuc(self, builder: km.CircuitBuilder, *,
                                      syndromes: Sequence[km.array],
@@ -103,7 +105,12 @@ class ProosAndZalkaDecoder:
         reg_a = [builder.alloc_qubits(degree) if i < 3 else syndromes[i - 3] for i in range(m)]
         reg_b = [builder.alloc_qubits(degree) for _ in range(m)]
 
-        logm = m.bit_length() + 1
+        # The historical reference used one spare high bit on every degree
+        # counter.  All counters are bounded by the register-array length, so
+        # the ordinary bit length is sufficient for a compact allocation.  The
+        # verifier gate decides whether this saves qubits without changing the
+        # EEA arithmetic itself.
+        logm = m.bit_length() if self.compact_counters else m.bit_length() + 1
         n_A = builder.alloc_qubits(logm)
         n_B = builder.alloc_qubits(logm)
         n_a = builder.alloc_qubits(logm)
@@ -615,12 +622,15 @@ def default_n_iters(n_syndromes: int) -> int:
     return 3 * (n_syndromes + 1) + 9
 
 
-def build_reference_circuit(m: int, n: int, degree: int) -> km.Circuit:
+def build_reference_circuit(m: int, n: int, degree: int, *,
+                            compact_counters: bool = False) -> km.Circuit:
     """Builds the standalone reference Reed-Solomon MBUC decoder circuit."""
     builder = km.CircuitBuilder()
     syndromes = [builder.create_quantum_register(degree, name=f'S{i}') for i in range(n)]
     error_mbuc = [builder.create_classical_register(degree, name=f'E{j}') for j in range(m)]
-    ProosAndZalkaDecoder(n, km.GF2Field(degree)).build_syndrome_decoding_mbuc(
+    ProosAndZalkaDecoder(
+        n, km.GF2Field(degree), compact_counters=compact_counters
+    ).build_syndrome_decoding_mbuc(
         builder, syndromes=syndromes, error_mbuc=error_mbuc, n_iters=default_n_iters(n))
     return builder.finish_circuit()
 
@@ -635,9 +645,13 @@ def main() -> None:
                         help='Field degree b for GF(2^b) (default: 12).')
     parser.add_argument('--format', choices=('kmb', 'kmx'), default='kmb',
                         help="Output circuit format: 'kmb' (binary, default) or 'kmx' (text).")
+    parser.add_argument('--compact-counters', action='store_true',
+                        help='Use the minimal bit width for EEA degree counters.')
     args = parser.parse_args()
 
-    circuit = build_reference_circuit(args.m, args.n, args.degree)
+    circuit = build_reference_circuit(
+        args.m, args.n, args.degree, compact_counters=args.compact_counters
+    )
     circuit.to_file(args.output, format=args.format)
     toffolis = circuit.operation_statistics().num_toffoli_like
     print(f'Wrote {args.output} ({args.format}): {toffolis:,} Toffolis, {circuit.num_qubits} qubits.')
