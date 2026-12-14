@@ -23,3 +23,7 @@ is a real GF(2^12) circuit. The first full build emitted an approximately
 memory limit (about 6.5 GB resident), so that run has no PASS/FAIL or score.
 It must be verified on a higher-memory runner or with a streaming verifier;
 the OOM must not be interpreted as a semantic rejection.
+
+The completed full-size salt sweep is documented in
+`experiments/results/2026-12-14-dqi-gf12-eea-salt-sweep.md`. The best verified
+schedule is `shorten=3`; `shorten=7` fails all three salts.
