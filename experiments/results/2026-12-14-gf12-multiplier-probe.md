@@ -54,6 +54,28 @@ static T=130,889; tower42 also used Q=332, static T=135,713 (+3.69%).
 This is an unfavorable toy result, not proof about the full decoder. Full-scale
 KMB construction and official verification remain outstanding.
 
+## Shared-control variant
+
+The `tower42_shared_control` variant computes control AND each of the twelve
+left operand bits once, reuses these gated bits for all 42 terms, and clears
+them using measurement-based uncomputation. The isolated controlled primitive
+uses Q=52 and 54 static Toffolis, against Q=49 and 75 for kickmix; it passed
+800 sampled cases including phase and scratch checks. This is a memory/time
+tradeoff and not a full correctness proof.
+
+On the same `m=31, n=6, b=12` decoder with compact counters and 30 iterations,
+the shared-control variant passed the 256-shot official screen at Q=332 and
+119,633 static Toffolis, against Q=332 and 130,889 for the kickmix control
+(8.60% fewer static Toffolis). The sample used seed=7 and `log2_delta=0`; it
+does not establish full-parameter correctness, Q, score or salt robustness.
+
+An independent-size toy, m=63, n=8, b=12, gave a 256-shot PASS for both
+variants: Q=381 for each, static T=183,733 control versus 167,185 shared
+(9.01% lower). A full m=4095, n=70, b=12 local build was killed by the WSL
+OOM killer at roughly 5.8 GB RSS. A ~1.01 GB KMB was left behind, but no
+metrics/report was written and its completeness is not established. Build
+and verify on a higher-memory runner; do not promote that partial file.
+
 Run under Linux with the project kickmix module:
 
 ```

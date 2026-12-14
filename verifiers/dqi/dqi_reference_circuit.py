@@ -66,26 +66,30 @@ class ProosAndZalkaDecoder:
 
     def __init__(self, n_syndromes: int, field: km.GF2Field, *,
                  compact_counters: bool = False,
-                 compact_halting: bool = False, tower42: bool = False):
+                 compact_halting: bool = False, tower42: bool = False,
+                 tower42_shared: bool = False):
         if n_syndromes < 2:
             raise ValueError(f'n_syndromes must be at least 2, got {n_syndromes}.')
         self.n_syndromes = n_syndromes
         self.field = field
         self.compact_counters = compact_counters
         self.compact_halting = compact_halting
+        if tower42 and tower42_shared:
+            raise ValueError('Choose only one tower42 variant')
+        self.tower42_shared = tower42_shared
         self.tower42 = tower42
-        if tower42:
+        if tower42 or tower42_shared:
             if field.degree != 12:
                 raise ValueError('tower42 currently supports degree 12 only')
             import sys
             from pathlib import Path
             sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
-            from dqi_gf12_multiplier_probe import formula, tower42_xor
+            from dqi_gf12_multiplier_probe import formula, tower42_xor, tower42_shared_control_xor
             self._tower_terms = formula()
-            self._tower_xor = tower42_xor
+            self._tower_xor = tower42_shared_control_xor if tower42_shared else tower42_xor
 
     def _product_xor(self, builder, lhs, rhs, target, control):
-        if self.tower42:
+        if self.tower42 or self.tower42_shared:
             self._tower_xor(builder, lhs, rhs, target, control, self._tower_terms)
         else:
             builder.ixor_gf2_mul(lhs, rhs, target=target, field=self.field, control=control)

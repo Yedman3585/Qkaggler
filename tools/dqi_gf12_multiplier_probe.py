@@ -47,7 +47,28 @@ def tower42_xor(b, lhs, rhs, target, control, terms):
     b.free(km.array([a, d, product, gated]))
 
 
-def circuit(terms, *, custom, controlled, measurement_cleanup=False):
+def tower42_shared_control_xor(b, lhs, rhs, target, control, terms):
+    """Gate all lhs bits once, reusing them across 42 products."""
+    gated = b.alloc_qubits(12)
+    b.init_and(control, lhs, gated)
+    a, d, product = b.alloc_qubits(3)
+    for amask, bmask, cmask in terms:
+        for i in range(12):
+            if amask >> i & 1: b.cx(gated[i], a)
+            if bmask >> i & 1: b.cx(rhs[i], d)
+        b.init_and(a, d, product)
+        for i in range(12):
+            if cmask >> i & 1: b.cx(product, target[i])
+        b.del_and(a, d, product)
+        for i in range(12):
+            if amask >> i & 1: b.cx(gated[i], a)
+            if bmask >> i & 1: b.cx(rhs[i], d)
+    b.free(km.array([a, d, product]))
+    b.del_and(control, lhs, gated)
+    b.free(gated)
+
+
+def circuit(terms, *, custom, controlled, measurement_cleanup=False, shared_control=False):
     b = km.CircuitBuilder()
     lhs = b.create_quantum_register(12, name="lhs")
     rhs = b.create_quantum_register(12, name="rhs")
@@ -55,6 +76,8 @@ def circuit(terms, *, custom, controlled, measurement_cleanup=False):
     ctrl = b.create_quantum_register(1, name="control") if controlled else None
     if not custom:
         b.ixor_gf2_mul(lhs, rhs, target=target, field=km.GF2Field(12), control=ctrl[0] if controlled else True)
+    elif shared_control:
+        tower42_shared_control_xor(b, lhs, rhs, target, ctrl[0], terms)
     else:
         a, d, product = b.alloc_qubits(3)
         gated = b.alloc_qubits(1)[0] if controlled else None
@@ -118,8 +141,10 @@ def main():
     terms = formula()
     rows = []
     for controlled in (False, True):
-        for name, custom, measured in (("kickmix", False, False), ("tower42_ccx", True, False), ("tower42_hmr", True, True)):
-            c = circuit(terms, custom=custom, controlled=controlled, measurement_cleanup=measured)
+        variants = [("kickmix", False, False, False), ("tower42_ccx", True, False, False), ("tower42_hmr", True, True, False)]
+        if controlled: variants.append(("tower42_shared_control", True, True, True))
+        for name, custom, measured, shared in variants:
+            c = circuit(terms, custom=custom, controlled=controlled, measurement_cleanup=measured, shared_control=shared)
             rows.append({"implementation": name, "controlled": controlled,
                          "cases_passed": check(c, controlled), "qubits": c.num_qubits,
                          "static_toffoli": c.operation_statistics().num_toffoli_like, "operations": len(c)})
