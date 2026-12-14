@@ -58,11 +58,9 @@ def build(path: Path, m: int, n: int, degree: int, n_iters: int,
 
 def verify(path: Path, m: int, n: int, degree: int) -> dict:
     verifier = ROOT / "verifiers" / "dqi" / "verify_submission_dqi.py"
-    env = dict(
-        **__import__("os").environ,
-        PYTHONPATH=f"{ROOT / 'kickmix'}:{ROOT / 'verifiers'}",
-        PYTHONDONTWRITEBYTECODE="1",
-    )
+    env = __import__("os").environ.copy()
+    env["PYTHONPATH"] = f"{ROOT / 'kickmix'}:{ROOT / 'verifiers'}"
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
     command = [
         sys.executable,
         str(verifier),
