@@ -21,7 +21,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'kickmix'))
 import kickmix as km
 
-EXPECTED = '3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f'
+PROFILES = {
+    'public-33.6': '3fb3bafb43fe78f55c2d3f8b8ca996dd20738f177992cef3fca227b481ffcc0f',
+    'seven-controls-33.63922': 'fc9140245ef7491f899466d4bae1c16a91b2321d2163c3579d52abebee0046b6',
+}
 GATES = {'X': 1, 'Z': 1, 'CX': 2, 'CZ': 2, 'CCX': 3, 'CCZ': 3, 'SWAP': 2, 'CSWAP': 3}
 Q = re.compile(r'^q(\d+)$')
 
@@ -103,15 +106,18 @@ def main():
     ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--hours', type=float, default=5.5)
     ap.add_argument('--window', type=int, default=64)
+    ap.add_argument('--profile', choices=tuple(PROFILES), default='public-33.6',
+                    help='Select the exact pinned source circuit.')
     ap.add_argument('--allow-unpinned', action='store_true', help='Toy testing only, never use for official frontier comparison.')
     args = ap.parse_args()
     if args.hours <= 0 or not 1 <= args.window <= 1024: ap.error('positive hours and window in 1..1024 required')
     if not args.circuit.is_file(): ap.error('missing circuit')
     sha = digest(args.circuit)
-    if sha != EXPECTED and not args.allow_unpinned: ap.error(f'unexpected circuit sha256: {sha}')
+    expected = PROFILES[args.profile]
+    if sha != expected and not args.allow_unpinned: ap.error(f'unexpected circuit sha256 for {args.profile}: {sha}')
     args.out.mkdir(parents=True, exist_ok=False)
     deadline = time.monotonic() + 3600 * args.hours
-    manifest = {'input_sha256': sha, 'expected_frontier': EXPECTED, 'window': args.window, 'hours': args.hours,
+    manifest = {'input_sha256': sha, 'profile': args.profile, 'expected_frontier': expected, 'window': args.window, 'hours': args.hours,
                 'candidate_emitted': False, 'status': 'started'}
     def save(): (args.out / 'summary.json').write_text(json.dumps(manifest, indent=2) + '\n')
     save()
