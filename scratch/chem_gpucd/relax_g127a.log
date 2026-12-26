@@ -1,0 +1,22 @@
+shape (9, 127, 76) (9, 127, 45) start exact (0.06487302258564302, 85.2290438190787)
+   1000 it  t=     16s  loss=12.41108
+   2000 it  t=     29s  loss=9.89507
+   3000 it  t=     42s  loss=4.35963
+   4000 it  t=     55s  loss=4.24638  error_2=37.825 mHa  D=6.11
+   5000 it  t=     69s  loss=3.85581
+   6000 it  t=     83s  loss=4.87695
+   7000 it  t=     96s  loss=3.53804
+   8000 it  t=    109s  loss=3.51108  error_2=17.612 mHa  D=3.12
+   9000 it  t=    123s  loss=3.36077
+  10000 it  t=    136s  loss=3.39415
+  11000 it  t=    150s  loss=8.15717
+  12000 it  t=    163s  loss=3.2076  error_2=17.434 mHa  D=1.43
+  13000 it  t=    177s  loss=3.15164
+  14000 it  t=    190s  loss=2.92618
+  15000 it  t=    203s  loss=3.22514
+  16000 it  t=    217s  loss=2.87988  error_2=16.792 mHa  D=0.60
+  17000 it  t=    230s  loss=2.8127
+  18000 it  t=    244s  loss=2.78885
+  19000 it  t=    257s  loss=2.77199
+  20000 it  t=    270s  loss=2.75971  error_2=16.507 mHa  D=0.35
+final error_2 mHa 16.507011861759384 D 0.3487988352559316

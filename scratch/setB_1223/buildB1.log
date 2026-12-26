@@ -1,0 +1,10 @@
+kmx start Wed Dec 23 23:00:31 +05 2026
+qubits 900
+wrote /home/user/ds/setB_1223/a245.kmx
+232:APPEND_TO_REGISTER q214 r17
+1180482:Z q214
+131035975:Z q214
+rehash start Wed Dec 23 23:01:18 +05 2026
+qubits 900
+wrote /home/user/ds/setB_1223/dqi_B1.kmb 2dd003f17a7e092e4563f9beec99ee4d43c8a21c807e170ed3e11ea139463a13
+verify start Wed Dec 23 23:02:42 +05 2026

@@ -1,0 +1,23 @@
+	Command being timed: "/mnt/c/Users/user/Desktop/quantum_kaggle/.venv-linux/bin/python -I isorun.py /mnt/c/Users/user/Desktop/quantum_kaggle/Qkaggler/kickmix:/mnt/c/Users/user/Desktop/quantum_kaggle/Qkaggler/verifiers:/mnt/c/Users/user/Desktop/quantum_kaggle/Qkaggler/verifiers/dfthcsos /mnt/c/Users/user/Desktop/quantum_kaggle/Qkaggler/verifiers/invsqrt/verify_submission_invsqrt.py /mnt/c/Users/user/Desktop/quantum_kaggle/external/public_1223/lij_v24/unz/invsqrt.kmb --max-workers 12"
+	User time (seconds): 2468.34
+	System time (seconds): 4.58
+	Percent of CPU this job got: 1177%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:29.96
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 520236
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 197
+	Minor (reclaiming a frame) page faults: 166091
+	Voluntary context switches: 81085
+	Involuntary context switches: 6232
+	Swaps: 0
+	File system inputs: 5519
+	File system outputs: 568
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

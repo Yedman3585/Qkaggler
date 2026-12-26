@@ -24,6 +24,8 @@ ap.add_argument("--metals", default="auto")
 ap.add_argument("--per-metal", type=int, default=1)
 ap.add_argument("--bridges", action="store_true")
 ap.add_argument("--neighbors", type=int, default=0)
+ap.add_argument("--central", type=int, default=0)
+ap.add_argument("--no-global", action="store_true")
 a = ap.parse_args()
 N = 76
 z = load(); T = z['Tw']; ii, jj, sm = z['i'], z['j'], z['sm']
@@ -94,9 +96,14 @@ if a.bridges:
     groups_orb = base + bridges
 else:
     groups_orb = [sorted(g) for g in groups_orb for _ in range(a.per_metal)]
+if a.central:
+    # one more local group on the central cluster {35..38} plus its strongest exchange partners
+    cen = [35, 36, 37, 38]
+    cpl = K[:, cen].sum(1); cpl[cen] = -1
+    groups_orb.append(sorted(set(cen) | set(int(p) for p in np.argsort(cpl)[::-1][:a.central])))
 for g in groups_orb:
     print(len(g), g)
-nloc = min(len(groups_orb), a.R - 1)
+nloc = min(len(groups_orb), a.R - (0 if a.no_global else 1))
 groups_orb = groups_orb[:nloc]
 pair_of = {}
 for k, (x, y) in enumerate(zip(ii, jj)):

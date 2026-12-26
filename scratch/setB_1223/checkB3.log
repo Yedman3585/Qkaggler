@@ -1,0 +1,6 @@
+shots start Wed Dec 23 23:20:40 +05 2026
+official shots for salt '' base seed 19216789524709476528776571321662557757543403040693156342499916678295660295072
+sim start Wed Dec 23 23:21:03 +05 2026
+shots 102400  value_errors 0  phase_errors 0  mean_toffoli 315697.1931
+failures by k:
+done Wed Dec 23 23:22:14 +05 2026

@@ -1,0 +1,28 @@
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+start lambda_eff 46.862092599513  Lambda 282.4316429954  g [1.59872116e-13 1.30885525e-09 4.71622741e-10]
+round 0: free 40292  KKT mu [0.00130142 0.03965384 0.00592048]  rel residual 1.481e-04
+  outer  0: lambda_eff 46.862092599513  Lambda 282.4316429954  g [ 2.06412665e-12 -8.22772961e-10  4.71622741e-10]  feasible False  mu [0.00130142 0.03965384 0.00592048]  rho 100  nit 3  9s
+  outer  1: lambda_eff 46.862092599513  Lambda 282.4316429954  g [ 2.06412665e-12 -8.22772961e-10  4.71622741e-10]  feasible False  mu [0.00130142 0.03965376 0.00592052]  rho 100  nit 0  9s
+  outer  2: lambda_eff 46.862092599513  Lambda 282.4316429954  g [ 2.06057393e-12 -8.22772961e-10  4.71622741e-10]  feasible False  mu [0.00130142 0.03965367 0.00592057]  rho 100  nit 1  5s
+  outer  3: lambda_eff 46.862092599513  Lambda 282.4316429954  g [ 2.08189022e-12 -8.22772961e-10  4.71622741e-10]  feasible False  mu [0.00130142 0.03965359 0.00592062]  rho 200  nit 1  4s
+  outer  4: lambda_eff 46.862092599513  Lambda 282.4316429954  g [ 2.08189022e-12 -8.22772961e-10  4.71622741e-10]  feasible False  mu [0.00130142 0.03965343 0.00592071]  rho 200  nit 1  3s
+  outer  5: lambda_eff 46.862092599513  Lambda 282.4316429954  g [ 2.08189022e-12 -8.22772961e-10  4.71622741e-10]  feasible False  mu [0.00130142 0.03965326 0.00592081]  rho 200  nit 0  3s
+  outer  6: lambda_eff 46.862092599513  Lambda 282.4316429954  g [ 2.08189022e-12 -8.22772961e-10  4.71622741e-10]  feasible False  mu [0.00130142 0.0396531  0.0059209 ]  rho 400  nit 0  4s
+  outer  7: lambda_eff 46.862092599513  Lambda 282.4316429954  g [ 2.08189022e-12 -8.22772961e-10  4.71622741e-10]  feasible False  mu [0.00130143 0.03965277 0.00592109]  rho 400  nit 0  4s
+  outer  8: lambda_eff 46.862092599513  Lambda 282.4316429954  g [ 2.13518092e-12 -8.22772961e-10  4.71622741e-10]  feasible False  mu [0.00130143 0.03965244 0.00592128]  rho 400  nit 1  3s
+  outer  9: lambda_eff 46.862092599513  Lambda 282.4316429954  g [ 2.13518092e-12 -8.22772961e-10  4.71622741e-10]  feasible False  mu [0.00130143 0.03965211 0.00592147]  rho 800  nit 0  3s
+round 0: zeros with negative release slope 366, releasing 366 (min slope -9.128e-03)
+round 1: free 40658  KKT mu [0.0013025  0.03955764 0.00592063]  rel residual 1.506e-04
+  outer  0: lambda_eff 46.862092599513  Lambda 282.4316429954  g [ 2.13518092e-12 -8.22772961e-10  4.71622741e-10]  feasible False  mu [0.0013025  0.03955764 0.00592063]  rho 100  nit 0  4s
+  outer  1: lambda_eff 46.862092599513  Lambda 282.4316429954  g [ 2.13518092e-12 -8.22772961e-10  4.71622741e-10]  feasible False  mu [0.0013025  0.03955755 0.00592068]  rho 100  nit 0  3s
+  outer  2: lambda_eff 46.862092599513  Lambda 282.4316429954  g [ 2.13518092e-12 -8.22772961e-10  4.71622741e-10]  feasible False  mu [0.0013025  0.03955747 0.00592072]  rho 100  nit 0  2s
+  outer  3: lambda_eff 46.862092599513  Lambda 282.4316429954  g [ 2.14939178e-12 -8.22772961e-10  4.71622741e-10]  feasible False  mu [0.0013025  0.03955739 0.00592077]  rho 200  nit 1  2s
+  outer  4: lambda_eff 46.862092599513  Lambda 282.4316429954  g [ 2.14939178e-12 -8.22772961e-10  4.71622741e-10]  feasible False  mu [0.0013025  0.03955722 0.00592086]  rho 200  nit 1  2s
+  outer  5: lambda_eff 46.862092599513  Lambda 282.4316429954  g [ 2.14939178e-12 -8.22772961e-10  4.71622741e-10]  feasible False  mu [0.0013025  0.03955706 0.00592096]  rho 200  nit 1  2s
+  outer  6: lambda_eff 46.862092599513  Lambda 282.4316429954  g [ 2.14939178e-12 -8.22772961e-10  4.71622741e-10]  feasible False  mu [0.0013025  0.0395569  0.00592105]  rho 400  nit 0  4s
+  outer  7: lambda_eff 46.862092599513  Lambda 282.4316429954  g [ 2.14939178e-12 -8.22772961e-10  4.71622741e-10]  feasible False  mu [0.0013025  0.03955657 0.00592124]  rho 400  nit 0  3s
+  outer  8: lambda_eff 46.862092599513  Lambda 282.4316429954  g [ 2.14939178e-12 -8.22772961e-10  4.71622741e-10]  feasible False  mu [0.0013025  0.03955624 0.00592143]  rho 400  nit 0  3s
+  outer  9: lambda_eff 46.862092599513  Lambda 282.4316429954  g [ 2.14939178e-12 -8.22772961e-10  4.71622741e-10]  feasible False  mu [0.0013025  0.03955591 0.00592162]  rho 800  nit 0  3s
+round 1: zeros with negative release slope 0, releasing 0 (min slope 0.000e+00)
+no feasible point found
+best feasible lambda_eff 46.862092599513; wrote /home/user/ds/chem_v25/fit_face.npz

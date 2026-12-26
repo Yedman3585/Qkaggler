@@ -1,0 +1,21 @@
+export start Wed Dec 23 20:34:00 +05 2026
+declared qubits 900
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:09.97
+	Maximum resident set size (kbytes): 5247148
+export done Wed Dec 23 20:37:10 +05 2026
+-rw-r--r-- 1 user user 4238450904 Dec 23 20:37 /home/user/ds/dqi_a245.ops
+run start Wed Dec 23 20:37:10 +05 2026
+shots 1024000  value_errors 11  phase_errors 0  mean_toffoli 315697.3605
+failures by k: k17:1/1 k28:1/63232 k29:1/101362 k30:3/144744 k31:1/180674 k32:2/188439 k34:2/94323
+run done Wed Dec 23 20:45:37 +05 2026
+100463 30
+159530 34
+183500 28
+322943 17
+417450 30
+611765 31
+737501 30
+854245 32
+861657 34
+931074 32
+1005013 29

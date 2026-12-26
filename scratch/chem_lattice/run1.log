@@ -1,0 +1,11 @@
+continuous start: error_2 = 16.225 mHa
+nearest rounding, w fixed: 354.007 mHa  (0s)
+nearest rounding, w refit: 228.396 mHa  (65s)
+  sweep 0 row 300/1143: 198.568 mHa, accepted 900, drift 7.97e-12, 597 ms/row
+  sweep 0 row 600/1143: 178.352 mHa, accepted 1800, drift 7.25e-12, 563 ms/row
+  sweep 0 row 900/1143: 164.394 mHa, accepted 2700, drift 7.57e-12, 558 ms/row
+SWEEP 0: 228.396 -> CD 155.170 -> w refit 138.984 mHa, accepted 3429, 711s
+  sweep 1 row 300/1143: 131.662 mHa, accepted 900, drift 7.49e-12, 628 ms/row
+  sweep 1 row 600/1143: 124.904 mHa, accepted 1800, drift 7.42e-12, 570 ms/row
+  sweep 1 row 900/1143: 119.419 mHa, accepted 2700, drift 7.95e-12, 536 ms/row
+SWEEP 1: 138.984 -> CD 115.890 -> w refit 111.963 mHa, accepted 3429, 660s

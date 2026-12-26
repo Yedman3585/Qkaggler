@@ -1,0 +1,8 @@
+== a245 start Wed Dec 23 20:47:00 +05 2026
+shots 3072000  value_errors 22  phase_errors 0  mean_toffoli 315697.8616
+failures by k: k16:1/1 k17:1/1 k25:1/23911 k28:1/188776 k29:3/304236 k30:3/435535 k31:6/539997 k32:1/565733 k33:3/472900 k34:2/282419
+== a245 done Wed Dec 23 21:08:24 +05 2026
+== d856 start Wed Dec 23 21:08:24 +05 2026
+shots 3072000  value_errors 19  phase_errors 0  mean_toffoli 316112.5399
+failures by k: k16:1/1 k17:1/1 k27:3/105024 k28:1/188776 k29:1/304236 k30:4/435535 k31:2/539997 k32:4/565733 k33:2/472900
+== d856 done Wed Dec 23 21:29:11 +05 2026

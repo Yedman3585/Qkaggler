@@ -1,0 +1,7 @@
+wrote /home/user/ds/setB_1223/dqi_B2.kmb 84ed4cfc52449c02faaaf6eff677b82906ca245f5cba3491e8052ad91102552a
+REPEAT 2: shots start Wed Dec 23 23:17:55 +05 2026
+shots 102400  value_errors 1  phase_errors 0  mean_toffoli 315697.2456
+wrote /home/user/ds/setB_1223/dqi_B3.kmb 2a7c514303e2d60946eeda29fda2867f10a81789145ebc5930e97b0a6fd073a0
+REPEAT 3: shots start Wed Dec 23 23:20:40 +05 2026
+shots 102400  value_errors 0  phase_errors 0  mean_toffoli 315697.1931
+FOUND 3

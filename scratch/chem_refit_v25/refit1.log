@@ -1,0 +1,40 @@
+wrote /home/user/ds/chem_v25/model.npz
+alfit start Wed Dec 23 22:30:45 +05 2026
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+outer  0: lambda_eff 46.861985410  e1-lim +0.049723  e2-lim +0.003016  gapfloor-gap(mHa) +0.000597  feasible False  mu [0. 0. 0.]  rho 10  (nit 400)
+outer  1: lambda_eff 46.862198422  e1-lim -0.049586  e2-lim +0.001084  gapfloor-gap(mHa) -0.000005  feasible False  mu [0.4972 0.0302 0.006 ]  rho 10  (nit 213)
+outer  2: lambda_eff 46.862139090  e1-lim -0.000007  e2-lim +0.000452  gapfloor-gap(mHa) -0.000001  feasible False  mu [0.0014 0.041  0.0059]  rho 10  (nit 42)
+outer  3: lambda_eff 46.862155022  e1-lim +0.000006  e2-lim -0.000151  gapfloor-gap(mHa) +0.000017  feasible False  mu [0.0013 0.0455 0.0059]  rho 20  (nit 400)
+outer  4: lambda_eff 46.862155223  e1-lim +0.000006  e2-lim -0.000152  gapfloor-gap(mHa) -0.000016  feasible False  mu [0.0014 0.0425 0.0063]  rho 20  (nit 4)
+outer  5: lambda_eff 46.862146082  e1-lim -0.000002  e2-lim +0.000034  gapfloor-gap(mHa) -0.000001  feasible False  mu [0.0015 0.0395 0.0059]  rho 20  (nit 78)
+outer  6: lambda_eff 46.862146077  e1-lim -0.000002  e2-lim +0.000034  gapfloor-gap(mHa) +0.000000  feasible False  mu [0.0015 0.0401 0.0059]  rho 40  (nit 2)
+outer  7: lambda_eff 46.862146077  e1-lim -0.000002  e2-lim +0.000034  gapfloor-gap(mHa) +0.000000  feasible False  mu [0.0014 0.0415 0.0059]  rho 40  (nit 1)
+outer  8: lambda_eff 46.862146077  e1-lim -0.000002  e2-lim +0.000034  gapfloor-gap(mHa) +0.000000  feasible False  mu [0.0013 0.0429 0.0059]  rho 40  (nit 1)
+outer  9: lambda_eff 46.862146077  e1-lim -0.000002  e2-lim +0.000034  gapfloor-gap(mHa) +0.000000  feasible False  mu [0.0013 0.0442 0.0059]  rho 80  (nit 0)
+outer 10: lambda_eff 46.862146077  e1-lim -0.000002  e2-lim +0.000034  gapfloor-gap(mHa) +0.000000  feasible False  mu [0.0011 0.0469 0.0059]  rho 80  (nit 1)
+outer 11: lambda_eff 46.862146077  e1-lim -0.000002  e2-lim +0.000034  gapfloor-gap(mHa) +0.000000  feasible False  mu [0.0009 0.0496 0.006 ]  rho 80  (nit 0)
+outer 12: lambda_eff 46.862146077  e1-lim -0.000002  e2-lim +0.000034  gapfloor-gap(mHa) +0.000000  feasible False  mu [0.0008 0.0523 0.006 ]  rho 160  (nit 0)
+outer 13: lambda_eff 46.862146077  e1-lim -0.000002  e2-lim +0.000034  gapfloor-gap(mHa) +0.000000  feasible False  mu [0.0005 0.0578 0.006 ]  rho 160  (nit 0)
+outer 14: lambda_eff 46.862146085  e1-lim -0.000002  e2-lim +0.000034  gapfloor-gap(mHa) -0.000001  feasible False  mu [0.0002 0.0632 0.006 ]  rho 160  (nit 2)
+outer 15: lambda_eff 46.862146087  e1-lim +0.000013  e2-lim +0.000033  gapfloor-gap(mHa) -0.000000  feasible False  mu [0.     0.0686 0.0059]  rho 320  (nit 10)
+outer 16: lambda_eff 46.862146087  e1-lim +0.000013  e2-lim +0.000033  gapfloor-gap(mHa) -0.000000  feasible False  mu [0.004  0.0792 0.0059]  rho 320  (nit 0)
+outer 17: lambda_eff 46.862146087  e1-lim +0.000013  e2-lim +0.000033  gapfloor-gap(mHa) -0.000000  feasible False  mu [0.0081 0.0898 0.0058]  rho 320  (nit 0)
+outer 18: lambda_eff 46.862146087  e1-lim +0.000013  e2-lim +0.000033  gapfloor-gap(mHa) -0.000000  feasible False  mu [0.0121 0.1003 0.0058]  rho 640  (nit 0)
+outer 19: lambda_eff 46.862146087  e1-lim +0.000013  e2-lim +0.000033  gapfloor-gap(mHa) -0.000000  feasible False  mu [0.0202 0.1215 0.0058]  rho 640  (nit 1)
+outer 20: lambda_eff 46.862153890  e1-lim -0.000042  e2-lim -0.000159  gapfloor-gap(mHa) +0.000000  feasible False  mu [0.0283 0.1426 0.0058]  rho 640  (nit 45)
+outer 21: lambda_eff 46.862147130  e1-lim +0.000000  e2-lim +0.000000  gapfloor-gap(mHa) +0.000000  feasible False  mu [0.0015 0.0406 0.0059]  rho 1280  (nit 35)
+outer 22: lambda_eff 46.862147130  e1-lim +0.000000  e2-lim +0.000000  gapfloor-gap(mHa) +0.000000  feasible False  mu [0.0015 0.0407 0.006 ]  rho 1280  (nit 0)
+outer 23: lambda_eff 46.862147130  e1-lim +0.000000  e2-lim +0.000000  gapfloor-gap(mHa) +0.000000  feasible False  mu [0.0015 0.0408 0.0061]  rho 1280  (nit 1)
+outer 24: lambda_eff 46.862147130  e1-lim +0.000000  e2-lim +0.000000  gapfloor-gap(mHa) +0.000000  feasible False  mu [0.0016 0.041  0.0062]  rho 2560  (nit 0)
+outer 25: lambda_eff 46.862147130  e1-lim +0.000000  e2-lim +0.000000  gapfloor-gap(mHa) +0.000000  feasible False  mu [0.0016 0.0412 0.0064]  rho 2560  (nit 0)
+outer 26: lambda_eff 46.862147132  e1-lim +0.000000  e2-lim +0.000000  gapfloor-gap(mHa) -0.000000  feasible False  mu [0.0017 0.0415 0.0066]  rho 2560  (nit 3)
+outer 27: lambda_eff 46.862147131  e1-lim +0.000000  e2-lim +0.000000  gapfloor-gap(mHa) -0.000000  feasible False  mu [0.0017 0.0418 0.006 ]  rho 5120  (nit 4)
+outer 28: lambda_eff 46.862147131  e1-lim +0.000000  e2-lim +0.000000  gapfloor-gap(mHa) -0.000000  feasible False  mu [0.0018 0.0423 0.0059]  rho 5120  (nit 0)
+outer 29: lambda_eff 46.862147131  e1-lim +0.000000  e2-lim +0.000000  gapfloor-gap(mHa) -0.000000  feasible False  mu [0.0019 0.0428 0.0059]  rho 5120  (nit 1)
+no feasible point found
+best feasible lambda_eff 46.862147131; wrote /home/user/ds/chem_v25/fit1.npz
+alfit done Wed Dec 23 22:35:25 +05 2026
+wrote /home/user/ds/chem_v25/sub1/submission.npz max |dw| 7.1671391512311e-06 max |dH2_I| 5.0923443750405806e-05
+model built in 31.5s
+fast   {'error_1': 0.019999999020832996, 'error_2': 0.01999999910291647, 'Lambda': 282.43229574573405, 'E_gap': 3.9148980010068044, 'lambda_eff': 46.86214713082603} 1.10s
+official {'error_1': 0.01999999902083276, 'error_2': 0.019999999102901102, 'Lambda': 282.43229574573405, 'E_gap': 3.9148980010068044, 'lambda_eff': 46.86214713082603} 3.6s

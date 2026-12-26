@@ -1,0 +1,5956 @@
+{
+ "circuit": "/mnt/c/Users/user/Desktop/quantum_kaggle/external/public_1223/lij_v24/unz/invsqrt.kmb",
+ "samples": 16885,
+ "qubits": 36,
+ "toffoli": 1391.2185963873253,
+ "rotations": 33.0,
+ "t": 4.5037015102161675,
+ "eps": 2.126006028533201e-13,
+ "C": 1630.557290066171,
+ "score_estimate": 58700.06244238216,
+ "static": {
+  "CCX": 1433,
+  "CSWAP": 60,
+  "CCZ": 20
+ },
+ "live_wire_histogram": {
+  "22": 1,
+  "23": 14,
+  "24": 13,
+  "25": 14,
+  "26": 587,
+  "27": 951,
+  "28": 671,
+  "29": 1305,
+  "30": 1796,
+  "31": 2407,
+  "32": 4022,
+  "33": 4155,
+  "34": 5141,
+  "35": 5071,
+  "36": 4094
+ },
+ "flagged_on_sample": {
+  "9726": {
+   "op": "CCX",
+   "qubits": [
+    32,
+    35,
+    29
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "11916": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    34,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "11971": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    32,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "11981": {
+   "op": "CCX",
+   "qubits": [
+    35,
+    18,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "11988": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    32,
+    21
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "12090": {
+   "op": "CCX",
+   "qubits": [
+    22,
+    23,
+    19
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "12091": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    24,
+    20
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "12094": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    20,
+    19
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "12273": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    27,
+    20
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "12487": {
+   "op": "CCX",
+   "qubits": [
+    23,
+    22,
+    19
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "12523": {
+   "op": "CCX",
+   "qubits": [
+    23,
+    22,
+    19
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "12533": {
+   "op": "CCX",
+   "qubits": [
+    24,
+    19,
+    20
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "12694": {
+   "op": "CCX",
+   "qubits": [
+    23,
+    22,
+    19
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "12696": {
+   "op": "CCX",
+   "qubits": [
+    24,
+    19,
+    18
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "12895": {
+   "op": "CCX",
+   "qubits": [
+    23,
+    22,
+    19
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "12897": {
+   "op": "CCX",
+   "qubits": [
+    24,
+    19,
+    18
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "12901": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    21,
+    20
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "12972": {
+   "op": "CCZ",
+   "qubits": [
+    22,
+    23,
+    21
+   ],
+   "weight": 0.5039976310334616,
+   "history": true
+  },
+  "13087": {
+   "op": "CSWAP",
+   "qubits": [
+    22,
+    35,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "13091": {
+   "op": "CSWAP",
+   "qubits": [
+    22,
+    28,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "13097": {
+   "op": "CSWAP",
+   "qubits": [
+    22,
+    12,
+    13
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "13101": {
+   "op": "CSWAP",
+   "qubits": [
+    22,
+    8,
+    9
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "13104": {
+   "op": "CSWAP",
+   "qubits": [
+    22,
+    4,
+    5
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "13111": {
+   "op": "CSWAP",
+   "qubits": [
+    22,
+    0,
+    1
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "13118": {
+   "op": "CCX",
+   "qubits": [
+    23,
+    34,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "13123": {
+   "op": "CCX",
+   "qubits": [
+    23,
+    26,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "13127": {
+   "op": "CCX",
+   "qubits": [
+    23,
+    11,
+    13
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "13129": {
+   "op": "CCX",
+   "qubits": [
+    23,
+    7,
+    9
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "13135": {
+   "op": "CCX",
+   "qubits": [
+    23,
+    3,
+    5
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "13139": {
+   "op": "CCX",
+   "qubits": [
+    23,
+    31,
+    1
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "13145": {
+   "op": "CCX",
+   "qubits": [
+    23,
+    33,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "13148": {
+   "op": "CCX",
+   "qubits": [
+    23,
+    14,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "13152": {
+   "op": "CCX",
+   "qubits": [
+    23,
+    10,
+    12
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "13154": {
+   "op": "CCX",
+   "qubits": [
+    23,
+    6,
+    8
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "13156": {
+   "op": "CCX",
+   "qubits": [
+    23,
+    2,
+    4
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "13160": {
+   "op": "CCX",
+   "qubits": [
+    23,
+    30,
+    0
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "13236": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    24,
+    19
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "13258": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    16,
+    20
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "13277": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    17,
+    20
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "13635": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    34,
+    18
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "13673": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    35,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "13712": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    35,
+    19
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "13734": {
+   "op": "CCX",
+   "qubits": [
+    35,
+    18,
+    21
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14053": {
+   "op": "CCX",
+   "qubits": [
+    5,
+    20,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14061": {
+   "op": "CCX",
+   "qubits": [
+    29,
+    35,
+    30
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14084": {
+   "op": "CCX",
+   "qubits": [
+    0,
+    19,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14091": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    29,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14097": {
+   "op": "CCX",
+   "qubits": [
+    30,
+    35,
+    31
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14135": {
+   "op": "CCX",
+   "qubits": [
+    1,
+    18,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14142": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    29,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14154": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    30,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14179": {
+   "op": "CCX",
+   "qubits": [
+    31,
+    34,
+    0
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14254": {
+   "op": "CCX",
+   "qubits": [
+    2,
+    17,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14263": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    29,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14273": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    30,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14283": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    31,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14293": {
+   "op": "CCX",
+   "qubits": [
+    0,
+    32,
+    1
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14358": {
+   "op": "CCX",
+   "qubits": [
+    3,
+    16,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14367": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    29,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14377": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    30,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14394": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    31,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14404": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    0,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14412": {
+   "op": "CCX",
+   "qubits": [
+    1,
+    32,
+    2
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14493": {
+   "op": "CCX",
+   "qubits": [
+    4,
+    15,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14501": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    29,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14510": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    30,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14527": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    31,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14536": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    0,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14552": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    1,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14559": {
+   "op": "CCX",
+   "qubits": [
+    2,
+    35,
+    3
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14660": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    29,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14670": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    30,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14680": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    31,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14696": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    0,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14705": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    1,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14721": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    2,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14729": {
+   "op": "CCX",
+   "qubits": [
+    3,
+    35,
+    4
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14835": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    29,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14844": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    30,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14861": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    31,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14871": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    0,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14888": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    1,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14898": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    2,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14914": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    3,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "14922": {
+   "op": "CCX",
+   "qubits": [
+    4,
+    33,
+    5
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15046": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    30,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15055": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    31,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15072": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    0,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15081": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    1,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15097": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    2,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15106": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    3,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15122": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    4,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15130": {
+   "op": "CCX",
+   "qubits": [
+    5,
+    33,
+    6
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15255": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    31,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15265": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    0,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15282": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    1,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15292": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    2,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15309": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    3,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15318": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    4,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15334": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    5,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15341": {
+   "op": "CCX",
+   "qubits": [
+    6,
+    33,
+    7
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15466": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    0,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15476": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    1,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15493": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    2,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15502": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    3,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15519": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    4,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15529": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    5,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15546": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    6,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15554": {
+   "op": "CCX",
+   "qubits": [
+    7,
+    33,
+    8
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15678": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    1,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15689": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    2,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15705": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    3,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15715": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    4,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15732": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    5,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15742": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    6,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15758": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    7,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15766": {
+   "op": "CCX",
+   "qubits": [
+    8,
+    33,
+    9
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15891": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    2,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15901": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    3,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15918": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    4,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15928": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    5,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15945": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    6,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15955": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    7,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15972": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    8,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "15980": {
+   "op": "CCX",
+   "qubits": [
+    9,
+    33,
+    10
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16104": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    3,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16113": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    4,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16129": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    5,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16138": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    6,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16155": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    7,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16165": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    8,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16182": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    9,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16190": {
+   "op": "CCX",
+   "qubits": [
+    10,
+    33,
+    11
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16315": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    4,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16324": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    5,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16341": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    6,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16351": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    7,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16367": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    8,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16376": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    9,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16392": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    10,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16399": {
+   "op": "CCX",
+   "qubits": [
+    11,
+    33,
+    12
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16524": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    5,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16534": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    6,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16550": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    7,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16560": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    8,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16576": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    9,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16585": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    10,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16602": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    11,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16609": {
+   "op": "CCX",
+   "qubits": [
+    12,
+    33,
+    13
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16733": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    6,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16742": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    7,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16758": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    8,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16768": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    9,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16784": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    10,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16793": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    11,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16810": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    12,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16818": {
+   "op": "CCX",
+   "qubits": [
+    13,
+    33,
+    14
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16943": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    7,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16952": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    8,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16968": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    9,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16977": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    10,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "16993": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    11,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "17003": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    12,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "17020": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    13,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "17028": {
+   "op": "CCX",
+   "qubits": [
+    14,
+    33,
+    26
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "17153": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    8,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "17162": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    9,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "17179": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    10,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "17188": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    11,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "17205": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    12,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "17215": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    13,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "17231": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    14,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "17239": {
+   "op": "CCX",
+   "qubits": [
+    26,
+    33,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "17567": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    16,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "17668": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    9,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "17679": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    10,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "17699": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    11,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "17708": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    12,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "17724": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    13,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "17737": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    14,
+    34
+   ],
+   "weight": 0.5027539236008292,
+   "history": true
+  },
+  "17808": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    9,
+    32
+   ],
+   "weight": 0.12561445069588392,
+   "history": true
+  },
+  "17894": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    9,
+    32
+   ],
+   "weight": 0.12496298489783832,
+   "history": true
+  },
+  "18004": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    9,
+    32
+   ],
+   "weight": 0.49724607639917084,
+   "history": true
+  },
+  "18240": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    20,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "18342": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    17,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "18788": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    11,
+    32
+   ],
+   "weight": 0.12247557003257328,
+   "history": true
+  },
+  "18838": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    11,
+    32
+   ],
+   "weight": 0.1270358306188925,
+   "history": true
+  },
+  "19108": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    34,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "19129": {
+   "op": "CCX",
+   "qubits": [
+    34,
+    32,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "19192": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    17,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "19465": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    11,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "19477": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    12,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "19490": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    13,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "19502": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    14,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "20729": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    32,
+    33
+   ],
+   "weight": 0.49677228309150134,
+   "history": true
+  },
+  "20950": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    14,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "21005": {
+   "op": "CCX",
+   "qubits": [
+    35,
+    34,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "21015": {
+   "op": "CCX",
+   "qubits": [
+    32,
+    28,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "21060": {
+   "op": "CCX",
+   "qubits": [
+    25,
+    7,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "21065": {
+   "op": "CCX",
+   "qubits": [
+    35,
+    8,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "21070": {
+   "op": "CCX",
+   "qubits": [
+    33,
+    9,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "21075": {
+   "op": "CCX",
+   "qubits": [
+    34,
+    10,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "21090": {
+   "op": "CCX",
+   "qubits": [
+    32,
+    11,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "21095": {
+   "op": "CCX",
+   "qubits": [
+    33,
+    12,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "21105": {
+   "op": "CCX",
+   "qubits": [
+    34,
+    13,
+    14
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "21176": {
+   "op": "CCX",
+   "qubits": [
+    35,
+    8,
+    33
+   ],
+   "weight": 0.5032277169084987,
+   "history": true
+  },
+  "21237": {
+   "op": "CCX",
+   "qubits": [
+    5,
+    26,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "21689": {
+   "op": "CCX",
+   "qubits": [
+    5,
+    6,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "21728": {
+   "op": "CCX",
+   "qubits": [
+    13,
+    9,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "22249": {
+   "op": "CCX",
+   "qubits": [
+    8,
+    9,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "22267": {
+   "op": "CCX",
+   "qubits": [
+    8,
+    29,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "22278": {
+   "op": "CCX",
+   "qubits": [
+    9,
+    30,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "22292": {
+   "op": "CCX",
+   "qubits": [
+    10,
+    31,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "22303": {
+   "op": "CCX",
+   "qubits": [
+    11,
+    0,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "22312": {
+   "op": "CCX",
+   "qubits": [
+    34,
+    1,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "22437": {
+   "op": "CCX",
+   "qubits": [
+    14,
+    13,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "22456": {
+   "op": "CCX",
+   "qubits": [
+    5,
+    6,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "22472": {
+   "op": "CCX",
+   "qubits": [
+    28,
+    29,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "22484": {
+   "op": "CCX",
+   "qubits": [
+    9,
+    10,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "22492": {
+   "op": "CCX",
+   "qubits": [
+    25,
+    30,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "22507": {
+   "op": "CCX",
+   "qubits": [
+    35,
+    31,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "22558": {
+   "op": "CCX",
+   "qubits": [
+    26,
+    35,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "22610": {
+   "op": "CCX",
+   "qubits": [
+    28,
+    0,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "22622": {
+   "op": "CCX",
+   "qubits": [
+    28,
+    1,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "22633": {
+   "op": "CCX",
+   "qubits": [
+    33,
+    2,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "22852": {
+   "op": "CCX",
+   "qubits": [
+    25,
+    12,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "22866": {
+   "op": "CCX",
+   "qubits": [
+    7,
+    29,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "22877": {
+   "op": "CCX",
+   "qubits": [
+    8,
+    30,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "22891": {
+   "op": "CCX",
+   "qubits": [
+    9,
+    31,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "22902": {
+   "op": "CCX",
+   "qubits": [
+    10,
+    0,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "22913": {
+   "op": "CCX",
+   "qubits": [
+    11,
+    1,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "22924": {
+   "op": "CCX",
+   "qubits": [
+    12,
+    2,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "22945": {
+   "op": "CCX",
+   "qubits": [
+    32,
+    3,
+    4
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23091": {
+   "op": "CCX",
+   "qubits": [
+    27,
+    26,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23107": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    28,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23124": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    28,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23142": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    28,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23160": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    28,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23178": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    28,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23198": {
+   "op": "CCX",
+   "qubits": [
+    25,
+    21,
+    29
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23217": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    25,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23225": {
+   "op": "CCX",
+   "qubits": [
+    35,
+    29,
+    30
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23279": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    25,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23287": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    29,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23295": {
+   "op": "CCX",
+   "qubits": [
+    35,
+    30,
+    31
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23366": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    25,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23374": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    29,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23382": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    30,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23390": {
+   "op": "CCX",
+   "qubits": [
+    35,
+    31,
+    0
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23478": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    25,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23486": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    29,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23494": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    30,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23502": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    31,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23510": {
+   "op": "CCX",
+   "qubits": [
+    35,
+    0,
+    1
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23642": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    28,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23669": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    29,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23677": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    30,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23685": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    31,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23693": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    0,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23701": {
+   "op": "CCX",
+   "qubits": [
+    34,
+    1,
+    2
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23840": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    25,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23867": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    29,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23875": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    30,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23883": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    31,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23891": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    0,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23899": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    1,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "23907": {
+   "op": "CCX",
+   "qubits": [
+    34,
+    2,
+    3
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24054": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    29,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24062": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    30,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24070": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    31,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24078": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    0,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24086": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    1,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24094": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    2,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24102": {
+   "op": "CCX",
+   "qubits": [
+    35,
+    3,
+    4
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24225": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    29,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24233": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    30,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24241": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    31,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24249": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    0,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24257": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    1,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24265": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    2,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24273": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    3,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24281": {
+   "op": "CCX",
+   "qubits": [
+    32,
+    4,
+    5
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24424": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    30,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24432": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    31,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24440": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    0,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24448": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    1,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24456": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    2,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24464": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    3,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24472": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    4,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24480": {
+   "op": "CCX",
+   "qubits": [
+    32,
+    5,
+    6
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24623": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    31,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24631": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    0,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24639": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    1,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24647": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    2,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24655": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    3,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24663": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    4,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24671": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    5,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24679": {
+   "op": "CCX",
+   "qubits": [
+    32,
+    6,
+    7
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24822": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    0,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24830": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    1,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24838": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    2,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24846": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    3,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24854": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    4,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24862": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    5,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24870": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    6,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "24878": {
+   "op": "CCX",
+   "qubits": [
+    32,
+    7,
+    8
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25021": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    1,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25029": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    2,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25037": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    3,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25045": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    4,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25053": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    5,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25061": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    6,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25069": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    7,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25077": {
+   "op": "CCX",
+   "qubits": [
+    32,
+    8,
+    9
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25220": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    2,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25228": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    3,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25236": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    4,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25244": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    5,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25252": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    6,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25260": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    7,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25268": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    8,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25276": {
+   "op": "CCX",
+   "qubits": [
+    32,
+    9,
+    10
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25419": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    3,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25427": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    4,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25435": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    5,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25443": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    6,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25451": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    7,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25459": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    8,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25467": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    9,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25475": {
+   "op": "CCX",
+   "qubits": [
+    32,
+    10,
+    11
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25618": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    4,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25626": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    5,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25634": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    6,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25642": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    7,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25650": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    8,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25658": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    9,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25666": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    10,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25674": {
+   "op": "CCX",
+   "qubits": [
+    32,
+    11,
+    12
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25817": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    5,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25825": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    6,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25833": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    7,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25841": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    8,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25849": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    9,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25857": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    10,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25865": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    11,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "25873": {
+   "op": "CCX",
+   "qubits": [
+    32,
+    12,
+    13
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26016": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    6,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26024": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    7,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26032": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    8,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26040": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    9,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26048": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    10,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26056": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    11,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26064": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    12,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26241": {
+   "op": "CCX",
+   "qubits": [
+    10,
+    26,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26250": {
+   "op": "CCX",
+   "qubits": [
+    11,
+    27,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26258": {
+   "op": "CCX",
+   "qubits": [
+    12,
+    28,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26329": {
+   "op": "CCX",
+   "qubits": [
+    11,
+    26,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26338": {
+   "op": "CCX",
+   "qubits": [
+    12,
+    27,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26346": {
+   "op": "CCX",
+   "qubits": [
+    13,
+    28,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26415": {
+   "op": "CCX",
+   "qubits": [
+    12,
+    26,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26424": {
+   "op": "CCX",
+   "qubits": [
+    13,
+    27,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26432": {
+   "op": "CCX",
+   "qubits": [
+    14,
+    28,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26500": {
+   "op": "CCX",
+   "qubits": [
+    13,
+    26,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26509": {
+   "op": "CCX",
+   "qubits": [
+    14,
+    27,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26516": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    28,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26582": {
+   "op": "CCX",
+   "qubits": [
+    14,
+    26,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26590": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    27,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26596": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    28,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26658": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    26,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26665": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    27,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26671": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    28,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26729": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    26,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26735": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    27,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26756": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    28,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26800": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    26,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26806": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    27,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26830": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    28,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26871": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    26,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26877": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    27,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26898": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    28,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26937": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    26,
+    9
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26943": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    27,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26986": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    27,
+    9
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "26992": {
+   "op": "CCX",
+   "qubits": [
+    9,
+    28,
+    29
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27025": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    28,
+    9
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27039": {
+   "op": "CCX",
+   "qubits": [
+    9,
+    25,
+    30
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27070": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    26,
+    9
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27118": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    28,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27126": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    25,
+    9
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27134": {
+   "op": "CCX",
+   "qubits": [
+    9,
+    30,
+    31
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27180": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    26,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27230": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    28,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27238": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    25,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27246": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    30,
+    9
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27254": {
+   "op": "CCX",
+   "qubits": [
+    9,
+    31,
+    0
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27315": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    26,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27367": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    28,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27375": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    25,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27383": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    30,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27391": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    31,
+    9
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27399": {
+   "op": "CCX",
+   "qubits": [
+    9,
+    0,
+    1
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27475": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    26,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27535": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    26,
+    9
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27544": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    27,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27552": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    28,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27560": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    25,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27584": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    30,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27592": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    31,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27613": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    0,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27621": {
+   "op": "CCX",
+   "qubits": [
+    33,
+    1,
+    2
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27762": {
+   "op": "CCX",
+   "qubits": [
+    14,
+    26,
+    9
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27772": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    27,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27783": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    28,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27791": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    25,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27799": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    30,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27836": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    31,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27844": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    0,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27865": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    1,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "27873": {
+   "op": "CCX",
+   "qubits": [
+    33,
+    2,
+    3
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28039": {
+   "op": "CCX",
+   "qubits": [
+    13,
+    26,
+    9
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28051": {
+   "op": "CCX",
+   "qubits": [
+    14,
+    27,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28060": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    28,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28086": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    25,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28094": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    30,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28102": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    31,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28139": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    0,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28147": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    1,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28168": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    2,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28176": {
+   "op": "CCX",
+   "qubits": [
+    32,
+    3,
+    4
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28362": {
+   "op": "CCX",
+   "qubits": [
+    12,
+    26,
+    9
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28374": {
+   "op": "CCX",
+   "qubits": [
+    13,
+    27,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28385": {
+   "op": "CCX",
+   "qubits": [
+    14,
+    28,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28394": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    25,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28435": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    30,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28443": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    31,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28451": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    0,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28488": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    1,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28496": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    2,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28517": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    3,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28525": {
+   "op": "CCX",
+   "qubits": [
+    32,
+    4,
+    5
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28738": {
+   "op": "CCX",
+   "qubits": [
+    11,
+    26,
+    9
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28750": {
+   "op": "CCX",
+   "qubits": [
+    12,
+    27,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28764": {
+   "op": "CCX",
+   "qubits": [
+    13,
+    28,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28775": {
+   "op": "CCX",
+   "qubits": [
+    14,
+    25,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28784": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    30,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28840": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    31,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28848": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    0,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28856": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    1,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28893": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    2,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28901": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    3,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28922": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    4,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "28930": {
+   "op": "CCX",
+   "qubits": [
+    32,
+    5,
+    6
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29161": {
+   "op": "CCX",
+   "qubits": [
+    13,
+    26,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29198": {
+   "op": "CCX",
+   "qubits": [
+    14,
+    30,
+    26
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29207": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    31,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29233": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    0,
+    26
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29241": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    1,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29252": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    2,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29286": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    3,
+    26
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29297": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    4,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29318": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    5,
+    26
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29326": {
+   "op": "CCX",
+   "qubits": [
+    26,
+    6,
+    7
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29563": {
+   "op": "CCX",
+   "qubits": [
+    13,
+    26,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29597": {
+   "op": "CCX",
+   "qubits": [
+    14,
+    31,
+    26
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29606": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    0,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29614": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    1,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29625": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    2,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29633": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    3,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29641": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    4,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29649": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    5,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29670": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    6,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29678": {
+   "op": "CCX",
+   "qubits": [
+    34,
+    7,
+    8
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29868": {
+   "op": "CCX",
+   "qubits": [
+    13,
+    30,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29902": {
+   "op": "CCX",
+   "qubits": [
+    14,
+    0,
+    26
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29911": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    1,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29919": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    2,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29927": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    3,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29935": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    4,
+    30
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29943": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    5,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29951": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    6,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29959": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    7,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "29967": {
+   "op": "CCX",
+   "qubits": [
+    35,
+    8,
+    9
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30175": {
+   "op": "CCX",
+   "qubits": [
+    13,
+    0,
+    26
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30187": {
+   "op": "CCX",
+   "qubits": [
+    14,
+    1,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30196": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    2,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30204": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    3,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30212": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    4,
+    30
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30220": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    5,
+    31
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30228": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    6,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30236": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    7,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30244": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    8,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30252": {
+   "op": "CCX",
+   "qubits": [
+    34,
+    9,
+    10
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30435": {
+   "op": "CCX",
+   "qubits": [
+    13,
+    1,
+    26
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30447": {
+   "op": "CCX",
+   "qubits": [
+    14,
+    2,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30456": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    3,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30464": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    4,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30472": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    5,
+    30
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30480": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    6,
+    31
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30488": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    7,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30496": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    8,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30504": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    9,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30512": {
+   "op": "CCX",
+   "qubits": [
+    34,
+    10,
+    11
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30692": {
+   "op": "CCX",
+   "qubits": [
+    13,
+    1,
+    26
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30702": {
+   "op": "CCX",
+   "qubits": [
+    13,
+    2,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30713": {
+   "op": "CCX",
+   "qubits": [
+    14,
+    3,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30722": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    4,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30730": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    5,
+    30
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30738": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    6,
+    31
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30746": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    7,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30754": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    8,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30762": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    9,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30770": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    10,
+    35
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30778": {
+   "op": "CCX",
+   "qubits": [
+    35,
+    11,
+    12
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30974": {
+   "op": "CCX",
+   "qubits": [
+    14,
+    3,
+    26
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30984": {
+   "op": "CCX",
+   "qubits": [
+    14,
+    4,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "30993": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    5,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31001": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    6,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31009": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    7,
+    30
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31017": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    8,
+    31
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31025": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    9,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31033": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    10,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31041": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    11,
+    34
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31049": {
+   "op": "CCX",
+   "qubits": [
+    34,
+    12,
+    13
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31222": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    5,
+    26
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31229": {
+   "op": "CCX",
+   "qubits": [
+    15,
+    6,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31236": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    7,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31242": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    8,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31248": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    9,
+    30
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31254": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    10,
+    31
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31260": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    11,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31266": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    12,
+    33
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31272": {
+   "op": "CCX",
+   "qubits": [
+    33,
+    13,
+    14
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31436": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    7,
+    26
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31443": {
+   "op": "CCX",
+   "qubits": [
+    16,
+    8,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31450": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    9,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31456": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    10,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31462": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    11,
+    30
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31468": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    12,
+    31
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31474": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    13,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31480": {
+   "op": "CCX",
+   "qubits": [
+    32,
+    14,
+    15
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31625": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    9,
+    26
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31632": {
+   "op": "CCX",
+   "qubits": [
+    17,
+    10,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31639": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    11,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31645": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    12,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31651": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    13,
+    30
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31657": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    14,
+    31
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31665": {
+   "op": "CCX",
+   "qubits": [
+    31,
+    15,
+    16
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31791": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    11,
+    26
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31798": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    12,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31805": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    13,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31811": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    14,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31817": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    15,
+    30
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31823": {
+   "op": "CCX",
+   "qubits": [
+    30,
+    16,
+    17
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31930": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    13,
+    26
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31937": {
+   "op": "CCX",
+   "qubits": [
+    19,
+    14,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31944": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    15,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31950": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    16,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "31957": {
+   "op": "CCX",
+   "qubits": [
+    25,
+    17,
+    18
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32045": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    15,
+    26
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32052": {
+   "op": "CCX",
+   "qubits": [
+    20,
+    16,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32059": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    17,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32066": {
+   "op": "CCX",
+   "qubits": [
+    28,
+    18,
+    19
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32135": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    17,
+    26
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32142": {
+   "op": "CCX",
+   "qubits": [
+    21,
+    18,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32150": {
+   "op": "CCX",
+   "qubits": [
+    27,
+    19,
+    20
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32195": {
+   "op": "CCX",
+   "qubits": [
+    18,
+    19,
+    26
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32198": {
+   "op": "CCX",
+   "qubits": [
+    26,
+    20,
+    21
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32229": {
+   "op": "CCX",
+   "qubits": [
+    32,
+    33,
+    25
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32234": {
+   "op": "CCX",
+   "qubits": [
+    32,
+    33,
+    26
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32239": {
+   "op": "CCX",
+   "qubits": [
+    32,
+    33,
+    27
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32245": {
+   "op": "CCX",
+   "qubits": [
+    32,
+    33,
+    28
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32321": {
+   "op": "CCX",
+   "qubits": [
+    24,
+    20,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32461": {
+   "op": "CSWAP",
+   "qubits": [
+    33,
+    15,
+    17
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32465": {
+   "op": "CSWAP",
+   "qubits": [
+    33,
+    13,
+    17
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32473": {
+   "op": "CSWAP",
+   "qubits": [
+    33,
+    15,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32477": {
+   "op": "CSWAP",
+   "qubits": [
+    33,
+    17,
+    19
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32510": {
+   "op": "CSWAP",
+   "qubits": [
+    33,
+    14,
+    16
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32514": {
+   "op": "CSWAP",
+   "qubits": [
+    33,
+    12,
+    16
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32522": {
+   "op": "CSWAP",
+   "qubits": [
+    33,
+    14,
+    32
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32526": {
+   "op": "CSWAP",
+   "qubits": [
+    33,
+    16,
+    18
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32535": {
+   "op": "CSWAP",
+   "qubits": [
+    33,
+    7,
+    11
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32536": {
+   "op": "CSWAP",
+   "qubits": [
+    33,
+    6,
+    10
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32545": {
+   "op": "CSWAP",
+   "qubits": [
+    33,
+    5,
+    9
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32546": {
+   "op": "CSWAP",
+   "qubits": [
+    33,
+    4,
+    8
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32551": {
+   "op": "CSWAP",
+   "qubits": [
+    33,
+    9,
+    11
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32552": {
+   "op": "CSWAP",
+   "qubits": [
+    33,
+    8,
+    10
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32553": {
+   "op": "CSWAP",
+   "qubits": [
+    33,
+    5,
+    7
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32554": {
+   "op": "CSWAP",
+   "qubits": [
+    33,
+    4,
+    6
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32564": {
+   "op": "CCX",
+   "qubits": [
+    33,
+    0,
+    2
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32565": {
+   "op": "CCX",
+   "qubits": [
+    33,
+    1,
+    3
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32572": {
+   "op": "CCX",
+   "qubits": [
+    33,
+    2,
+    0
+   ],
+   "weight": 1.0,
+   "history": true
+  },
+  "32573": {
+   "op": "CCX",
+   "qubits": [
+    33,
+    3,
+    1
+   ],
+   "weight": 1.0,
+   "history": true
+  }
+ },
+ "confirmed_on_all_inputs": null
+}

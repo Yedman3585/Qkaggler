@@ -1,0 +1,15 @@
+teams 5651, silver <= 282, bronze <= 565, trials 20000, second picks False, lambda other 0.9, a217 0.78, f49a 1.1, ties lose False
+D1+X1:  silver 0.565  bronze 0.359  none 0.076
+D1+X2:  silver 0.707  bronze 0.172  none 0.120
+X1+X2:  silver 0.641  bronze 0.314  none 0.045
+D1+D2:  silver 0.702  bronze 0.170  none 0.127
+teams 5651, silver <= 282, bronze <= 565, trials 20000, second picks True, lambda other 0.9, a217 0.78, f49a 1.1, ties lose False
+D1+X1:  silver 0.503  bronze 0.269  none 0.228
+D1+X2:  silver 0.706  bronze 0.105  none 0.189
+X1+X2:  silver 0.538  bronze 0.284  none 0.178
+D1+D2:  silver 0.705  bronze 0.090  none 0.205
+teams 5651, silver <= 282, bronze <= 565, trials 20000, second picks True, lambda other 0.5, a217 0.78, f49a 1.1, ties lose False
+D1+X1:  silver 0.460  bronze 0.191  none 0.348
+D1+X2:  silver 0.706  bronze 0.013  none 0.281
+X1+X2:  silver 0.456  bronze 0.201  none 0.343
+D1+D2:  silver 0.706  bronze 0.008  none 0.285

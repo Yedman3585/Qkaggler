@@ -1,0 +1,4 @@
+9x127x45, 1143 rows x 75 words, 300 candidates per move; start error_2 81.276 mHa (f32), 81.276 (f64)  [2s]
+SWEEP 0: 81.276 -> CD 72.738 -> w 70.804 mHa (f64 70.804), accepted 67467, CD 317s, total 323s
+SWEEP 1: 70.804 -> CD 67.829 -> w 66.976 mHa (f64 66.976), accepted 43929, CD 214s, total 219s
+SWEEP 2: 66.976 -> CD 65.349 -> w 64.873 mHa (f64 64.873), accepted 35231, CD 177s, total 181s
